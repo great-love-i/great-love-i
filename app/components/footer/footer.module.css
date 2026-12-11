@@ -1,0 +1,19 @@
+@layer components {
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    width: 100%;
+    padding: var(--space3XL) var(--spaceOuter);
+    z-index: var(--zIndex2);
+    position: relative;
+    color: var(--textLight);
+  }
+
+  .date {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+}

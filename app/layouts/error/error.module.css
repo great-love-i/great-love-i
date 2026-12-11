@@ -1,0 +1,222 @@
+/* Layer order must be declared in the first stylesheet the bundler emits
+   (this file, via layouts/error) or the order falls back to import order and
+   base/reset beats components. Keep this statement first. */
+@layer theme, base, components, layout;
+
+@layer layout {
+  .page {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-top: calc(var(--headerHeight) + var(--spaceXL));
+
+    @media (--mediaTablet) {
+      padding-bottom: var(--space4XL);
+      grid-template-columns: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      height: auto;
+    }
+  }
+
+  .videoContainer {
+    width: 100%;
+    height: 100%;
+    overflow: clip;
+    position: relative;
+    border: var(--space3XL) solid transparent;
+
+    @media (--mediaLaptop) {
+      border-width: var(--spaceL);
+    }
+
+    @media (--mediaTablet) {
+      border-width: var(--space4XL);
+    }
+
+    @media (--mediaMobile) {
+      min-height: calc(var(--space4XL) * 2.5);
+      grid-row: 1;
+      border-width: var(--spaceOuter);
+      border-top: 0;
+    }
+  }
+  .details {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 var(--spaceXL);
+    height: 100%;
+
+    @media (--mediaMobile) {
+      grid-row: 2;
+      padding: 0 var(--spaceOuter);
+    }
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    max-width: var(--maxWidthS);
+    width: 100%;
+  }
+
+  .title,
+  .titleFlatline {
+    margin-bottom: var(--spaceM);
+    transition-property: opacity;
+    transition-timing-function: var(--bezierFastoutSlowin);
+    transition-duration: var(--durationXL);
+    transition-delay: 0.1s;
+    opacity: 0;
+
+    @media (--mediaUseMotion) {
+      transition-property: transform, opacity;
+      transform: translate3d(0, var(--spaceL), 0);
+    }
+
+    &[data-visible="true"] {
+      transform: none;
+      opacity: 1;
+    }
+  }
+
+  .titleFlatline {
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: var(--spaceM);
+    overflow-wrap: anywhere;
+
+    svg {
+      flex: 0 0 auto;
+      color: var(--accent);
+    }
+  }
+
+  .subheading {
+    padding-bottom: var(--spaceL);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--textTitle);
+    transition-property: opacity;
+    transition-timing-function: var(--bezierFastoutSlowin);
+    transition-duration: var(--durationXL);
+    transition-delay: 0.2s;
+    opacity: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    flex: 0 0 auto;
+
+    @media (--mediaUseMotion) {
+      transition-property: transform, opacity;
+      transform: translate3d(0, var(--spaceL), 0);
+    }
+
+    &[data-visible="true"] {
+      transform: none;
+      opacity: 1;
+    }
+  }
+
+  .description {
+    padding-bottom: var(--spaceL);
+    transition-property: opacity;
+    transition-timing-function: var(--bezierFastoutSlowin);
+    transition-duration: var(--durationXL);
+    transition-delay: 0.3s;
+    opacity: 0;
+
+    @media (--mediaUseMotion) {
+      transition-property: transform, opacity;
+      transform: translate3d(0, var(--spaceL), 0);
+    }
+
+    &[data-visible="true"] {
+      transform: none;
+      opacity: 1;
+    }
+  }
+
+  .button {
+    transition-property: opacity;
+    transition-timing-function: var(--bezierFastoutSlowin);
+    transition-duration: var(--durationXL);
+    transition-delay: var(--durationM);
+    opacity: 0;
+    align-self: flex-start;
+    padding-left: var(--spaceXS);
+
+    @media (--mediaUseMotion) {
+      transition-property: transform, opacity;
+      transform: translate3d(0, var(--spaceL), 0);
+    }
+
+    &[data-visible="true"] {
+      transform: none;
+      opacity: 1;
+    }
+  }
+
+  .errorPanel {
+    --clip-size: 8rem;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: var(--spaceS);
+    width: 100%;
+    height: 100%;
+    padding: var(--space3XL);
+    background:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 0.1875rem,
+        color-mix(in lab, var(--text) 4%, transparent) 0.25rem
+      ),
+      var(--backgroundLight);
+    clip-path: polygon(
+      0 0,
+      calc(100% - var(--clip-size)) 0,
+      100% var(--clip-size),
+      100% 100%,
+      0 100%
+    );
+
+    @media (--mediaTablet) {
+      --clip-size: 4rem;
+    }
+
+    @media (--mediaMobile) {
+      clip-path: none;
+      padding: var(--spaceL);
+    }
+  }
+
+  .errorPanelCode {
+    font-family: var(--monoFontStack);
+    font-size: var(--fontSizeH0);
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--fontWeightBold);
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  .errorPanelLine {
+    font-family: var(--monoFontStack);
+    font-size: var(--fontSizeBodyM);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: color-mix(in lab, var(--text) 60%, transparent);
+  }
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spaceM);
+  margin-top: var(--spaceM);
+}

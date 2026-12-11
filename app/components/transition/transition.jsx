@@ -1,0 +1,104 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+
+/**
+ * Enter/exit status machine ({ visible, status, nodeRef }) with optional
+ * deferred unmount after the exit timeout. Replaces the former
+ * AnimatePresence/usePresence wrapper.
+ */
+export const Transition = ({ children, in: show, unmount, initial = true, onExited, ...props }) => {
+  // Keep content mounted during its exit; drop it (unmount) once exited.
+  // Presence flips synchronously during render so content mounts in the
+  // same commit that `show` turns true (focus-trap effects rely on this).
+  const [wasPresent, setWasPresent] = useState(show);
+  const [prevShow, setPrevShow] = useState(show);
+
+  if (prevShow !== show) {
+    setPrevShow(show);
+    if (show) setWasPresent(true);
+  }
+
+  const handleExited = useCallback(() => {
+    onExited?.();
+    if (unmount) setWasPresent(false);
+  }, [onExited, unmount]);
+
+  if (!show && !wasPresent && unmount) return null;
+
+  return (
+    <TransitionContent in={show} initial={initial} onExited={handleExited} {...props}>
+      {children}
+    </TransitionContent>
+  );
+};
+
+const TransitionContent = ({
+  children,
+  timeout = 0,
+  onEnter,
+  onEntered,
+  onExit,
+  onExited,
+  initial,
+  nodeRef: defaultNodeRef,
+  in: show,
+}) => {
+  const [status, setStatus] = useState(initial ? "exited" : "entered");
+  const [hasEntered, setHasEntered] = useState(!initial);
+  const internalNodeRef = useRef(null);
+  const nodeRef = defaultNodeRef || internalNodeRef;
+  const visible = hasEntered && show;
+  const splitTimeout = typeof timeout === "object";
+
+  useEffect(() => {
+    if (show) {
+      if (status === "entered") return undefined;
+
+      if (!hasEntered) setHasEntered(true);
+      setStatus("entering");
+      onEnter?.();
+
+      // Force reflow so the entering styles apply before the timeout flips status
+      void nodeRef.current?.offsetHeight;
+
+      const enterTimer = setTimeout(
+        () => {
+          setStatus("entered");
+          onEntered?.();
+        },
+        splitTimeout ? timeout.enter : timeout,
+      );
+      return () => clearTimeout(enterTimer);
+    }
+
+    if (status === "exited") return undefined;
+
+    setStatus("exiting");
+    onExit?.();
+
+    // Force reflow so the exiting styles apply before the timeout flips status
+    void nodeRef.current?.offsetHeight;
+
+    const exitTimer = setTimeout(
+      () => {
+        setStatus("exited");
+        onExited?.();
+      },
+      splitTimeout ? timeout.exit : timeout,
+    );
+    return () => clearTimeout(exitTimer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    show,
+    status,
+    hasEntered,
+    splitTimeout,
+    timeout.enter,
+    timeout.exit,
+    onEnter,
+    onEntered,
+    onExit,
+    onExited,
+  ]);
+
+  return children({ visible, status, nodeRef });
+};
