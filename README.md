@@ -33,12 +33,21 @@ bun run format:check
 
 ## Deploy (static hosting)
 
-This is a frontend-only SPA (Remix SPA mode, no server runtime, no environment variables). Build and serve the static output from any static host, for example GitHub Pages, Cloudflare Pages (static assets only), Netlify, Vercel, or a plain web server:
+Remix runs in SSR mode (`app/entry.server.jsx`). The build server-renders `/` and `/contact` to static HTML (`scripts/prerender.mjs`), so static hosts serve real content with no JS gate. Publish the static output to any static host, for example GitHub Pages, Cloudflare Pages, Netlify, or a plain web server:
 
 ```bash
 bun run build
 # publish the contents of build/client/ to your host's web root
 ```
+
+Or run it as a dynamic SSR server (Bun, no extra runtime deps). `server.mjs` serves the prerendered files and hashed assets (immutable cache) first, then SSR-renders anything else. Honors `PORT` (default 3000):
+
+```bash
+bun run build
+bun start
+```
+
+Hovering an internal link prerenders that page in supporting browsers (Speculation Rules in `app/root.jsx`, plus Remix `prefetch="intent"` everywhere else). Fonts are self-hosted variable files in `public/fonts/` (see `public/fonts.css`); the Three.js hero chunks load only at idle.
 
 Theme preference is stored in the visitor's browser (`localStorage`). The contact form composes the message in the visitor's mail app via a `mailto:` link. There is no mail backend.
 
