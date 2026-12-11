@@ -1,6 +1,6 @@
 import { Text } from "~/components/text";
 import { VisuallyHidden } from "~/components/visually-hidden";
-import { useReducedMotion } from "~/hooks/useReducedMotion";
+import { useReducedMotion } from "~/hooks";
 import { classes, cssProps } from "~/utils/style";
 import { forwardRef } from "react";
 import styles from "./loader.module.css";

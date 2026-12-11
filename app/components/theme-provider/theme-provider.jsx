@@ -57,19 +57,6 @@ export function createThemeProperties(theme) {
 }
 
 /**
- * Transform theme tokens into a React CSSProperties object
- */
-export function createThemeStyleObject(theme) {
-  let style = {};
-
-  for (const key of Object.keys(theme)) {
-    style[`--${key}`] = theme[key];
-  }
-
-  return style;
-}
-
-/**
  * Generate media queries for tokens
  */
 export function createMediaTokenProperties() {

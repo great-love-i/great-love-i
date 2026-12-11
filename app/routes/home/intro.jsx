@@ -5,10 +5,9 @@ import { Section } from "~/components/section";
 import { Transition } from "~/components/transition";
 import { VisuallyHidden } from "~/components/visually-hidden";
 import { Link as RouterLink } from "@remix-run/react";
-import { useScrollToHash } from "~/hooks";
+import { useHydrated, useScrollToHash } from "~/hooks";
 import { Suspense, lazy, useEffect, useState } from "react";
 import config from "~/config.json";
-import { useHydrated } from "~/hooks/useHydrated";
 import screenTexture from "~/assets/macbook-terminal.png";
 import styles from "./intro.module.css";
 

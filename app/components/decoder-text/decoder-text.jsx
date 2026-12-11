@@ -1,5 +1,5 @@
 ﻿import { VisuallyHidden } from "~/components/visually-hidden";
-import { useReducedMotion } from "~/hooks/useReducedMotion";
+import { useReducedMotion } from "~/hooks";
 import { memo, useEffect, useRef } from "react";
 import { delay } from "~/utils/delay";
 import { createSpring, springAtRest, stepSpring } from "~/utils/spring";

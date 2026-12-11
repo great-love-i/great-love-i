@@ -1,5 +1,5 @@
 import { Button } from "~/components/button";
-import { useReducedMotion } from "~/hooks/useReducedMotion";
+import { useReducedMotion } from "~/hooks";
 import { useEffect, useState } from "react";
 import styles from "./back-to-top.module.css";
 
