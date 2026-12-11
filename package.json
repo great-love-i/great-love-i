@@ -1,0 +1,35 @@
+{
+  "name": "great-love-i",
+  "description": "Portfolio site for Sumit Sharma — cybersecurity & networking student",
+  "homepage": "https://great-love-i.github.io",
+  "author": "Sumit Sharma",
+  "repository": "https://github.com/great-love-i/great-love-i.git",
+  "type": "module",
+  "sideEffects": false,
+  "scripts": {
+    "build": "remix vite:build && bun ./scripts/spa-fallback.mjs",
+    "dev": "bun ./scripts/dev.cjs && remix vite:dev",
+    "lint": "oxlint .",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check ."
+  },
+  "dependencies": {
+    "@remix-run/react": "^2.17.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@csstools/postcss-global-data": "^4.0.0",
+    "@remix-run/dev": "^2.17.5",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "postcss": "^8.5.34",
+    "postcss-custom-media": "^12.0.4",
+    "vite": "^8.4.2"
+  },
+  "engines": {
+    "bun": ">=1.4.5"
+  },
+  "packageManager": "bun@1.4.5"
+}

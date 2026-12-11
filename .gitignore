@@ -38,3 +38,10 @@ Thumbs.db
 .project
 .settings/
 .classpath
+
+node_modules/
+build/
+.wrangler/
+.dev.vars
+.env*
+
