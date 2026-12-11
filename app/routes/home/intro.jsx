@@ -8,7 +8,7 @@ import { Link as RouterLink } from "@remix-run/react";
 import { useHydrated, useScrollToHash } from "~/hooks";
 import { Suspense, lazy, useEffect, useState } from "react";
 import config from "~/config.json";
-import screenTexture from "~/assets/macbook-terminal.png";
+import screenTexture from "~/assets/macbook-terminal.webp";
 import styles from "./intro.module.css";
 
 const DisplacementSphere = lazy(() =>

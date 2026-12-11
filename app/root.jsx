@@ -22,11 +22,22 @@ import config from "~/config.json";
 import styles from "./root.module.css";
 
 export const links = () => [
-  { rel: "preconnect", href: "https://fonts.googleapis.com" },
-  { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "" },
+  // Self-hosted variable fonts (public/fonts.css): no third-party requests,
+  // no render-blocking Google stylesheet. Preload the two latin faces.
+  { rel: "stylesheet", href: "/fonts.css" },
   {
-    rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap",
+    rel: "preload",
+    href: "/fonts/inter.woff2",
+    as: "font",
+    type: "font/woff2",
+    crossOrigin: "anonymous",
+  },
+  {
+    rel: "preload",
+    href: "/fonts/space-grotesk.woff2",
+    as: "font",
+    type: "font/woff2",
+    crossOrigin: "anonymous",
   },
   { rel: "manifest", href: "/manifest.json" },
   { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
