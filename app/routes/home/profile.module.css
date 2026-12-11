@@ -11,11 +11,6 @@
   }
 }
 
-.content {
-  max-width: var(--maxWidthL);
-  width: 100%;
-}
-
 .column {
   position: relative;
   display: flex;
@@ -28,23 +23,10 @@
 .title {
   overflow-wrap: anywhere;
   margin-bottom: var(--spaceL);
-  opacity: 0;
-  transition: opacity var(--durationXL) ease var(--durationM);
-
-  &[data-visible="true"] {
-    opacity: 1;
-  }
 }
 
 .description {
-  max-width: var(--maxWidthProse);
   margin-bottom: var(--spaceXL);
-  opacity: 0;
-  transition: opacity var(--durationXL) ease var(--durationL);
-
-  &[data-visible="true"] {
-    opacity: 1;
-  }
 }
 
 .tag {
