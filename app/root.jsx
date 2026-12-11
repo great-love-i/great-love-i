@@ -48,9 +48,33 @@ export const links = () => [
 
 const THEME_STORAGE_KEY = "theme";
 
+// Runs synchronously at the top of <body> before first paint: restores the
+// saved theme onto <body> so SSR markup (dark default) never flashes for
+// light-theme visitors, and hydration sees the same attribute React renders.
+const themeInitScript = `try{var t=localStorage.getItem("${THEME_STORAGE_KEY}");if(t==="light"||t==="dark")document.body.dataset.theme=t;}catch(e){}`;
+
+// Prerender same-origin pages on hover (Speculation Rules, "moderate"
+// eagerness = ~200ms hover in Chrome). Progressive enhancement: browsers
+// without support ignore it, and Remix Link prefetch="intent" covers
+// JS/data prefetching on hover everywhere else.
+const speculationRules = JSON.stringify({
+  prerender: [
+    {
+      source: "document",
+      where: {
+        and: [
+          { href_matches: `${config.url}/*` },
+          { not: { href_matches: `${config.url}/assets/*` } },
+        ],
+      },
+      eagerness: "moderate",
+    },
+  ],
+});
+
 export default function App() {
-  // SPA mode renders client-side only, so the saved theme can seed the first
-  // paint directly instead of flashing dark first.
+  // Server renders the dark default; on the client the saved theme seeds
+  // state (matching what themeInitScript already applied to <body>).
   const [theme, setTheme] = useState(() => {
     if (typeof window === "undefined") return "dark";
     const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
@@ -82,11 +106,13 @@ export default function App() {
         <meta name="theme-color" content={theme === "dark" ? "#111" : "#F2F2F2"} />
         <meta name="color-scheme" content={theme === "light" ? "light dark" : "dark light"} />
         <style dangerouslySetInnerHTML={{ __html: themeStyles }} />
+        <script type="speculationrules" dangerouslySetInnerHTML={{ __html: speculationRules }} />
         <Meta />
         <Links />
         <link rel="canonical" href={canonicalUrl} />
       </head>
-      <body data-theme={theme}>
+      <body data-theme={theme} suppressHydrationWarning>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <ThemeProvider theme={theme} toggleTheme={toggleTheme}>
           <Progress />
           <VisuallyHidden showOnFocus as="a" className={styles.skip} href="#main-content">
@@ -111,39 +137,6 @@ export default function App() {
   );
 }
 
-export function HydrateFallback() {
-  // Static dark shell: reading localStorage here would mismatch the
-  // prerendered HTML for saved-light-theme visitors
-  return (
-    <>
-      <main
-        role="status"
-        aria-label="Loading"
-        style={{
-          minHeight: "100dvh",
-          display: "grid",
-          placeItems: "center",
-          background: "#111",
-          color: "#fff",
-          fontFamily: "system-ui, sans-serif",
-          textAlign: "center",
-          padding: "2rem",
-          margin: 0,
-        }}
-      >
-        <div>
-          <p style={{ letterSpacing: "0.3em", textTransform: "uppercase", opacity: 0.7 }}>
-            Sumit Sharma
-          </p>
-          <h1>Cybersecurity + Networking</h1>
-          <p>{"Loading\u2026"}</p>
-        </div>
-      </main>
-      <Scripts />
-    </>
-  );
-}
-
 export function ErrorBoundary() {
   const error = useRouteError();
 
@@ -158,7 +151,8 @@ export function ErrorBoundary() {
         <Meta />
         <Links />
       </head>
-      <body data-theme="dark">
+      <body data-theme="dark" suppressHydrationWarning>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <Error error={error} />
         <ScrollRestoration />
         <Scripts />

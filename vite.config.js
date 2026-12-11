@@ -27,8 +27,9 @@ export default defineConfig({
   },
   plugins: [
     remix({
-      // Frontend-only SPA mode: prerendered static HTML, no server runtime
-      ssr: false,
+      // SSR mode (default): real HTML from app/entry.server.jsx. The build
+      // prerenders / and /contact to static files (scripts/prerender.mjs),
+      // and server.mjs can also serve the same build dynamically.
       routes(defineRoutes) {
         return defineRoutes((route) => {
           route("/", "routes/home/route.js", { index: true });

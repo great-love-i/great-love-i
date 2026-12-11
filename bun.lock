@@ -5,7 +5,9 @@
     "": {
       "name": "great-love-i",
       "dependencies": {
+        "@remix-run/node": "^2.17.5",
         "@remix-run/react": "^2.17.5",
+        "@remix-run/server-runtime": "^2.17.5",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
         "three": "^0.187.0",
