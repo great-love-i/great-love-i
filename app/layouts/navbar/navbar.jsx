@@ -19,9 +19,7 @@ export const Navbar = () => {
   const [headerHidden, setHeaderHidden] = useState(false);
   const location = useLocation();
   const windowSize = useWindowSize();
-  const isMobile =
-    windowSize.width <= media.mobile ||
-    (windowSize.width <= media.tablet && windowSize.height <= 696);
+  const isMobile = windowSize.width <= media.tablet;
   const scrollToHash = useScrollToHash();
 
   // Hide the header while scrolling down, reveal it on scroll up (or at the

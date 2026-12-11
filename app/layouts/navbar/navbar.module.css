@@ -47,7 +47,7 @@
     gap: var(--spaceM);
     margin-left: auto;
 
-    @media (--mediaMobile), (--mediaMobileLS) {
+    @media (--mediaTablet), (--mediaMobileLS) {
       display: none;
     }
   }
@@ -171,7 +171,7 @@
       margin-bottom: auto;
     }
 
-    @media (--mediaMobile), (--mediaMobileLS) {
+    @media (--mediaTablet), (--mediaMobileLS) {
       display: flex;
     }
 

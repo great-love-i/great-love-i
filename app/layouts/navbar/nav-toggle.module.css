@@ -3,7 +3,7 @@
     display: none;
     flex-shrink: 0;
 
-    @media (--mediaMobile), (--mediaMobileLS) {
+    @media (--mediaTablet), (--mediaMobileLS) {
       display: flex;
     }
   }

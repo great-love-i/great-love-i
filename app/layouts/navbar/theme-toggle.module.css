@@ -2,6 +2,7 @@
   .toggle {
     position: relative;
     flex-shrink: 0;
+    margin-left: auto;
     transform: translate3d(0, 0, 0);
   }
 
