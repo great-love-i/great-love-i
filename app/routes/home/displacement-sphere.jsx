@@ -62,9 +62,7 @@ export const DisplacementSphere = (props) => {
       return undefined;
     }
     renderer.current.setSize(innerWidth, innerHeight);
-    renderer.current.setPixelRatio(
-      Math.min(window.devicePixelRatio || 1, innerWidth < 700 ? 1.5 : 2),
-    );
+    renderer.current.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.current.outputColorSpace = LinearSRGBColorSpace;
 
     camera.current = new PerspectiveCamera(54, innerWidth / innerHeight, 0.1, 100);
@@ -175,6 +173,7 @@ export const DisplacementSphere = (props) => {
   useEffect(() => {
     let animation;
     let lastTime;
+    let lastRender = 0;
 
     const animate = (now = performance.now()) => {
       if (!renderer.current || !scene.current || !camera.current || !sphere.current) return;
@@ -191,6 +190,9 @@ export const DisplacementSphere = (props) => {
       sphere.current.rotation.x = stepSpring(rotationX, dt);
       sphere.current.rotation.y = stepSpring(rotationY, dt);
 
+      // Decorative slow rotation: 30fps halves GPU cost, visually identical
+      if (now - lastRender < 33) return;
+      lastRender = now;
       renderer.current.render(scene.current, camera.current);
     };
 

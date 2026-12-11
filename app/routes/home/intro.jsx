@@ -57,7 +57,7 @@ export function Intro({ id, sectionRef, scrollIndicatorHidden, ...rest }) {
             )}
             <div className={styles.heroRow}>
               <div className={styles.macbookWrap}>
-                {isHydrated && (
+                {isHydrated && idleReady && (
                   <Suspense>
                     <MacBook
                       textureSrc={screenTexture}

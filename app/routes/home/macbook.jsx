@@ -207,9 +207,7 @@ export function MacBook({ textureSrc, alt, decorative = true }) {
     camera.position.set(0.35, 1.9, 6);
     camera.lookAt(0, 0.75, 0);
 
-    renderer.setPixelRatio(
-      Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.5 : 2),
-    );
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = PCFShadowMap;
     renderer.outputColorSpace = SRGBColorSpace;
@@ -348,6 +346,18 @@ export function MacBook({ textureSrc, alt, decorative = true }) {
     scene.environmentIntensity = 0.55;
 
     let resizeDirty = true;
+    let scrollDirty = true;
+    // Cache the wrap rect on scroll/resize instead of reading layout every
+    // animation frame (forced reflow was a steady source of jank).
+    let rect = { top: 0, bottom: 0 };
+    const measure = () => {
+      const bounds = wrap.getBoundingClientRect();
+      rect = { top: bounds.top, bottom: bounds.bottom };
+    };
+    const onScroll = () => {
+      measure();
+      scrollDirty = true;
+    };
     function resize() {
       resizeDirty = true;
       const { clientWidth, clientHeight } = wrap;
@@ -355,10 +365,12 @@ export function MacBook({ textureSrc, alt, decorative = true }) {
       renderer.setSize(clientWidth, clientHeight, false);
       camera.aspect = clientWidth / clientHeight;
       camera.updateProjectionMatrix();
+      measure();
     }
     resize();
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(wrap);
+    window.addEventListener("scroll", onScroll, { passive: true });
 
     let lidAngle = lid.rotation.x;
     let yawAngle = macbook.rotation.y;
@@ -368,15 +380,15 @@ export function MacBook({ textureSrc, alt, decorative = true }) {
     let rafId;
     const tick = () => {
       rafId = requestAnimationFrame(tick);
-      const rect = wrap.getBoundingClientRect();
       const vh = window.innerHeight;
       if (rect.bottom < -80 || rect.top > vh + 80) return;
 
       if (reduceMotion) {
-        if (textureDirty || resizeDirty) {
+        if (textureDirty || resizeDirty || scrollDirty) {
           renderer.render(scene, camera);
           textureDirty = false;
           resizeDirty = false;
+          scrollDirty = false;
         }
         return;
       }
@@ -391,14 +403,21 @@ export function MacBook({ textureSrc, alt, decorative = true }) {
         entranceStart = now;
       }
       const t01 = clamp01(((entranceStart === null ? 0 : now - entranceStart) - 150) / 1600);
+      const entranceActive = t01 < 1;
+      // Fresh rect each frame only until the entrance completes; after that
+      // the scroll listener keeps it current.
+      if (entranceActive) measure();
 
       // Two-phase entrance: rotate to face the viewer, then lift the lid.
       // Scrolling the MacBook up under the header closes the lid again;
       // scrolling back reopens it (entrance stays complete once played).
+      // Idle bob/wiggle fade out once the entrance completes so the scene
+      // can settle and stop rendering (render-on-demand below).
+      const settle = smoothstep((t01 - 0.8) / 0.2);
       const scrollFactor = clamp01((rect.bottom - 72) / (vh * 0.45));
       const targetYaw =
         MathUtils.lerp(START_YAW, FRONT_YAW, smoothstep(t01 / 0.45)) +
-        Math.sin(now / 1000) * 0.04 * smoothstep(t01 / 0.45) * scrollFactor;
+        Math.sin(now / 1000) * 0.04 * smoothstep(t01 / 0.45) * scrollFactor * (1 - settle);
       const targetLid = MathUtils.lerp(
         CLOSED_ANGLE,
         OPEN_ANGLE,
@@ -409,15 +428,24 @@ export function MacBook({ textureSrc, alt, decorative = true }) {
       yawAngle = MathUtils.damp(yawAngle, targetYaw, 5, dt);
       lid.rotation.x = lidAngle;
       macbook.rotation.y = yawAngle;
-      macbook.position.y = Math.sin(now / 1000) * 0.03;
+      macbook.position.y = Math.sin(now / 1000) * 0.03 * (1 - settle);
+
+      const settled =
+        !entranceActive &&
+        Math.abs(targetLid - lidAngle) < 0.001 &&
+        Math.abs(targetYaw - yawAngle) < 0.001;
+      if (settled && !textureDirty && !resizeDirty && !scrollDirty) return;
+
       renderer.render(scene, camera);
       textureDirty = false;
       resizeDirty = false;
+      scrollDirty = false;
     };
     rafId = requestAnimationFrame(tick);
 
     return () => {
       cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
       resizeObserver.disconnect();
       scene.traverse((object) => {
         if (object.isMesh) {
