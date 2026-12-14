@@ -13,7 +13,13 @@ import {
 } from "three";
 import { h } from "../dom.js";
 import { createTransition } from "../components/transition.js";
-import { observeInViewport, reducedMotionStore, themeStore, windowSizeStore } from "../store.js";
+import {
+  motionEnabledStore,
+  observeInViewport,
+  reducedMotionStore,
+  themeStore,
+  windowSizeStore,
+} from "../store.js";
 import { createSpring, stepSpring } from "../utils/spring.js";
 import { throttle } from "../utils/throttle.js";
 import { cleanRenderer, cleanScene, removeLights } from "./three-utils.js";
@@ -45,6 +51,7 @@ export function createDisplacementSphere(props = undefined) {
   };
   let themeRef = themeStore.get();
   let shaderTime = 0;
+  const motionOff = () => reducedMotionStore.get() || !motionEnabledStore.get();
   const rotationX = createSpring(springConfig);
   const rotationY = createSpring(springConfig);
   let isInViewport = false;
@@ -76,7 +83,7 @@ export function createDisplacementSphere(props = undefined) {
     state.lights.forEach((light) => state.scene.add(light));
 
     // Reduced-motion has no animation loop. Render once so theme applies.
-    if (reducedMotionStore.get()) {
+    if (motionOff()) {
       renderOnce();
     }
   }
@@ -105,7 +112,7 @@ export function createDisplacementSphere(props = undefined) {
     }
 
     // Render a single frame on resize when not animating
-    if (reducedMotionStore.get()) {
+    if (motionOff()) {
       renderOnce();
     }
   }
@@ -122,7 +129,7 @@ export function createDisplacementSphere(props = undefined) {
 
   let mouseAttached = false;
   function syncMouseListener() {
-    const reduceMotion = reducedMotionStore.get();
+    const reduceMotion = motionOff();
     const shouldAttach = !failed && !destroyed && !reduceMotion && isInViewport;
     if (shouldAttach && !mouseAttached) {
       window.addEventListener("mousemove", onMouseMove);
@@ -136,7 +143,7 @@ export function createDisplacementSphere(props = undefined) {
   let animationFrame = null;
   let animateRunning = false;
   function syncAnimate() {
-    const reduceMotion = reducedMotionStore.get();
+    const reduceMotion = motionOff();
     if (!failed && !destroyed && !reduceMotion && isInViewport) {
       if (!animateRunning) {
         animateRunning = true;
@@ -275,19 +282,21 @@ export function createDisplacementSphere(props = undefined) {
     themeRef = theme;
     setupLights();
   });
-  const offReducedMotion = reducedMotionStore.subscribe(() => {
+  const onMotionChange = () => {
     setupLights();
     applyResize();
     syncMouseListener();
     syncAnimate();
-  });
+  };
+  const offReducedMotion = reducedMotionStore.subscribe(onMotionChange);
+  const offMotionEnabled = motionEnabledStore.subscribe(onMotionChange);
   const offWindowSize = windowSizeStore.subscribe(() => {
     applyResize();
   });
 
   transition = createTransition({
     in: true,
-    timeout: 3000,
+    timeout: 1200,
     render: ({ nodeRef }) => {
       nodeRef.current = canvasEl;
       canvasEl.dataset.visible = "false";
@@ -309,6 +318,7 @@ export function createDisplacementSphere(props = undefined) {
       offViewport();
       offTheme();
       offReducedMotion();
+      offMotionEnabled();
       offWindowSize();
       transition?.destroy();
       cleanScene(state.scene);
