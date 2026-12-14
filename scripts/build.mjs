@@ -4,9 +4,11 @@
 // in index.html. Committed dist/ is what GitHub Pages serves; CI fails
 // when dist/ is stale relative to sources.
 import * as esbuild from "esbuild";
+import subsetFont from "subset-font";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { config } from "../js/config.js";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const jsOut = path.join(root, "dist", "js");
@@ -56,10 +58,23 @@ const pages = [
   ["error.css", coreNoInput + "\n" + read("css/error-page.css")],
 ];
 
+// Space Grotesk is only used for the hero name (config.name plus the
+// hidden "_" probe). Subset the full variable font to just those glyphs:
+// 22KB -> ~2KB, variable weight axis preserved.
+const fontsOut = path.join(root, "dist", "fonts");
+fs.mkdirSync(fontsOut, { recursive: true });
+const sgSource = fs.readFileSync(path.join(root, "assets/fonts/space-grotesk.woff2"));
+const sgSubset = await subsetFont(sgSource, `${config.name}_ `, { targetFormat: "woff2" });
+fs.writeFileSync(path.join(fontsOut, "space-grotesk.woff2"), sgSubset);
+console.log("dist/fonts/space-grotesk.woff2".padEnd(28), sgSubset.length, "bytes (subset of", sgSource.length, ")");
+
 for (const [name, css] of pages) {
   // Sources live in css/ and reference ../assets/; output lives in
   // dist/css/, one level deeper, so asset URLs need one more ../
-  const rebased = css.replaceAll("../assets/", "../../assets/");
+  // Space Grotesk comes from the subset generated above instead.
+  const rebased = css
+    .replaceAll("../assets/", "../../assets/")
+    .replaceAll("../../assets/fonts/space-grotesk.woff2", "../fonts/space-grotesk.woff2");
   const { code } = await esbuild.transform(rebased, { loader: "css", minify: true });
   fs.writeFileSync(path.join(cssOut, name), code);
   console.log(name.padEnd(14), code.length, "bytes");
