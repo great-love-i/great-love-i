@@ -1,6 +1,5 @@
 import { h, on } from "./dom.js";
 import { createBackToTop } from "./components/back-to-top.js";
-import { createExternalLinkGuard } from "./components/external-link-guard.js";
 import { createProgress } from "./components/progress.js";
 import { createVisuallyHidden } from "./components/visually-hidden.js";
 import { createNavbar } from "./layouts/navbar.js";
@@ -89,9 +88,8 @@ export function createApp(page) {
     page.el,
   );
   const backToTop = createBackToTop();
-  const externalLinkGuard = createExternalLinkGuard();
 
-  rootEl.append(progress.el, skipLink.el, navbar.el, mainEl, backToTop.el, externalLinkGuard.el);
+  rootEl.append(progress.el, skipLink.el, navbar.el, mainEl, backToTop.el);
 
   navbar.mount?.();
   page.mount?.();
@@ -111,7 +109,6 @@ export function createApp(page) {
       skipLink.destroy();
       navbar.destroy();
       backToTop.destroy();
-      externalLinkGuard.destroy();
       page.destroy();
     },
   };
