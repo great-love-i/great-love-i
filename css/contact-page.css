@@ -142,21 +142,6 @@
     transition-duration: var(--durationM);
   }
 
-  &[data-sending="true"] {
-    & svg {
-      transition:
-        transform var(--bezierFastoutSlowin) var(--durationXL),
-        opacity var(--durationS) ease var(--durationS);
-      transform: translate3d(var(--space5XL), 0, 0);
-      opacity: 0;
-
-      @media (prefers-reduced-motion: reduce) {
-        transition-property: opacity;
-        transform: none;
-      }
-    }
-  }
-
   &[data-status="entering"],
   &[data-status="entered"] {
     opacity: 1;

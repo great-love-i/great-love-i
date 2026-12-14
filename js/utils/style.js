@@ -1,14 +1,4 @@
 /**
- * Media query breakpoints
- */
-export const media = {
-  desktop: 2080,
-  laptop: 1680,
-  tablet: 1040,
-  mobile: 696,
-};
-
-/**
  * Convert a number to a px string
  */
 export const numToPx = (num) => `${num}px`;

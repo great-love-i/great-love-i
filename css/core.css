@@ -415,10 +415,6 @@
       margin-inline-end: var(--spaceS);
     }
 
-    &[data-end="true"] {
-      margin-inline-start: var(--spaceS);
-    }
-
     @media (prefers-reduced-motion: no-preference) {
       .btn-button:hover &[data-shift="true"],
       .btn-button:focus-visible &[data-shift="true"] {

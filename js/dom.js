@@ -52,22 +52,4 @@ export function on(target, type, fn, options = undefined) {
   return () => target.removeEventListener(type, fn, options);
 }
 
-// Collect teardowns; call destroy() once to run all (idempotent).
-export function createDestroy() {
-  const teardowns = [];
-  let destroyed = false;
-  return {
-    add(fn) {
-      teardowns.push(fn);
-      return fn;
-    },
-    get destroyed() {
-      return destroyed;
-    },
-    destroy() {
-      if (destroyed) return;
-      destroyed = true;
-      for (const fn of teardowns.splice(0)) fn();
-    },
-  };
-}
+
