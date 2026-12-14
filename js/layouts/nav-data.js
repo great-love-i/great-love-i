@@ -10,6 +10,10 @@ export const navLinks = [
     pathname: sitePath("#stack"),
   },
   {
+    label: "Identity",
+    pathname: sitePath("#identity"),
+  },
+  {
     label: "Education",
     pathname: sitePath("#education"),
   },

@@ -3,6 +3,7 @@ import { createFooter } from "../../components/footer.js";
 import { createIntro } from "./intro.js";
 import { createProfileSection } from "./profile.js";
 import { createTechStackSection } from "./tech-stack.js";
+import { createIdentitySection } from "./identity.js";
 import { createEducationSection } from "./education.js";
 import { createExperienceSection } from "./experience.js";
 import { createContactSectionSection } from "./contact-section.js";
@@ -20,6 +21,10 @@ export function createHome() {
     (() => {
       const s = createTechStackSection({ id: "stack" });
       return { id: "stack", el: s.el, handle: s };
+    })(),
+    (() => {
+      const s = createIdentitySection({ id: "identity" });
+      return { id: "identity", el: s.el, handle: s };
     })(),
     (() => {
       const s = createEducationSection({ id: "education" });

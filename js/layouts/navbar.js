@@ -317,6 +317,7 @@ export function createNavbar() {
       intro: "#intro",
       about: "#about",
       stack: "#stack",
+      identity: "#identity",
       education: "#education",
       experience: "#experience",
       "home-contact": "#home-contact",
