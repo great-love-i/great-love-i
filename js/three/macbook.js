@@ -25,7 +25,7 @@ import {
 } from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { h, on } from "../dom.js";
-import { reducedMotionStore } from "../store.js";
+import { motionEnabledStore, reducedMotionStore } from "../store.js";
 
 const styles = { wrap: "mac-wrap", canvas: "mac-canvas", fallback: "mac-fallback" };
 
@@ -167,7 +167,9 @@ function roundedScreenTexture(image) {
   ctx.beginPath();
   ctx.roundRect(0, 0, canvas.width, canvas.height, 38);
   ctx.clip();
-  ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+  // Crop to the terminal window (source is 1280x800) so its text stays
+  // legible at display size instead of shrinking the whole screenshot.
+  ctx.drawImage(image, 110, 80, 980, 610, 0, 0, canvas.width, canvas.height);
   const texture = new CanvasTexture(canvas);
   texture.colorSpace = SRGBColorSpace;
   return texture;
@@ -236,8 +238,9 @@ export function createMacBook({ textureSrc, alt, decorative = true }) {
     };
     canvas.addEventListener("webglcontextlost", onContextLost);
 
-    let reduceMotion = reducedMotionStore.get();
+    let reduceMotion = reducedMotionStore.get() || !motionEnabledStore.get();
     let offReducedMotion;
+    let offMotionEnabled;
     const scene = new Scene();
     const camera = new PerspectiveCamera(34, 4 / 3, 0.1, 100);
     camera.position.set(0.35, 1.9, 6);
@@ -519,10 +522,11 @@ export function createMacBook({ textureSrc, alt, decorative = true }) {
     }
     scheduleTick();
 
-    // Follow OS reduced-motion changes mid-session: render a static frame.
-    offReducedMotion = reducedMotionStore.subscribe((next) => {
-      reduceMotion = next;
-      if (next) {
+    // Follow OS reduced-motion and user pause changes mid-session: render
+    // a static frame while either one disables motion.
+    const onMotionChange = () => {
+      reduceMotion = reducedMotionStore.get() || !motionEnabledStore.get();
+      if (reduceMotion) {
         lidAngle = OPEN_ANGLE;
         yawAngle = FRONT_YAW;
         lid.rotation.x = OPEN_ANGLE;
@@ -533,7 +537,9 @@ export function createMacBook({ textureSrc, alt, decorative = true }) {
         scrollDirty = true;
       }
       scheduleTick();
-    });
+    };
+    offReducedMotion = reducedMotionStore.subscribe(onMotionChange);
+    offMotionEnabled = motionEnabledStore.subscribe(onMotionChange);
 
     cleanupScene = () => {
       cancelled = true;
@@ -541,6 +547,7 @@ export function createMacBook({ textureSrc, alt, decorative = true }) {
       cancelAnimationFrame(measureFrame);
       canvas.removeEventListener("webglcontextlost", onContextLost);
       offReducedMotion?.();
+      offMotionEnabled?.();
       offScroll();
       resizeObserver.disconnect();
       pmremGenerator.dispose();
