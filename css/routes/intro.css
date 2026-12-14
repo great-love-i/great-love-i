@@ -86,7 +86,6 @@
   color: var(--textTitle);
   font-family: var(--displayFontStack);
   font-weight: var(--fontWeightBold);
-  text-transform: uppercase;
   letter-spacing: 0.01em;
   overflow-wrap: anywhere;
 }

@@ -13,7 +13,7 @@ const styles = {
 };
 
 // prettier-ignore
-const glyphs = ['\u30a2', '\u30a4', '\u30a6', '\u30a8', '\u30aa', '\u30ab', '\u30ad', '\u30af', '\u30b1', '\u30b3', '\u30b5', '\u30b7', '\u30b9', '\u30bb', '\u30bd', '\u30bf', '\u30c1', '\u30c4', '\u30c6', '\u30c8', '\u30ca', '\u30cb', '\u30cc', '\u30cd', '\u30ce', '\u30cf', '\u30d2', '\u30d5', '\u30d8', '\u30db', '\u30de', '\u30df', '\u30e0', '\u30e1', '\u30e2', '\u30e4', '\u30e6', '\u30e8', '\u30e9', '\u30ea', '\u30eb', '\u30ec', '\u30ed', '\u30ef', '\u30f3'];
+const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&$@".split("");
 
 const CharType = {
   Glyph: "glyph",
@@ -43,7 +43,9 @@ export function createDecoderText({
   attrs = undefined,
 } = {}) {
   const decoderSpring = createSpring({ stiffness: 8, damping: 5 });
-  let output = [{ type: CharType.Glyph, value: "" }];
+  // Paint the real text first: the heading is the LCP element and must never
+  // be blank while the decoder waits for its start delay.
+  let output = text.split("").map((value) => ({ type: CharType.Value, value }));
   let currentStart = start;
   let cancelled = false;
   let animationFrame;
@@ -109,6 +111,7 @@ export function createDecoderText({
     }
   }
 
+  renderOutput();
   run();
   const offMotion = reducedMotionStore.subscribe(run);
 

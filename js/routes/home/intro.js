@@ -39,7 +39,6 @@ export function createIntro({ id, scrollIndicatorHidden = undefined }) {
   const heading = createHeading({
     level: 0,
     as: "h1",
-    className: styles.title,
     attrs: { "data-visible": "false", id: titleId },
     children: [decoder.el],
   });
@@ -120,13 +119,17 @@ export function createIntro({ id, scrollIndicatorHidden = undefined }) {
 
   async function loadThree() {
     if (destroyed) return;
-    const [sphereModule, macbookModule] = await Promise.all([
-      import("../../three/displacement-sphere.js"),
-      import("../../three/macbook.js"),
-    ]);
+    // At stacked widths the MacBook is only a faint backdrop under the hero
+    // text. Building its WebGL scene there costs GPU and battery for nothing
+    // the visitor can read, so skip it below the wide breakpoint.
+    const showMacBook = window.matchMedia("(min-width: 1041px)").matches;
+    const sphereModule = await import("../../three/displacement-sphere.js");
     if (destroyed) return;
     sphereHandle = sphereModule.createDisplacementSphere();
     sectionEl.insertBefore(sphereHandle.el, heroRowEl);
+    if (!showMacBook) return;
+    const macbookModule = await import("../../three/macbook.js");
+    if (destroyed) return;
     macbookHandle = macbookModule.createMacBook({
       textureSrc: siteUrl("assets/macbook-terminal.webp"),
       alt: "MacBook showing a Kali Linux terminal with home networking lab commands: nmap scan, python port scanner, tcpdump, and ip route",
