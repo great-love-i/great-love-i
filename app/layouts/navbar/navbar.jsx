@@ -12,14 +12,26 @@ import config from "~/config.json";
 import styles from "./navbar.module.css";
 
 export const Navbar = () => {
-  const [current, setCurrent] = useState();
+  const [current, setCurrent] = useState(
+    () => `${window.location.pathname}${window.location.hash}`,
+  );
   const [menuOpen, setMenuOpen] = useState(false);
   const [target, setTarget] = useState();
   const [headerHidden, setHeaderHidden] = useState(false);
   const location = window.location;
   const windowSize = useWindowSize();
   const isMobile = windowSize.width <= media.tablet;
+  const [prevIsMobile, setPrevIsMobile] = useState(isMobile);
   const scrollToHash = useScrollToHash();
+
+  // Close the mobile menu when the viewport grows past the mobile breakpoint,
+  // otherwise body scroll stays locked with no visible way to close it.
+  // Adjust state during render (React's documented pattern for deriving
+  // state from a changed value) instead of syncing in an effect.
+  if (prevIsMobile !== isMobile) {
+    setPrevIsMobile(isMobile);
+    if (!isMobile) setMenuOpen(false);
+  }
 
   // Hide the header while scrolling down, reveal it on scroll up (or at the
   // top). Never hide it while the mobile menu is open or focus is inside it,
@@ -64,23 +76,11 @@ export const Navbar = () => {
     };
   }, [menuOpen]);
 
-  useEffect(() => {
-    // Prevent ssr mismatch by storing this in state
-    setCurrent(`${location.pathname}${location.hash}`);
-  }, [location]);
-
   // Handle smooth scroll nav items
   useEffect(() => {
     if (!target || location.pathname !== "/") return;
-    setCurrent(`${location.pathname}${target}`);
     scrollToHash(target, () => setTarget(null));
   }, [location.pathname, scrollToHash, target]);
-
-  // Close the mobile menu when the viewport grows past the mobile breakpoint,
-  // otherwise body scroll stays locked with no visible way to close it
-  useEffect(() => {
-    if (!isMobile) setMenuOpen(false);
-  }, [isMobile]);
 
   // Trap focus inside the mobile menu while open; Escape closes and refocuses the toggle
   useEffect(() => {
@@ -190,6 +190,7 @@ export const Navbar = () => {
 
     if (hash && location.pathname === "/") {
       setTarget(`#${hash}`);
+      setCurrent(`${location.pathname}#${hash}`);
       event.preventDefault();
     }
   };

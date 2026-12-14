@@ -197,6 +197,8 @@ export function MacBook({ textureSrc, alt, decorative = true }) {
     try {
       renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });
     } catch {
+      // WebGL unavailable (scoped set-state-in-effect exception in
+      // .oxlintrc.json): render the no-canvas fallback via `failed`.
       setFailed(true);
       return undefined;
     }

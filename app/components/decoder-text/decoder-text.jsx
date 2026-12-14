@@ -34,13 +34,12 @@ export const DecoderText = memo(
     const output = useRef([{ type: CharType.Glyph, value: "" }]);
     const container = useRef();
     const reduceMotion = useReducedMotion();
-    const decoderSpringRef = useRef(null);
-    if (decoderSpringRef.current === null) {
-      decoderSpringRef.current = createSpring({ stiffness: 8, damping: 5 });
-    }
-    const decoderSpring = decoderSpringRef.current;
+    // Spring simulation state is mutable by design; hold it in a ref and
+    // only read it inside the effect below.
+    const decoderSpringRef = useRef(createSpring({ stiffness: 8, damping: 5 }));
 
     useEffect(() => {
+      const decoderSpring = decoderSpringRef.current;
       const containerInstance = container.current;
       const content = text.split("");
 
@@ -92,7 +91,7 @@ export const DecoderText = memo(
         cancelled = true;
         cancelAnimationFrame(animationFrame);
       };
-    }, [decoderSpring, reduceMotion, start, startDelay, text]);
+    }, [reduceMotion, start, startDelay, text]);
 
     return (
       <span className={classes(styles.text, className)} {...rest}>

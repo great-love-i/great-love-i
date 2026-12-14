@@ -31,7 +31,7 @@ const springConfig = {
 export const DisplacementSphere = (props) => {
   const { theme } = useTheme();
   const themeRef = useRef(theme);
-  const start = useRef(Date.now());
+  const start = useRef(0);
   const canvasRef = useRef();
   const [failed, setFailed] = useState(false);
   const renderer = useRef();
@@ -49,6 +49,7 @@ export const DisplacementSphere = (props) => {
   const rotationY = useMemo(() => createSpring(springConfig), []);
 
   useEffect(() => {
+    start.current = Date.now();
     const { innerWidth, innerHeight } = window;
     try {
       renderer.current = new WebGLRenderer({
@@ -58,6 +59,8 @@ export const DisplacementSphere = (props) => {
         powerPreference: "high-performance",
       });
     } catch {
+      // WebGL unavailable (scoped set-state-in-effect exception in
+      // .oxlintrc.json): render the no-canvas fallback via `failed`.
       setFailed(true);
       return undefined;
     }

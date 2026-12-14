@@ -27,9 +27,11 @@ export const Home = () => {
           if (entry.isIntersecting) {
             const section = entry.target;
             observer.unobserve(section);
-            setVisibleSections((prevSections) =>
-              prevSections.includes(section) ? prevSections : [...prevSections, section],
-            );
+            if (section.id) {
+              setVisibleSections((prevSections) =>
+                prevSections.includes(section.id) ? prevSections : [...prevSections, section.id],
+              );
+            }
           }
         });
       },
@@ -59,25 +61,21 @@ export const Home = () => {
     <div className={styles.home}>
       <div aria-hidden="true" focusable="false" className={styles.pageBackground} />
       <Intro id="intro" sectionRef={intro} scrollIndicatorHidden={scrollIndicatorHidden} />
-      <Profile
-        sectionRef={details}
-        visible={visibleSections.includes(details.current)}
-        id="about"
-      />
-      <TechStack sectionRef={stack} visible={visibleSections.includes(stack.current)} id="stack" />
+      <Profile sectionRef={details} visible={visibleSections.includes("about")} id="about" />
+      <TechStack sectionRef={stack} visible={visibleSections.includes("stack")} id="stack" />
       <Education
         sectionRef={education}
-        visible={visibleSections.includes(education.current)}
+        visible={visibleSections.includes("education")}
         id="education"
       />
       <Experience
         sectionRef={experience}
-        visible={visibleSections.includes(experience.current)}
+        visible={visibleSections.includes("experience")}
         id="experience"
       />
       <ContactSection
         sectionRef={homeContact}
-        visible={visibleSections.includes(homeContact.current)}
+        visible={visibleSections.includes("home-contact")}
         id="home-contact"
       />
       <Footer />

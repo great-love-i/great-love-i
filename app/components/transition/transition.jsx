@@ -4,6 +4,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
  * Enter/exit status machine ({ visible, status, nodeRef }) with optional
  * deferred unmount after the exit timeout. Replaces the former
  * AnimatePresence/usePresence wrapper.
+ *
+ * Lint exceptions (scoped in .oxlintrc.json): the setState calls in
+ * TransitionContent's effect ARE the enter/exit machine (driven by the
+ * `in` prop plus timers), and the ref object is passed — never read —
+ * to render-prop children, who attach it during commit.
  */
 export const Transition = ({ children, in: show, unmount, initial = true, onExited, ...props }) => {
   // Keep content mounted during its exit; drop it (unmount) once exited.

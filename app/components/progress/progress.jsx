@@ -2,22 +2,22 @@ import { useEffect, useRef, useState } from "react";
 import styles from "./progress.module.css";
 
 export function Progress() {
-  const [animationComplete, setAnimationComplete] = useState(false);
+  const [finished, setFinished] = useState(false);
   const [visible, setVisible] = useState(false);
-  const [state, setState] = useState("loading");
+  const [state, setState] = useState(() =>
+    document.readyState === "complete" ? "idle" : "loading",
+  );
+  const animationComplete = state === "idle" && finished;
   const progressRef = useRef();
   const timeout = useRef(0);
 
   // No client router any more: the bar tracks the initial document load.
   useEffect(() => {
-    if (document.readyState === "complete") {
-      setState("idle");
-      return undefined;
-    }
+    if (state === "idle") return undefined;
     const onLoad = () => setState("idle");
     window.addEventListener("load", onLoad, { once: true });
     return () => window.removeEventListener("load", onLoad);
-  }, []);
+  }, [state]);
 
   useEffect(() => {
     clearTimeout(timeout.current);
@@ -39,14 +39,14 @@ export function Progress() {
     const controller = new AbortController();
 
     if (state !== "idle") {
-      return setAnimationComplete(false);
+      return undefined;
     }
 
     Promise.all(
       progressRef.current.getAnimations({ subtree: true }).map((animation) => animation.finished),
     ).then(() => {
       if (controller.signal.aborted) return;
-      setAnimationComplete(true);
+      setFinished(true);
     });
 
     return () => {

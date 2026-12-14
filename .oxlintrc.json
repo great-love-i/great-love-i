@@ -4,11 +4,21 @@
   "categories": {
     "correctness": "error"
   },
-  "rules": {
-    "react/refs": "off",
-    "react/set-state-in-effect": "off",
-    "react/purity": "off"
-  },
+  "overrides": [
+    {
+      "files": ["app/components/transition/transition.jsx"],
+      "rules": {
+        "react/refs": "off",
+        "react/set-state-in-effect": "off"
+      }
+    },
+    {
+      "files": ["app/routes/home/displacement-sphere.jsx", "app/routes/home/macbook.jsx"],
+      "rules": {
+        "react/set-state-in-effect": "off"
+      }
+    }
+  ],
   "env": {
     "builtin": true
   },
