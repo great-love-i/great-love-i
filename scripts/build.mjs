@@ -57,7 +57,10 @@ const pages = [
 ];
 
 for (const [name, css] of pages) {
-  const { code } = await esbuild.transform(css, { loader: "css", minify: true });
+  // Sources live in css/ and reference ../assets/; output lives in
+  // dist/css/, one level deeper, so asset URLs need one more ../
+  const rebased = css.replaceAll("../assets/", "../../assets/");
+  const { code } = await esbuild.transform(rebased, { loader: "css", minify: true });
   fs.writeFileSync(path.join(cssOut, name), code);
   console.log(name.padEnd(14), code.length, "bytes");
 }

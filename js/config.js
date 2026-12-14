@@ -1,7 +1,9 @@
-// Site root derived from this module's URL (js/config.js sits one level
-// below the root), so links work at domain root and under a subpath
-// such as a GitHub Pages project site.
-const siteRootUrl = new URL("../", import.meta.url);
+// Site root derived from this module's URL by stripping the js/ (source)
+// or dist/js/ (bundle) segment, so links work at domain root and under a
+// subpath such as a GitHub Pages project site, bundled or not.
+const modulePath = new URL(import.meta.url).pathname;
+const rootPath = modulePath.replace(/\/(?:dist\/)?js\/[^/]+$/, "/");
+const siteRootUrl = new URL(rootPath === modulePath ? "../" : rootPath, import.meta.url);
 export const siteRoot = siteRootUrl.href;
 export const homePath = siteRootUrl.pathname;
 export const siteUrl = (path = "") => new URL(path.replace(/^\//, ""), siteRootUrl).href;

@@ -1,5 +1,4 @@
 import { h, on } from "./dom.js";
-import { siteRoot } from "./config.js";
 import { createBackToTop } from "./components/back-to-top.js";
 import { createExternalLinkGuard } from "./components/external-link-guard.js";
 import { createProgress } from "./components/progress.js";
@@ -10,24 +9,6 @@ import { storedTheme, systemTheme, themeStore } from "./store.js";
 const styles = { container: "root-container", skip: "root-skip" };
 
 const THEME_STORAGE_KEY = "theme";
-
-// Prerender same-origin pages on hover (Speculation Rules, "moderate"
-// eagerness = ~200ms hover in Chrome). Progressive enhancement: browsers
-// without support ignore it.
-const speculationRules = JSON.stringify({
-  prerender: [
-    {
-      source: "document",
-      where: {
-        and: [
-          { href_matches: `${siteRoot}*` },
-          { not: { href_matches: `${siteRoot}assets/*` } },
-        ],
-      },
-      eagerness: "moderate",
-    },
-  ],
-});
 
 export function createApp(page) {
   const rootEl = document.getElementById("root");
@@ -58,12 +39,6 @@ export function createApp(page) {
   };
   const offStorage = on(window, "storage", onStorage);
   const offSystem = on(mediaQuery, "change", onSystemChange);
-
-  // Inject the speculation rules into the head as a real script element.
-  const script = document.createElement("script");
-  script.type = "speculationrules";
-  script.textContent = speculationRules;
-  document.head.appendChild(script);
 
   const progress = createProgress();
   const skipLink = createVisuallyHidden({
@@ -96,7 +71,6 @@ export function createApp(page) {
       offTheme();
       offStorage();
       offSystem();
-      script.remove();
       progress.destroy();
       skipLink.destroy();
       navbar.destroy();
