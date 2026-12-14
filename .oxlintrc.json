@@ -12,5 +12,5 @@
   "env": {
     "builtin": true
   },
-  "ignorePatterns": ["build/**", "node_modules/**", "public/**", "directions/**"]
+  "ignorePatterns": ["build/**", "node_modules/**", "public/**"]
 }
