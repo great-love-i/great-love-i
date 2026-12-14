@@ -9,7 +9,7 @@
   "scripts": {
     "build": "remix vite:build && bun ./scripts/prerender.mjs && bun ./scripts/spa-fallback.mjs",
     "start": "bun ./server.mjs",
-    "dev": "bun ./scripts/dev.cjs && remix vite:dev",
+    "dev": "bun ./scripts/dev.js && remix vite:dev",
     "lint": "oxlint .",
     "format": "oxfmt .",
     "format:check": "oxfmt --check ."

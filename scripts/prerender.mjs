@@ -1,6 +1,4 @@
 import { createRequestHandler } from "@remix-run/server-runtime";
-import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
 
 // Build-time SSR: render every static route through the server build and
 // write real HTML into build/client, so static hosts (GitHub Pages, CDN)
@@ -17,8 +15,7 @@ for (const route of routes) {
     throw new Error(`Prerender failed for ${route}: ${response.status}`);
   }
   const html = await response.text();
-  const out = join("build/client", route === "/" ? "index.html" : `${route}/index.html`);
-  mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, html);
+  const out = route === "/" ? "build/client/index.html" : `build/client${route}/index.html`;
+  await Bun.write(out, html);
   console.info(`Prerendered ${route} -> ${out} (${html.length} bytes)`);
 }
