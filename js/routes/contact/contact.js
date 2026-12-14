@@ -51,7 +51,6 @@ export function createContact() {
   let copied = false;
   let copyFailed = false;
   let copyTimeout;
-  let sentFocusTimer;
 
   const section = createSection({ className: styles.contact });
   const sectionEl = section.el;
@@ -116,11 +115,9 @@ export function createContact() {
     // Keep DOM order form/complete panels before footer (grid areas own layout).
     sectionEl.append(footer.el);
     if (sent) {
-      // Move focus to the success heading when the form swaps out;
-      // autoFocus does not fire reliably inside Transition
-      sentFocusTimer = setTimeout(() => {
-        document.getElementById("contact-complete-title")?.focus();
-      }, 50);
+      // setIn above mounts the complete panel synchronously, so its
+      // heading exists now; move focus straight to it.
+      document.getElementById("contact-complete-title")?.focus();
     }
   }
 
@@ -319,12 +316,9 @@ export function createContact() {
     iconHoverShift: true,
     icon: "chevron-right",
     onClick: () => {
+      // Form remounts synchronously inside setIn; focus it directly.
       setSent(false);
-      requestAnimationFrame(() =>
-        requestAnimationFrame(() => {
-          if (!destroyed) document.getElementById("contact-email")?.focus();
-        }),
-      );
+      if (!destroyed) document.getElementById("contact-email")?.focus();
     },
     children: "Edit message",
   });
@@ -380,7 +374,6 @@ export function createContact() {
     destroy() {
       destroyed = true;
       clearTimeout(copyTimeout);
-      clearTimeout(sentFocusTimer);
       offSubmit?.();
       offEmailField();
       offMessageField();
