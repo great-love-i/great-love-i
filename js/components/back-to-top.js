@@ -20,9 +20,8 @@ export function createBackToTop() {
       tabindex: "-1",
     },
     onClick: () => {
-      // Contact and 404 have no #intro; move focus before the button hides itself.
-      const focusTarget = document.getElementById("intro") || document.getElementById("main-content");
-      focusTarget?.focus({ preventScroll: true });
+      // Focus the document start so Tab resumes at the top on every page.
+      document.getElementById("main-content")?.focus({ preventScroll: true });
       window.scrollTo({ top: 0, behavior: reducedMotionStore.get() ? "auto" : "smooth" });
     },
   });
@@ -39,7 +38,9 @@ export function createBackToTop() {
   }
 
   function onScroll() {
-    visible = window.scrollY > SHOW_AFTER;
+    const next = window.scrollY > SHOW_AFTER;
+    if (next === visible) return;
+    visible = next;
     render();
   }
   onScroll();

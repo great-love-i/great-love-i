@@ -29,9 +29,7 @@
     padding-top: env(safe-area-inset-top);
     padding-inline: max(var(--spaceOuter), env(safe-area-inset-left))
       max(var(--spaceOuter), env(safe-area-inset-right));
-    background: color-mix(in lab, var(--background) 82%, transparent);
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
+    background: var(--background);
     border-bottom: 1px solid color-mix(in lab, var(--text) 10%, transparent);
   }
 
@@ -39,6 +37,7 @@
     display: flex;
     align-items: center;
     color: var(--textTitle);
+    min-height: 2.75rem;
     padding: var(--spaceS) 0;
   }
 
@@ -75,7 +74,8 @@
 
     &:hover,
     &:active,
-    &[aria-current="page"] {
+    &[aria-current="page"],
+    &[aria-current="location"] {
       color: var(--textTitle);
     }
 
@@ -98,19 +98,18 @@
 
     &:hover::after,
     &:active::after,
-    &[aria-current="page"]::after {
+    &[aria-current="page"]::after,
+    &[aria-current="location"]::after {
       transform: scaleX(1) translateZ(0);
       transform-origin: left;
     }
   }
 
   .nav-mobileNav {
-    --backdrop: blur(24px);
-
     position: fixed;
     inset: 0;
     padding-top: calc(var(--headerHeight) + env(safe-area-inset-top));
-    background: color-mix(in lab, var(--background) 70%, transparent);
+    background: var(--background);
     transform: translate3d(0, -100%, 0);
     transition-property: background;
     transition-duration: var(--durationL);
@@ -122,8 +121,6 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     padding-bottom: env(safe-area-inset-bottom);
-    -webkit-backdrop-filter: var(--backdrop);
-    backdrop-filter: var(--backdrop);
 
     /* Safe centering: auto margins center tall content but let short
        landscape screens scroll instead of clipping the first/last links */
@@ -193,11 +190,13 @@
       transform-origin: left;
     }
 
-    &[aria-current="page"] {
+    &[aria-current="page"],
+    &[aria-current="location"] {
       color: var(--textTitle);
     }
 
-    &[aria-current="page"]::after {
+    &[aria-current="page"],
+    &[aria-current="location"]::after {
       transform: scaleX(1) translateY(-1px);
       transform-origin: left;
     }

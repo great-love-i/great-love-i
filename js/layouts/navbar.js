@@ -27,12 +27,13 @@ export function createNavbar() {
   let target = null;
   let headerHidden = false;
   let destroyed = false;
+  let offHashChange = null;
 
   const themeToggle = createThemeToggle();
 
   const getCurrent = (url = "") => {
     const nonTrailing = current?.endsWith("/") ? current?.slice(0, -1) : current;
-    if (url === nonTrailing) return "page";
+    if (url === nonTrailing) return url.includes("#") ? "location" : "page";
     return undefined;
   };
 
@@ -173,8 +174,7 @@ export function createNavbar() {
       requestAnimationFrame(() => {
         ticking = false;
         const y = window.scrollY;
-        const header = document.querySelector("header");
-        const focusInside = header?.contains(document.activeElement);
+        const focusInside = headerEl.contains(document.activeElement);
 
         if (menuOpen || focusInside || y <= 8) {
           setHeaderHidden(false);
@@ -190,7 +190,7 @@ export function createNavbar() {
     // Focus can land in the header without a scroll event (keyboard tab), and
     // the header is only translated off-screen, not removed from the tab order.
     const onFocusIn = (event) => {
-      if (document.querySelector("header")?.contains(event.target)) {
+      if (headerEl.contains(event.target)) {
         setHeaderHidden(false);
       }
     };
@@ -229,9 +229,8 @@ export function createNavbar() {
 
     // The menu covers the page, so make everything except the header inert:
     // screen readers then cannot browse content behind the overlay.
-    const header = document.querySelector("header");
     const background = [...document.querySelectorAll("#root > *")].filter(
-      (element) => element !== header && element.tagName !== "DIALOG",
+      (element) => element !== headerEl && element.tagName !== "DIALOG",
     );
     background.forEach((element) => {
       element.inert = true;
@@ -240,9 +239,9 @@ export function createNavbar() {
 
     // Links are visibility:hidden until the enter transition flips data-visible
     // (a commit or two later), so focus once they are focusable
-    menuFocusTimer = setTimeout(() => {
+    menuFocusTimer = requestAnimationFrame(() => {
       document.querySelector("#mobile-nav a")?.focus();
-    }, 100);
+    });
 
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
@@ -252,8 +251,8 @@ export function createNavbar() {
       }
       if (event.key !== "Tab") return;
 
-      const focusable = header
-        ? [...header.querySelectorAll("a[href], button:not([disabled])")].filter(
+      const focusable = headerEl
+        ? [...headerEl.querySelectorAll("a[href], button:not([disabled])")].filter(
             (element) => element.offsetParent !== null,
           )
         : [];
@@ -274,7 +273,7 @@ export function createNavbar() {
     return undefined;
   }
   function teardownMenuEffect() {
-    clearTimeout(menuFocusTimer);
+    cancelAnimationFrame(menuFocusTimer);
     document.body.style.overflow = "";
     menuBackground.forEach((element) => {
       element.inert = false;
@@ -364,6 +363,16 @@ export function createNavbar() {
     el: headerEl,
     mount() {
       setupScrollSpy();
+      const followHash = () => {
+        const hash = window.location.hash;
+        if (hash && isHomePath()) {
+          target = hash;
+          setCurrent(`${window.location.pathname}${hash}`);
+          runScrollTarget();
+        }
+      };
+      offHashChange = on(window, "hashchange", followHash);
+      followHash();
     },
     destroy() {
       if (destroyed) return;
@@ -371,6 +380,7 @@ export function createNavbar() {
       teardownScrollEffect();
       teardownMenuEffect();
       cancelScroll?.();
+      offHashChange?.();
       offWindowSize();
       scrollSpyObserver?.disconnect();
       offLogoClick();
