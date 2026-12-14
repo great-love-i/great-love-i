@@ -33,7 +33,7 @@ bun run test
 bun run typecheck
 ```
 
-`bun run typecheck` runs `tsc` over the JavaScript sources (`checkJs` in `tsconfig.json`, gradual mode: JSX/prop and shape errors are enforced, implicit-any parameters are not yet). The same `tsconfig.json` also carries the `~/*` path alias that `vite.config.js` reads.
+`bun run typecheck` runs Bun's native type checker (`bun check`) over the JavaScript sources (`checkJs` in `tsconfig.json`, gradual mode: JSX/prop and shape errors are enforced, implicit-any parameters are not yet). The same `tsconfig.json` also carries the `~/*` path alias that `vite.config.js` reads.
 
 GitHub Actions (`.github/workflows/ci.yml`) runs lint, format check, tests, typecheck, and build on every push and pull request, with the Bun version taken from `packageManager` in `package.json`.
 
