@@ -10,6 +10,7 @@
     "build": "vite build",
     "start": "bun ./server.mjs",
     "dev": "bun ./scripts/dev.js && vite",
+    "test": "bun test",
     "lint": "oxlint .",
     "format": "oxfmt .",
     "format:check": "oxfmt --check ."
