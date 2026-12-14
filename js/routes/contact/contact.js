@@ -11,6 +11,7 @@ import { createText } from "../../components/text.js";
 import { createTransition } from "../../components/transition.js";
 import { createVisuallyHidden } from "../../components/visually-hidden.js";
 import { createFormInput } from "../../store.js";
+import { delay } from "../../utils/delay.js";
 import { cssProps, msToNum, numToMs } from "../../utils/style.js";
 import { durationM, durationS, durationXS } from "../../utils/theme-tokens.js";
 
@@ -87,7 +88,14 @@ export function createContact() {
 
   async function handleCopyEmail() {
     try {
-      await navigator.clipboard.writeText(CONTACT_EMAIL);
+      // Race a timeout: a clipboard promise that never settles must still
+      // fall into the failure state instead of leaving the button dead.
+      await Promise.race([
+        navigator.clipboard.writeText(CONTACT_EMAIL),
+        delay(3000).then(() => {
+          throw new Error("clipboard write timed out");
+        }),
+      ]);
       copied = true;
       copyFailed = false;
     } catch {
