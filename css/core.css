@@ -1033,45 +1033,41 @@
     padding: var(--spaceS) 0;
   }
 
+  /* Popup menu anchored under the hamburger toggle (non-modal: the page
+     behind stays live; outside click / scroll / Escape dismiss it). */
   .nav-mobileNav {
-    position: fixed;
-    inset: 0;
-    padding-top: calc(var(--headerHeight) + env(safe-area-inset-top));
-    background: var(--background);
-    transform: translate3d(0, -100%, 0);
-    transition-property: background;
-    transition-duration: var(--durationL);
+    position: absolute;
+    top: calc(100% + var(--spaceS));
+    inset-inline-end: max(var(--spaceOuter), env(safe-area-inset-right));
+    width: min(19rem, calc(100vw - var(--spaceOuter) * 2));
+    max-height: calc(100dvh - var(--headerHeight) - var(--spaceXL));
+    padding: var(--spaceS);
+    background: var(--backgroundLight);
+    border: 1px solid color-mix(in lab, var(--accent) 35%, transparent);
+    box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.35);
+    opacity: 0;
+    transform: translate3d(0, calc(var(--spaceS) * -1), 0);
+    transition-property: opacity, visibility, background;
+    transition-duration: var(--durationS);
     transition-timing-function: var(--bezierFastoutSlowin);
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    justify-content: flex-start;
-    padding-inline: var(--spaceOuter);
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding-bottom: env(safe-area-inset-bottom);
-
-    /* Anchor the list under the header; the trailing auto margin absorbs
-       spare height and collapses so short landscape screens can scroll
-       instead of clipping the last links. */
-    & > :last-child {
-      margin-bottom: auto;
-    }
 
     @media (prefers-reduced-motion: no-preference) {
-      transition-property: transform, background;
+      transition-property: transform, opacity, visibility, background;
     }
 
     &[data-visible="true"] {
       transform: none;
+      opacity: 1;
     }
-
   }
 
   .nav-mobileNavLink {
-    width: min(100%, var(--maxWidthL));
-    margin-inline: auto;
-    font-size: var(--fontSizeH3);
+    font-size: var(--fontSizeBodyL);
     font-weight: var(--fontWeightMedium);
     text-align: start;
     text-decoration: none;
@@ -1090,8 +1086,8 @@
       transform: translate3d(0, calc(var(--spaceXL) * -1), 0);
     }
 
-    &:last-child {
-      border-bottom: 1px solid color-mix(in lab, var(--text) 12%, transparent);
+    &:first-child {
+      border-top: 0;
     }
 
     &::after {

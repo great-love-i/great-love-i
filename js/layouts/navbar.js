@@ -194,23 +194,15 @@ export function createNavbar() {
 
   // --- Mobile menu effect
   let offMenuKeyDown = null;
+  let offMenuOutside = null;
+  let offMenuScroll = null;
   let menuFocusTimer = null;
-  let menuBackground = [];
   function setupMenuEffect() {
     teardownMenuEffect();
     if (!menuOpen) return undefined;
 
-    document.body.style.overflow = "hidden";
-
-    // The menu covers the page, so make everything except the header inert:
-    // screen readers then cannot browse content behind the overlay.
-    const background = [...document.querySelectorAll("#root > *")].filter(
-      (element) => element !== headerEl && element.tagName !== "DIALOG",
-    );
-    background.forEach((element) => {
-      element.inert = true;
-    });
-    menuBackground = background;
+    // Popup menu anchored at the toggle: the page behind stays live, so
+    // no inert/overflow lock. It dismisses on outside click or scroll.
 
     // Links are visibility:hidden until the enter transition flips data-visible
     // (a commit or two later), so focus once they are focusable
@@ -245,17 +237,25 @@ export function createNavbar() {
     };
 
     offMenuKeyDown = on(document, "keydown", handleKeyDown);
+    offMenuOutside = on(document, "pointerdown", (event) => {
+      if (!headerEl.contains(event.target)) setMenuOpen(false);
+    });
+    offMenuScroll = on(
+      window,
+      "scroll",
+      () => setMenuOpen(false),
+      { passive: true },
+    );
     return undefined;
   }
   function teardownMenuEffect() {
     cancelAnimationFrame(menuFocusTimer);
-    document.body.style.overflow = "";
-    menuBackground.forEach((element) => {
-      element.inert = false;
-    });
-    menuBackground = [];
     offMenuKeyDown?.();
     offMenuKeyDown = null;
+    offMenuOutside?.();
+    offMenuOutside = null;
+    offMenuScroll?.();
+    offMenuScroll = null;
   }
 
   function setMenuOpen(next) {
