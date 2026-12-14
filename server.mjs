@@ -43,7 +43,7 @@ Bun.serve({
   async fetch(request) {
     const { pathname } = new URL(request.url);
 
-    if (request.method === "GET") {
+    if (request.method === "GET" || request.method === "HEAD") {
       const file = await staticFile(pathname);
       if (file) {
         const headers = {
@@ -53,8 +53,23 @@ Bun.serve({
         };
         const acceptsGzip = request.headers.get("accept-encoding")?.includes("gzip");
         if (acceptsGzip && COMPRESSIBLE.test(file.name) && file.size > 1024) {
-          return new Response(await gzipBody(`${pathname}:${file.size}`, file), {
+          const body = await gzipBody(`${pathname}:${file.size}`, file);
+          if (request.method === "HEAD") {
+            return new Response(null, {
+              headers: {
+                ...headers,
+                "Content-Encoding": "gzip",
+                "Content-Length": String(body.byteLength),
+              },
+            });
+          }
+          return new Response(body, {
             headers: { ...headers, "Content-Encoding": "gzip" },
+          });
+        }
+        if (request.method === "HEAD") {
+          return new Response(null, {
+            headers: { ...headers, "Content-Length": String(file.size) },
           });
         }
         return new Response(file, { headers });
@@ -62,11 +77,15 @@ Bun.serve({
     }
 
     const notFound = Bun.file(`${clientDir}/404.html`);
+    const head = request.method === "HEAD";
     if (await notFound.exists()) {
-      return new Response(notFound, { status: 404, headers: { "Cache-Control": "no-cache" } });
+      return new Response(head ? null : notFound, {
+        status: 404,
+        headers: { "Cache-Control": "no-cache" },
+      });
     }
 
-    return new Response("Not found", { status: 404 });
+    return new Response(head ? null : "Not found", { status: 404 });
   },
 });
 
