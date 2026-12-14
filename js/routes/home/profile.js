@@ -1,4 +1,5 @@
 import { h } from "../../dom.js";
+import { siteUrl } from "../../config.js";
 import { createButton } from "../../components/button.js";
 import { createDivider } from "../../components/divider.js";
 import { createLink } from "../../components/link.js";
@@ -60,7 +61,7 @@ function createProfileContent(api) {
   const button = createButton({
     secondary: true,
     className: styles.button,
-    href: "/contact",
+    href: siteUrl("contact"),
     icon: "send",
     attrs: { "data-visible": "false" },
     children: "Send me a message",

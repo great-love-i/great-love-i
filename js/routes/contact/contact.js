@@ -1,5 +1,5 @@
 import { h, on } from "../../dom.js";
-import { config } from "../../config.js";
+import { config, siteUrl } from "../../config.js";
 import { createButton } from "../../components/button.js";
 import { createDecoderText } from "../../components/decoder-text.js";
 import { createDivider } from "../../components/divider.js";
@@ -331,7 +331,7 @@ export function createContact() {
     secondary: true,
     iconHoverShift: true,
     className: styles.completeButton,
-    href: "/",
+    href: siteUrl(""),
     icon: "chevron-right",
     attrs: { "data-status": "exited", style: getDelay(durationM) },
     children: "Back to homepage",

@@ -1,25 +1,25 @@
-import { config } from "../config.js";
+import { config, sitePath } from "../config.js";
 
 export const navLinks = [
   {
     label: "About",
-    pathname: "/#about",
+    pathname: sitePath("#about"),
   },
   {
     label: "Tech Stack",
-    pathname: "/#stack",
+    pathname: sitePath("#stack"),
   },
   {
     label: "Education",
-    pathname: "/#education",
+    pathname: sitePath("#education"),
   },
   {
     label: "Experience",
-    pathname: "/#experience",
+    pathname: sitePath("#experience"),
   },
   {
     label: "Contact",
-    pathname: "/contact",
+    pathname: sitePath("contact"),
   },
 ];
 

@@ -18,8 +18,8 @@
       "type": "image/png"
     }
   ],
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "../",
+  "scope": "../",
   "display": "standalone",
   "theme_color": "#111111",
   "background_color": "#111111"

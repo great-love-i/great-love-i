@@ -1,4 +1,5 @@
 import { h } from "../dom.js";
+import { siteUrl } from "../config.js";
 import { createButton } from "../components/button.js";
 import { createDecoderText } from "../components/decoder-text.js";
 import { createHeading } from "../components/heading.js";
@@ -66,7 +67,7 @@ export function createError({ error }) {
     secondary: true,
     iconHoverShift: true,
     className: styles.button,
-    href: "/",
+    href: siteUrl(""),
     icon: "chevron-right",
     attrs: { "data-visible": "false" },
     children: "Back to homepage",
@@ -74,14 +75,14 @@ export function createError({ error }) {
   const experienceButton = createButton({
     secondary: true,
     iconHoverShift: true,
-    href: "/#experience",
+    href: siteUrl("#experience"),
     icon: "chevron-right",
     children: "View experience",
   });
   const contactButton = createButton({
     secondary: true,
     iconHoverShift: true,
-    href: "/contact",
+    href: siteUrl("contact"),
     icon: "chevron-right",
     children: "Contact",
   });

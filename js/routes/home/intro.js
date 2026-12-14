@@ -1,5 +1,5 @@
 import { h, on } from "../../dom.js";
-import { config } from "../../config.js";
+import { config, siteUrl } from "../../config.js";
 import { createButton } from "../../components/button.js";
 import { createDecoderText } from "../../components/decoder-text.js";
 import { createHeading } from "../../components/heading.js";
@@ -55,13 +55,13 @@ export function createIntro({ id, scrollIndicatorHidden = undefined }) {
   }
 
   const projectsButton = createButton({
-    href: "/#experience",
+    href: siteUrl("#experience"),
     className: styles.cta,
     onClick: handleScrollClick,
     children: "Projects",
   });
   const contactButton = createButton({
-    href: "/contact",
+    href: siteUrl("contact"),
     className: styles.ctaSecondary,
     children: "Contact",
   });
@@ -84,7 +84,7 @@ export function createIntro({ id, scrollIndicatorHidden = undefined }) {
   const scrollIndicatorEl = h(
     "a",
     {
-      href: "/#about",
+      href: siteUrl("#about"),
       class: styles.scrollIndicator,
       "data-status": "exited",
       ...(scrollIndicatorHidden !== undefined ? { "data-hidden": `${scrollIndicatorHidden}` } : {}),
@@ -128,7 +128,7 @@ export function createIntro({ id, scrollIndicatorHidden = undefined }) {
     sphereHandle = sphereModule.createDisplacementSphere();
     sectionEl.insertBefore(sphereHandle.el, heroRowEl);
     macbookHandle = macbookModule.createMacBook({
-      textureSrc: "/assets/macbook-terminal.webp",
+      textureSrc: siteUrl("assets/macbook-terminal.webp"),
       alt: "MacBook showing a Kali Linux terminal with home networking lab commands: nmap scan, python port scanner, tcpdump, and ip route",
       decorative: false,
     });

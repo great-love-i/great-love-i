@@ -1,5 +1,5 @@
 import { h } from "../../dom.js";
-import { config } from "../../config.js";
+import { config, siteUrl } from "../../config.js";
 import { createButton } from "../../components/button.js";
 import { socialLinks } from "../../layouts/nav-data.js";
 import { createRevealSection, createSectionHeader } from "./section-shell.js";
@@ -25,7 +25,7 @@ function createContactSectionContent(api) {
   });
 
   const messageButton = createButton({
-    href: "/contact",
+    href: siteUrl("contact"),
     icon: "send",
     children: "Send me a message",
   });

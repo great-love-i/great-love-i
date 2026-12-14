@@ -1,5 +1,5 @@
 import { h, on } from "../dom.js";
-import { config } from "../config.js";
+import { config, homePath, isHomePath, siteUrl } from "../config.js";
 import { createIcon } from "../components/icon.js";
 import { createMonogram } from "../components/monogram.js";
 import { createTransition } from "../components/transition.js";
@@ -85,7 +85,7 @@ export function createNavbar() {
   const logoEl = h(
     "a",
     {
-      href: window.location.pathname === "/" ? "/#intro" : "/",
+      href: isHomePath() ? siteUrl("#intro") : siteUrl(""),
       class: styles.logo,
       "aria-label": `S_ ${config.name}, ${config.role}`,
     },
@@ -244,7 +244,7 @@ export function createNavbar() {
   function runScrollTarget() {
     cancelScroll?.();
     cancelScroll = null;
-    if (!target || window.location.pathname !== "/") return;
+    if (!target || !isHomePath()) return;
     cancelScroll = scrollToHash(target, () => {
       target = null;
     });
@@ -346,7 +346,7 @@ export function createNavbar() {
   // this factory runs (app.js calls mount() once assembled, like React effects).
   let scrollSpyObserver = null;
   function setupScrollSpy() {
-    if (scrollSpyObserver || window.location.pathname !== "/") return;
+    if (scrollSpyObserver || !isHomePath()) return;
     const hashById = {
       intro: "#intro",
       about: "#about",
@@ -363,7 +363,7 @@ export function createNavbar() {
         (entries) => {
           for (const entry of entries) {
             if (entry.isIntersecting) {
-              setCurrent(`/${hashById[entry.target.id]}`);
+              setCurrent(`${homePath}${hashById[entry.target.id]}`);
             }
           }
         },
@@ -377,7 +377,7 @@ export function createNavbar() {
     const hash = event.currentTarget.href.split("#")[1];
     target = null;
 
-    if (hash && window.location.pathname === "/") {
+    if (hash && isHomePath()) {
       target = `#${hash}`;
       setCurrent(`${window.location.pathname}#${hash}`);
       event.preventDefault();

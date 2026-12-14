@@ -1,5 +1,5 @@
 import { h, on } from "./dom.js";
-import { config } from "./config.js";
+import { siteRoot } from "./config.js";
 import { createBackToTop } from "./components/back-to-top.js";
 import { createExternalLinkGuard } from "./components/external-link-guard.js";
 import { createProgress } from "./components/progress.js";
@@ -20,8 +20,8 @@ const speculationRules = JSON.stringify({
       source: "document",
       where: {
         and: [
-          { href_matches: `${config.url}/*` },
-          { not: { href_matches: `${config.url}/assets/*` } },
+          { href_matches: `${siteRoot}*` },
+          { not: { href_matches: `${siteRoot}assets/*` } },
         ],
       },
       eagerness: "moderate",

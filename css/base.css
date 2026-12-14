@@ -20,8 +20,6 @@
   html,
   body {
     font-family: var(--fontStack);
-    font-size: var(--fontSizeBodyM);
-    line-height: var(--lineHeightBody);
     font-weight: var(--fontWeightRegular);
     background-color: var(--background);
     transition: var(--durationM) ease;
@@ -33,6 +31,12 @@
     &:focus {
       outline: none;
     }
+  }
+
+  /* Body only: setting font-size on html would rescale every rem token */
+  body {
+    font-size: var(--fontSizeBodyM);
+    line-height: var(--lineHeightBody);
   }
 
   :where(code, pre) {
