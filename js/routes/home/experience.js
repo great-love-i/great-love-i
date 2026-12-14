@@ -57,7 +57,7 @@ function createExperienceContent(api) {
         {
           class: styles.entry,
           "data-visible": "false",
-          style: { transitionDelay: `${index * 120}ms` },
+          style: { transitionDelay: `${index * 60}ms` },
         },
         h(
           "div",

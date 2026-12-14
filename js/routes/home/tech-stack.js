@@ -43,7 +43,7 @@ function createTechStackContent(api) {
         {
           class: styles.row,
           "data-visible": "false",
-          style: { transitionDelay: `${index * 120}ms` },
+          style: { transitionDelay: `${index * 60}ms` },
         },
         h("h3", { class: styles.cardTitle }, group.label),
         h(

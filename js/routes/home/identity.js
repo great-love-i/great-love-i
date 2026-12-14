@@ -40,7 +40,7 @@ function createIdentityContent(api) {
         {
           class: styles.row,
           "data-visible": "false",
-          style: { transitionDelay: `${index * 120}ms` },
+          style: { transitionDelay: `${index * 60}ms` },
         },
         h("dt", { class: styles.label }, entry.label),
         h("dd", { class: styles.value }, entry.value),
