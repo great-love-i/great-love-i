@@ -224,6 +224,7 @@ export function createContact() {
     label: "Message",
     name: "message",
     maxLength: MAX_MESSAGE_LENGTH,
+    enterKeyHint: "send",
     value: "",
     hintId: "contact-hint",
     id: "contact-message",
@@ -290,7 +291,7 @@ export function createContact() {
   let completeEl = null;
   const completeTitle = createHeading({
     level: 3,
-    as: "h1",
+    as: "h2",
     className: styles.completeTitle,
     attrs: { id: "contact-complete-title", tabindex: "-1", "data-status": "exited" },
     children: "Opening your mail app",
