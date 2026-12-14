@@ -281,12 +281,21 @@ export function createContact() {
         messageInput.el,
         h(
           "p",
-          { class: styles.hint, id: "contact-hint" },
+          {
+            class: styles.hint,
+            id: "contact-hint",
+            "data-status": "exited",
+            style: getDelay(durationS, initDelay),
+          },
           "Opens your mail app with this message ready to send.",
         ),
         h(
           "p",
-          { class: styles.completeEmail },
+          {
+            class: styles.completeEmail,
+            "data-status": "exited",
+            style: getDelay(durationS, initDelay),
+          },
           "Prefer email directly? ",
           h("a", { href: `mailto:${CONTACT_EMAIL}` }, h("span", { translate: "no" }, CONTACT_EMAIL)),
         ),

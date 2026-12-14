@@ -256,6 +256,12 @@
 }
 
 .contact-hint {
+  transition: opacity var(--durationM) ease;
+
+  &[data-status="exiting"] {
+    opacity: 0;
+  }
+
   margin-top: var(--spaceM);
   color: var(--textLight);
   font-size: var(--fontSizeBodyM);
@@ -263,6 +269,12 @@
 }
 
 .contact-completeEmail {
+  transition: opacity var(--durationM) ease;
+
+  &[data-status="exiting"] {
+    opacity: 0;
+  }
+
   margin-top: var(--spaceL);
   font-size: var(--fontSizeBodyL);
 
