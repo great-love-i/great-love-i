@@ -104,36 +104,6 @@
     }
   }
 
-  .nav-navIcons {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    z-index: var(--zIndex2);
-  }
-
-  .nav-navIconLink {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: var(--spaceS);
-    min-width: var(--space2XL);
-    min-height: var(--space2XL);
-    color: var(--textLight);
-    transition: color var(--durationM) var(--bezierFastoutSlowin);
-
-    &:hover,
-    &:active {
-      color: var(--accent);
-    }
-  }
-
-  .nav-navIcon {
-    fill: currentColor;
-    transition: fill var(--durationM) ease;
-  }
-
   .nav-mobileNav {
     --backdrop: blur(24px);
 
@@ -177,9 +147,6 @@
       transform: none;
     }
 
-    & .nav-navIcons {
-      margin-top: var(--spaceL);
-    }
   }
 
   .nav-mobileNavLink {

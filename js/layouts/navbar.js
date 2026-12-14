@@ -1,6 +1,5 @@
 import { h, on } from "../dom.js";
 import { config, homePath, isHomePath, siteUrl } from "../config.js";
-import { createIcon } from "../components/icon.js";
 import { createMonogram } from "../components/monogram.js";
 import { createTransition } from "../components/transition.js";
 import { scrollToHash } from "../router.js";
@@ -9,7 +8,7 @@ import { applyStyleProps, cssProps, media, msToNum, numToMs } from "../utils/sty
 import { durationL, durationS } from "../utils/theme-tokens.js";
 import { createNavToggle } from "./nav-toggle.js";
 import { createThemeToggle } from "./theme-toggle.js";
-import { navLinks, socialLinks } from "./nav-data.js";
+import { navLinks } from "./nav-data.js";
 
 const styles = {
   navbar: "nav-navbar",
@@ -18,37 +17,9 @@ const styles = {
   nav: "nav-nav",
   navList: "nav-navList",
   navLink: "nav-navLink",
-  navIcons: "nav-navIcons",
-  navIconLink: "nav-navIconLink",
-  navIcon: "nav-navIcon",
   mobileNav: "nav-mobileNav",
   mobileNavLink: "nav-mobileNavLink",
 };
-
-function createNavbarIcons() {
-  const icons = socialLinks.map(({ label, url, icon }) => {
-    const iconHandle = createIcon({ className: styles.navIcon, icon, attrs: { "aria-hidden": "true" } });
-    const el = h(
-      "a",
-      {
-        class: styles.navIconLink,
-        "aria-label": `${label} (opens in new tab)`,
-        href: url,
-        target: "_blank",
-        rel: "noopener noreferrer",
-      },
-      iconHandle.el,
-    );
-    return { el, destroy: iconHandle.destroy };
-  });
-  const el = h("div", { class: styles.navIcons }, icons.map((i) => i.el));
-  return {
-    el,
-    destroy() {
-      icons.forEach((i) => i.destroy());
-    },
-  };
-}
 
 export function createNavbar() {
   let current = `${window.location.pathname}${window.location.hash}`;
@@ -57,7 +28,6 @@ export function createNavbar() {
   let headerHidden = false;
   let destroyed = false;
 
-  const desktopIcons = createNavbarIcons();
   const themeToggle = createThemeToggle();
 
   const getCurrent = (url = "") => {
@@ -99,8 +69,6 @@ export function createNavbar() {
     onClick: () => setMenuOpen(!menuOpen),
   });
 
-  const mobileIcons = createNavbarIcons();
-
   const innerEl = h(
     "div",
     { class: styles.inner },
@@ -109,7 +77,6 @@ export function createNavbar() {
       "nav",
       { class: styles.nav, "aria-label": "Primary" },
       h("div", { class: styles.navList }, desktopLinkEls.map((l) => l.el)),
-      desktopIcons.el,
     ),
     themeToggle.el,
     navToggle.el,
@@ -149,7 +116,7 @@ export function createNavbar() {
       mobileNavEl = h(
         "nav",
         { id: "mobile-nav", "aria-label": "Mobile", class: styles.mobileNav, "data-visible": "false" },
-        [...mobileLinkEls, mobileIcons.el],
+        [...mobileLinkEls],
       );
       nodeRef.current = mobileNavEl;
       return mobileNavEl;
@@ -409,8 +376,6 @@ export function createNavbar() {
       offLogoClick();
       desktopLinkEls.forEach((l) => l.off());
       mobileTransition.destroy();
-      desktopIcons.destroy();
-      mobileIcons.destroy();
       themeToggle.destroy();
       navToggle.destroy();
       monogram.destroy();
