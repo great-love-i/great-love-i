@@ -1,14 +1,12 @@
 // Production static server (Bun). Serves the Vite build output with cache
 // headers per file type. Run after `bun run build`: `bun start`
-import { gzipSync } from "node:zlib";
-
 const clientDir = `${import.meta.dir}/build/client`;
 const COMPRESSIBLE = /\.(html|css|js|mjs|json|svg|txt|xml)$/;
 const gzipCache = new Map();
 
 async function gzipBody(pathname, file) {
   if (!gzipCache.has(pathname)) {
-    gzipCache.set(pathname, gzipSync(new Uint8Array(await file.arrayBuffer())));
+    gzipCache.set(pathname, Bun.gzipSync(new Uint8Array(await file.arrayBuffer())));
   }
   return gzipCache.get(pathname);
 }
