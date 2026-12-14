@@ -227,6 +227,7 @@ export function createMacBook({ textureSrc, alt, decorative = true }) {
       return;
     }
 
+    let cancelled = false;
     const onContextLost = (event) => {
       event.preventDefault();
       if (cancelled) return;
@@ -322,7 +323,6 @@ export function createMacBook({ textureSrc, alt, decorative = true }) {
     bezel.position.set(0, LID_H / 2 - 0.02, LID_T / 2 + 0.004);
     lid.add(bezel);
 
-    let cancelled = false;
     let tickQueued = false;
     let rafId;
     let textureDirty = true;
@@ -414,10 +414,12 @@ export function createMacBook({ textureSrc, alt, decorative = true }) {
     // before the tick's own rAF so the tick sees the fresh rect). Reading
     // layout on every raw scroll event forced a reflow per event.
     let measureQueued = false;
+    let measureFrame = null;
     const onScroll = () => {
       if (!measureQueued) {
         measureQueued = true;
-        requestAnimationFrame(() => {
+        measureFrame = requestAnimationFrame(() => {
+          measureFrame = null;
           measureQueued = false;
           measure();
         });
@@ -536,6 +538,7 @@ export function createMacBook({ textureSrc, alt, decorative = true }) {
     cleanupScene = () => {
       cancelled = true;
       cancelAnimationFrame(rafId);
+      cancelAnimationFrame(measureFrame);
       canvas.removeEventListener("webglcontextlost", onContextLost);
       offReducedMotion?.();
       offScroll();
