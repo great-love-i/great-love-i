@@ -128,7 +128,7 @@ export const Contact = () => {
               enterKeyHint="next"
               id="contact-email"
               onKeyDown={(event) => {
-                if (event.key === "Enter") {
+                if (event.key === "Enter" && !event.isComposing && event.keyCode !== 229) {
                   event.preventDefault();
                   document.getElementById("contact-message")?.focus();
                 }
