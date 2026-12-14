@@ -46,7 +46,7 @@
     display: flex;
     align-items: center;
     gap: var(--spaceM);
-    margin-left: auto;
+    margin-inline-start: auto;
 
     @media (max-width: 1040px), (max-height: 696px) and (max-width: 1040px) {
       display: none;
@@ -71,13 +71,7 @@
     display: inline-flex;
     align-items: center;
 
-    @media (pointer: coarse) {
-      min-height: 2.75rem;
-    }
-
-    @media (pointer: fine) {
-      min-height: 2.75rem;
-    }
+    min-height: 2.75rem;
 
     &:hover,
     &:active,
@@ -88,9 +82,8 @@
     &::after {
       content: "";
       position: absolute;
-      right: var(--spaceM);
+      inset-inline: var(--spaceM);
       bottom: 0;
-      left: var(--spaceM);
       height: 2px;
       background: var(--accent);
       transform: scaleX(0) translateZ(0);
@@ -146,7 +139,7 @@
 
     position: fixed;
     inset: 0;
-    padding-top: var(--headerHeight);
+    padding-top: calc(var(--headerHeight) + env(safe-area-inset-top));
     background: color-mix(in lab, var(--background) 70%, transparent);
     transform: translate3d(0, -100%, 0);
     transition-property: background;
@@ -213,8 +206,7 @@
       content: "";
       position: absolute;
       top: 50%;
-      right: var(--space3XL);
-      left: var(--space3XL);
+      inset-inline: var(--space3XL);
       height: 4px;
       background: var(--accent);
       transform: scaleX(0) translateY(-1px);

@@ -16,14 +16,14 @@
 
 .exp-entry {
   position: relative;
-  padding-left: calc(var(--spaceXL) + var(--spaceS));
+  padding-inline-start: calc(var(--spaceXL) + var(--spaceS));
   opacity: 0;
 
   &::before {
     content: "";
     position: absolute;
     top: var(--spaceS);
-    left: var(--spaceS);
+    inset-inline-start: var(--spaceS);
     width: 0.625rem;
     height: 0.625rem;
     border-radius: 50%;
@@ -56,6 +56,7 @@
   font-size: var(--fontSizeBodyL);
   font-weight: var(--fontWeightBold);
   line-height: var(--lineHeightTitle);
+  text-wrap: balance;
 }
 
 .exp-tag {

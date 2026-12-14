@@ -8,7 +8,7 @@
   min-height: 100vh;
   min-height: 100dvh;
   width: 100%;
-  padding-top: calc(var(--headerHeight) + var(--space3XL));
+  padding-top: calc(var(--headerHeight) + var(--space3XL) + env(safe-area-inset-top));
 }
 
 .contact-form {
@@ -20,7 +20,6 @@
   padding: var(--space2XL) 0;
 
   @media (max-width: 696px) {
-    padding: var(--space2XL) 0;
     align-self: flex-start;
   }
 }
@@ -258,7 +257,7 @@
 .contact-hint {
   margin-top: var(--spaceM);
   color: var(--textLight);
-  font-size: var(--fontSizeBodyS);
+  font-size: var(--fontSizeBodyM);
   line-height: var(--lineHeightBody);
 }
 

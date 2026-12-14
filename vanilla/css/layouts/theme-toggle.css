@@ -7,7 +7,7 @@
     /* Desktop nav already takes the free space; on stacked layouts the
        toggle is the first right-aligned control. */
     @media (max-width: 1040px), (max-height: 696px) and (max-width: 1040px) {
-      margin-left: auto;
+      margin-inline-start: auto;
     }
   }
 

@@ -14,12 +14,14 @@
   }
 
   html {
-    scroll-padding-top: calc(var(--headerHeight) + var(--spaceM));
+    scroll-padding-top: calc(var(--headerHeight) + var(--spaceM) + env(safe-area-inset-top));
   }
 
   html,
   body {
     font-family: var(--fontStack);
+    font-size: var(--fontSizeBodyM);
+    line-height: var(--lineHeightBody);
     font-weight: var(--fontWeightRegular);
     background-color: var(--background);
     transition: var(--durationM) ease;
@@ -90,13 +92,15 @@
     }
   }
 
-  /* Safety net for animations/transitions that don't opt out themselves. */
-  @media (prefers-reduced-motion: reduce) {
-    :where(*, *::before, *::after) {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
-    }
+}
+
+/* Safety net for animations/transitions that don't opt out themselves.
+   Unlayered so it beats layered component rules without !important. */
+@media (prefers-reduced-motion: reduce) {
+  :where(*, *::before, *::after) {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+    scroll-behavior: auto;
   }
 }

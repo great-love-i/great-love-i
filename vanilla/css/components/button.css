@@ -50,10 +50,9 @@
       --buttonTextColor: var(--accent);
 
       background: none;
-      padding-left: var(--buttonSpace);
-      padding-right: var(--buttonSpace);
+      padding-inline: var(--buttonSpace);
       position: relative;
-      left: calc(var(--buttonSpace) * -1);
+      inset-inline-start: calc(var(--buttonSpace) * -1);
       min-height: 2.75rem;
 
       @media (pointer: coarse) {
@@ -83,7 +82,7 @@
       }
 
       &[data-icon="chevron-right"] {
-        padding-left: calc(var(--buttonSpace) / 2);
+        padding-inline-start: calc(var(--buttonSpace) / 2);
       }
 
       @media (prefers-reduced-motion: no-preference) {
@@ -150,11 +149,11 @@
     }
 
     &[data-start="true"] {
-      margin-right: var(--spaceS);
+      margin-inline-end: var(--spaceS);
     }
 
     &[data-end="true"] {
-      margin-left: var(--spaceS);
+      margin-inline-start: var(--spaceS);
     }
 
     @media (prefers-reduced-motion: no-preference) {

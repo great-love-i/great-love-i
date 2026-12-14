@@ -7,7 +7,7 @@
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  padding-block: calc(var(--headerHeight) + var(--spaceXL)) var(--space4XL);
+  padding-block: calc(var(--headerHeight) + var(--spaceXL) + env(safe-area-inset-top)) var(--space4XL);
 }
 
 .intro-heroRow {
@@ -51,14 +51,14 @@
     height: auto;
     order: initial;
     z-index: var(--zIndex0);
-    opacity: 0.55;
+    /* Low opacity: hero text sits over this backdrop at stacked widths and
+       must keep AA contrast against the sphere behind it */
+    opacity: 0.2;
     pointer-events: none;
   }
 
   @media (max-width: 696px) {
-    width: min(100%, var(--maxWidthS));
-    max-width: var(--maxWidthS);
-    opacity: 0.45;
+    opacity: 0.12;
   }
 }
 
@@ -114,7 +114,7 @@
   width: 1.625rem;
   min-height: 2.75rem;
   position: fixed;
-  bottom: var(--space3XL);
+  bottom: calc(var(--space3XL) + env(safe-area-inset-bottom));
   left: 0;
   right: 0;
   margin-inline: auto;
@@ -124,6 +124,13 @@
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+
+  /* Expand the 26px-wide pill to a 44px touch target without changing its look */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0 -0.5625rem;
+  }
 
   &::before {
     content: "";
@@ -171,7 +178,13 @@
 .intro-subline {
   margin-top: var(--spaceL);
   max-width: var(--maxWidthProse);
+  text-wrap: pretty;
   color: var(--textLight);
+
+  /* Over the sphere backdrop at stacked widths, textLight drops below AA */
+  @media (max-width: 1040px) {
+    color: var(--textBody);
+  }
   font-size: var(--fontSizeBodyL);
   line-height: var(--lineHeightBody);
   opacity: 0;

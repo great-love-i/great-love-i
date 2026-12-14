@@ -1,6 +1,6 @@
 @layer components {
   .sec-section {
-    padding-inline: var(--spaceOuter);
+    padding-inline: max(var(--spaceOuter), env(safe-area-inset-left), env(safe-area-inset-right));
 
     &:focus {
       outline: none;

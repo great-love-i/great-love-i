@@ -1,6 +1,6 @@
 @layer components {
   .btt-button {
-    right: max(var(--spaceOuter), env(safe-area-inset-right));
+    inset-inline-end: max(var(--spaceOuter), env(safe-area-inset-right));
     bottom: max(var(--spaceL), env(safe-area-inset-bottom));
     z-index: var(--zIndex4);
     opacity: 0;

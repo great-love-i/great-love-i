@@ -35,11 +35,13 @@
     color: var(--textTitle);
     font-weight: var(--fontWeightMedium);
     margin-bottom: var(--spaceS);
+    text-wrap: balance;
   }
 
   .elg-description {
     font-size: var(--fontSizeBodyM);
     line-height: var(--lineHeightBody);
+    text-wrap: pretty;
   }
 
   .elg-host {

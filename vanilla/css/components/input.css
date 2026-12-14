@@ -77,7 +77,7 @@
     color: color-mix(in lab, var(--text) 80%, transparent);
     position: absolute;
     top: var(--spaceL);
-    left: 0;
+    inset-inline-start: 0;
     display: block;
     cursor: text;
     transform-origin: top left;
@@ -103,14 +103,6 @@
     height: var(--height);
     opacity: 0;
 
-    @media (prefers-reduced-motion: no-preference) {
-      transition-property: height, opacity;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      transition: none;
-    }
-
     @media (prefers-reduced-motion: reduce) {
       transition: none;
     }
@@ -133,5 +125,6 @@
 /* Focus is shown by the animated underline, not a box outline (unlayered so it
    wins over the global :focus rule regardless of cascade layer order) */
 .inp-input:focus-visible {
-  outline: none;
+  outline: 2px solid var(--inputFocusColor);
+  outline-offset: 2px;
 }
