@@ -83,7 +83,10 @@ export function createDisplacementSphere(props = undefined) {
 
   function applyResize() {
     if (!state.renderer || !state.camera || !state.sphere) return;
-    const { width, height } = windowSizeStore.get();
+    const { height } = windowSizeStore.get();
+    // clientWidth excludes the classic scrollbar; innerWidth overflowed the
+    // layout width and was clipped by the intro section.
+    const width = document.documentElement.clientWidth;
 
     const adjustedHeight = height + height * 0.3;
     state.renderer.setSize(width, adjustedHeight);
@@ -186,7 +189,7 @@ export function createDisplacementSphere(props = undefined) {
       failed = true;
       return;
     }
-    state.renderer.setSize(innerWidth, innerHeight);
+    state.renderer.setSize(document.documentElement.clientWidth, innerHeight);
     state.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     state.renderer.outputColorSpace = LinearSRGBColorSpace;
 

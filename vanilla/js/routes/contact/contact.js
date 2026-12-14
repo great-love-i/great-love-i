@@ -279,6 +279,9 @@ export function createContact() {
       formEl?.querySelectorAll("[data-status]").forEach((node) => {
         node.dataset.status = status;
       });
+      // Exiting/exited panels stay mounted during the fade; keep their
+      // controls out of the tab order while invisible.
+      if (formEl) formEl.inert = status === "exited" || status === "exiting";
       titleDecoder.setStart(status !== "exited");
     },
   });
@@ -341,7 +344,7 @@ export function createContact() {
     render: ({ nodeRef }) => {
       completeEl = h(
         "div",
-        { class: styles.complete, "aria-live": "polite" },
+        { class: styles.complete },
         completeTitle.el,
         completeText.el,
         h(
@@ -360,6 +363,7 @@ export function createContact() {
       completeEl?.querySelectorAll("[data-status]").forEach((node) => {
         node.dataset.status = status;
       });
+      if (completeEl) completeEl.inert = status === "exited" || status === "exiting";
     },
   });
 

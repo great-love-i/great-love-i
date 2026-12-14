@@ -128,7 +128,6 @@ export function createInput({
           "data-visible": "false",
           id: errorId,
           role: "alert",
-          "aria-live": "polite",
         },
         errorMessageEl,
       );

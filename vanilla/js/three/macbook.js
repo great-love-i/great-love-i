@@ -25,6 +25,7 @@ import {
 } from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { h, on } from "../dom.js";
+import { reducedMotionStore } from "../store.js";
 
 const styles = { wrap: "mac-wrap", canvas: "mac-canvas", fallback: "mac-fallback" };
 
@@ -215,14 +216,15 @@ export function createMacBook({ textureSrc, alt, decorative = true }) {
         alt,
         width: "1280",
         height: "800",
-        loading: "lazy",
+        fetchpriority: "high",
         decoding: "async",
       });
       wrap.replaceChildren(img);
       return;
     }
 
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let reduceMotion = reducedMotionStore.get();
+    let offReducedMotion;
     const scene = new Scene();
     const camera = new PerspectiveCamera(34, 4 / 3, 0.1, 100);
     camera.position.set(0.35, 1.9, 6);
@@ -469,9 +471,20 @@ export function createMacBook({ textureSrc, alt, decorative = true }) {
     };
     rafId = requestAnimationFrame(tick);
 
+    // Follow OS reduced-motion changes mid-session: render a static frame.
+    offReducedMotion = reducedMotionStore.subscribe((next) => {
+      reduceMotion = next;
+      if (next) {
+        textureDirty = true;
+        resizeDirty = true;
+        scrollDirty = true;
+      }
+    });
+
     cleanupScene = () => {
       cancelled = true;
       cancelAnimationFrame(rafId);
+      offReducedMotion?.();
       offScroll();
       resizeObserver.disconnect();
       pmremGenerator.dispose();

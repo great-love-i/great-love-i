@@ -29,7 +29,7 @@ export function createExternalLinkGuard() {
   let returnFocus = null;
 
   const hostEl = h("span", { class: styles.host, translate: "no" });
-  const urlEl = h("p", { class: styles.url, translate: "no" });
+  const urlEl = h("p", { class: styles.url, id: "external-link-url", translate: "no" });
 
   let dialogEl;
   const cancelButton = createButton({
@@ -50,7 +50,7 @@ export function createExternalLinkGuard() {
     {
       class: styles.dialog,
       "aria-labelledby": "external-link-title",
-      "aria-describedby": "external-link-description",
+      "aria-describedby": "external-link-description external-link-url",
     },
     h(
       "div",

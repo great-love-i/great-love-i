@@ -24,6 +24,7 @@ export function createNavToggle({ menuOpen = false, onClick = undefined, attrs =
     attrs: {
       "aria-label": menuOpen ? "Close menu" : "Open menu",
       "aria-expanded": `${menuOpen}`,
+      "aria-controls": "mobile-nav",
       ...attrs,
     },
     onClick,
@@ -39,8 +40,7 @@ export function createNavToggle({ menuOpen = false, onClick = undefined, attrs =
     setMenuOpen(next) {
       button.el.setAttribute("aria-label", next ? "Close menu" : "Open menu");
       button.el.setAttribute("aria-expanded", `${next}`);
-      if (next) button.el.setAttribute("aria-controls", "mobile-nav");
-      else button.el.removeAttribute("aria-controls");
+      button.el.setAttribute("aria-controls", "mobile-nav");
       menuIcon.el.dataset.open = `${next}`;
       closeIcon.el.dataset.open = `${next}`;
     },

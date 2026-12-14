@@ -13,6 +13,7 @@
 // Content mounts in the same commit that `show` turns true (focus-trap
 // effects rely on this): setIn(true) renders+appends synchronously first,
 // then runs the entering logic.
+import { reducedMotionStore } from "../store.js";
 export function createTransition({
   in: show = false,
   unmount = undefined,
@@ -89,7 +90,7 @@ export function createTransition({
         status = "entered";
         onEntered?.();
         notify();
-      }, enterTimeout);
+      }, reducedMotionStore.get() ? 0 : enterTimeout);
       return;
     }
 
@@ -107,7 +108,7 @@ export function createTransition({
       status = "exited";
       notify();
       handleExited();
-    }, exitTimeout);
+    }, reducedMotionStore.get() ? 0 : exitTimeout);
   }
 
   function setIn(next) {

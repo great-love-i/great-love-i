@@ -87,7 +87,7 @@ export function createNavbar() {
     {
       href: window.location.pathname === "/" ? "/#intro" : "/",
       class: styles.logo,
-      "aria-label": `${config.name}, ${config.role}`,
+      "aria-label": `S_ ${config.name}, ${config.role}`,
     },
     monogram.el,
   );
@@ -333,7 +333,11 @@ export function createNavbar() {
     const isMobile = width <= media.tablet;
     if (prevIsMobile !== isMobile) {
       prevIsMobile = isMobile;
-      if (!isMobile && menuOpen) setMenuOpen(false);
+      if (!isMobile && menuOpen) {
+        const focusInMenu = document.getElementById("mobile-nav")?.contains(document.activeElement);
+        setMenuOpen(false);
+        if (focusInMenu) navToggle.el.focus();
+      }
     }
   });
 
