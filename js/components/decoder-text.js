@@ -1,5 +1,5 @@
 import { h } from "../dom.js";
-import { reducedMotionStore } from "../store.js";
+import { motionEnabledStore, reducedMotionStore } from "../store.js";
 import { delay } from "../utils/delay.js";
 import { createSpring, springAtRest, stepSpring } from "../utils/spring.js";
 import { classes } from "../utils/style.js";
@@ -42,7 +42,7 @@ export function createDecoderText({
   className = undefined,
   attrs = undefined,
 } = {}) {
-  const decoderSpring = createSpring({ stiffness: 8, damping: 5 });
+  const decoderSpring = createSpring({ stiffness: 14, damping: 7 });
   // Paint the real text first: the heading is the LCP element and must never
   // be blank while the decoder waits for its start delay.
   let output = text.split("").map((value) => ({ type: CharType.Value, value }));
@@ -78,7 +78,7 @@ export function createDecoderText({
     cancelled = false;
     cancelAnimationFrame(animationFrame);
     const generation = ++runGeneration;
-    const reduceMotion = reducedMotionStore.get();
+    const reduceMotion = reducedMotionStore.get() || !motionEnabledStore.get();
     const content = text.split("");
 
     let lastTime;
@@ -98,7 +98,14 @@ export function createDecoderText({
 
     const startSpring = async () => {
       await delay(startDelay);
-      if (cancelled || generation !== runGeneration || !currentStart || reducedMotionStore.get()) return;
+      if (
+        cancelled ||
+        generation !== runGeneration ||
+        !currentStart ||
+        reducedMotionStore.get() ||
+        !motionEnabledStore.get()
+      )
+        return;
       decoderSpring.target = content.length;
       animationFrame = requestAnimationFrame(step);
     };
@@ -119,6 +126,7 @@ export function createDecoderText({
   renderOutput();
   run();
   const offMotion = reducedMotionStore.subscribe(run);
+  const offMotionEnabled = motionEnabledStore.subscribe(run);
 
   return {
     el,
@@ -128,6 +136,7 @@ export function createDecoderText({
       runGeneration++;
       cancelAnimationFrame(animationFrame);
       offMotion();
+      offMotionEnabled();
       label.destroy();
     },
     setStart(next) {

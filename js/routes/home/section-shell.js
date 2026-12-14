@@ -145,7 +145,7 @@ export function createSectionHeader({
     );
   }
 
-  decoder = createDecoderText({ text: title, start: false, delay: 500 });
+  decoder = createDecoderText({ text: title, start: false, delay: 200 });
   const heading = createHeading({
     level: 3,
     as: "h2",
