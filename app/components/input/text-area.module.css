@@ -1,6 +1,0 @@
-@layer components {
-  .textarea {
-    resize: var(--resize);
-    min-height: 3rem;
-  }
-}

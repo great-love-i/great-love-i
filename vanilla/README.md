@@ -8,7 +8,7 @@ in the repository root. No build step, no framework.
 Serve this directory with any static file server, for example:
 
 ```bash
-bunx serve . -l 7778
+python3 -m http.server 7778
 ```
 
 Pages: `/` (home), `/contact/` (contact), `/404.html` (not found).
