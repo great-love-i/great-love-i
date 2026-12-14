@@ -13,7 +13,6 @@ const styles = {
 
 const groups = [
   { label: "Programming Languages", items: ["Python", "C++", "C"] },
-  { label: "Web Development", items: ["HTML", "CSS", "JavaScript"] },
   { label: "Version Control", items: ["Git", "GitHub"] },
   { label: "Virtualization", items: ["UTM", "VMware", "Oracle VirtualBox"] },
   {
