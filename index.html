@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#111" />
-    <meta name="color-scheme" content="dark light" />
+    <meta name="color-scheme" content="light dark" />
     <style>
       /* Paint the theme background before React injects the design tokens. */
       html {
@@ -68,11 +68,13 @@
     <script>
       try {
         var t = localStorage.getItem("theme");
-        if (t === "light" || t === "dark") {
-          document.body.dataset.theme = t;
-          document.querySelector('meta[name="color-scheme"]').content =
-            t === "light" ? "light dark" : "dark light";
-        }
+        var stored = t === "light" || t === "dark" ? t : null;
+        var resolved =
+          stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.body.dataset.theme = resolved;
+        document.querySelector('meta[name="color-scheme"]').content = stored || "light dark";
+        document.querySelector('meta[name="theme-color"]').content =
+          resolved === "dark" ? "#111" : "#F2F2F2";
       } catch (e) {}
     </script>
     <div id="root" data-page="home"></div>

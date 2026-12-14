@@ -59,7 +59,7 @@ bun start
 
 Hovering an internal link prerenders that page in supporting browsers (Speculation Rules in `app/root.jsx`). Fonts are self-hosted variable files in `public/fonts/` (see `public/fonts.css`); the Three.js hero chunks load only at idle.
 
-Theme preference is stored in the visitor's browser (`localStorage`). The contact form composes the message in the visitor's mail app via a `mailto:` link. There is no mail backend.
+The theme follows the visitor's system color scheme by default. The header toggle stores an override in `localStorage`, but only while it differs from the system preference — toggling back to the system scheme removes the stored value. The contact form composes the message in the visitor's mail app via a `mailto:` link. There is no mail backend.
 
 ## Structure
 

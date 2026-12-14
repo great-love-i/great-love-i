@@ -28,18 +28,31 @@ const speculationRules = JSON.stringify({
   ],
 });
 
+function storedTheme() {
+  const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
+  return savedTheme === "light" || savedTheme === "dark" ? savedTheme : null;
+}
+
+function systemTheme() {
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
 export function App({ children }) {
-  // The inline script in each HTML file applies the saved theme before first
-  // paint; this state picks it up so React renders the same value.
-  const [theme, setTheme] = useState(() => {
-    const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
-    return savedTheme === "light" || savedTheme === "dark" ? savedTheme : "dark";
-  });
+  // The inline script in each HTML file applies the stored theme (or the
+  // system preference) before first paint; this state picks up the same
+  // resolved value so React renders what is already on screen.
+  const [theme, setTheme] = useState(() => storedTheme() ?? systemTheme());
 
   function toggleTheme(newTheme) {
-    const nextTheme = newTheme ? newTheme : theme === "dark" ? "light" : "dark";
-    setTheme(nextTheme);
-    window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+    const target = newTheme ?? (theme === "dark" ? "light" : "dark");
+    setTheme(target);
+    // Back to the system preference means "no override": drop the stored
+    // value instead of pinning the scheme the OS already wants.
+    if (target === systemTheme()) {
+      window.localStorage.removeItem(THEME_STORAGE_KEY);
+    } else {
+      window.localStorage.setItem(THEME_STORAGE_KEY, target);
+    }
   }
 
   useEffect(() => {
@@ -50,8 +63,28 @@ export function App({ children }) {
       ?.setAttribute("content", theme === "dark" ? "#111" : "#F2F2F2");
     document
       .querySelector('meta[name="color-scheme"]')
-      ?.setAttribute("content", theme === "light" ? "light dark" : "dark light");
+      ?.setAttribute("content", storedTheme() ?? "light dark");
   }, [theme]);
+
+  // Stay in sync across tabs, and follow OS scheme changes while no
+  // override is stored.
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+    const onStorage = (event) => {
+      if (event.key === THEME_STORAGE_KEY) setTheme(storedTheme() ?? systemTheme());
+    };
+    const onSystemChange = () => {
+      if (!storedTheme()) setTheme(systemTheme());
+    };
+
+    window.addEventListener("storage", onStorage);
+    mediaQuery.addEventListener("change", onSystemChange);
+    return () => {
+      window.removeEventListener("storage", onStorage);
+      mediaQuery.removeEventListener("change", onSystemChange);
+    };
+  }, []);
 
   useEffect(() => {
     console.info(
