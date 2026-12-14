@@ -29,7 +29,10 @@ Lint and formatting use [Oxc](https://oxc.rs) (`oxlint` + `oxfmt`, configs in `.
 bun run lint
 bun run format
 bun run format:check
+bun run test
 ```
+
+GitHub Actions (`.github/workflows/ci.yml`) runs lint, format check, tests, and build on every push and pull request, with the Bun version taken from `packageManager` in `package.json`.
 
 ## Deploy (static hosting)
 
