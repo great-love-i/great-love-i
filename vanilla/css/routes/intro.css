@@ -1,0 +1,303 @@
+.intro-intro {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: clip;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding-block: calc(var(--headerHeight) + var(--spaceXL)) var(--space4XL);
+}
+
+.intro-heroRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space2XL);
+  width: 100%;
+  max-width: var(--maxWidthL);
+  min-width: 0;
+  position: relative;
+  z-index: var(--zIndex2);
+
+  @media (max-width: 1040px) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  @media (max-width: 696px) {
+    gap: var(--spaceL);
+  }
+}
+
+.intro-macbookWrap {
+  flex: 0 1 520px;
+  width: 100%;
+  max-width: var(--maxWidthS);
+  aspect-ratio: 4 / 3;
+  position: relative;
+  z-index: var(--zIndex1);
+  order: 2;
+
+  /* Portrait/tablet: backdrop behind the header text instead of a stacked
+     block above it, so the name stays at the top of the hero */
+  @media (max-width: 1040px) {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    flex: none;
+    width: min(100%, var(--maxWidthS));
+    max-width: var(--maxWidthS);
+    height: auto;
+    order: initial;
+    z-index: var(--zIndex0);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  @media (max-width: 696px) {
+    width: min(100%, var(--maxWidthS));
+    max-width: var(--maxWidthS);
+    opacity: 0.45;
+  }
+}
+
+.intro-text {
+  flex: 1 1 480px;
+  min-width: 0;
+  max-width: var(--maxWidthL);
+  width: 100%;
+  position: relative;
+  z-index: var(--zIndex2);
+
+  @media (max-width: 1040px) {
+    flex: none;
+  }
+}
+
+.intro-word {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 1;
+  min-width: 0;
+  max-width: 100%;
+  align-items: center;
+  line-height: 1;
+  color: var(--textTitle);
+  font-family: var(--displayFontStack);
+  font-weight: var(--fontWeightBold);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+@keyframes introScrollIndicator {
+  0% {
+    transform: translate3d(-0.0625rem, 0, 0);
+    opacity: 0;
+  }
+
+  20% {
+    transform: translate3d(-0.0625rem, 0, 0);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate3d(-0.0625rem, 0.5rem, 0);
+    opacity: 0;
+  }
+}
+
+.intro-scrollIndicator {
+  border: 0.125rem solid color-mix(in lab, var(--text) 40%, transparent);
+  border-radius: 1.25rem;
+  width: 1.625rem;
+  min-height: 2.75rem;
+  position: fixed;
+  bottom: var(--space3XL);
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  transition-property: opacity, visibility;
+  transition-duration: var(--durationL);
+  transition-timing-function: ease;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  &::before {
+    content: "";
+    height: 0.4375rem;
+    width: 0.125rem;
+    background: color-mix(in lab, var(--text) 40%, transparent);
+    border-radius: 0.25rem;
+    position: absolute;
+    top: 0.375rem;
+    left: 50%;
+    transform: translateX(-0.0625rem);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition-property: opacity, transform;
+
+    &::before {
+      animation: introScrollIndicator 2s ease infinite;
+    }
+  }
+
+  &[data-status="entered"] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  &[data-hidden="true"] {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transform: translate3d(0, 1.25rem, 0);
+    }
+  }
+
+  &:focus-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+}
+
+.intro-subline {
+  margin-top: var(--spaceL);
+  max-width: var(--maxWidthProse);
+  color: var(--textLight);
+  font-size: var(--fontSizeBodyL);
+  line-height: var(--lineHeightBody);
+  opacity: 0;
+  transition: opacity var(--durationXL) ease var(--durationL);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition-property: transform, opacity;
+    transform: translate3d(0, var(--spaceL), 0);
+  }
+
+  &[data-visible="true"] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.intro-ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spaceM);
+  margin-top: var(--spaceXL);
+  min-width: 0;
+}
+
+/* Hero buttons: no scale on hover — a shine sweep instead, plus a slow
+   traveling highlight along the outline of the Contact button */
+@keyframes ctaShine {
+  from {
+    transform: translateX(-160%) skewX(-18deg);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  to {
+    transform: translateX(260%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.intro-cta,
+.intro-ctaSecondary {
+  flex: none;
+  width: auto;
+  max-width: 100%;
+  overflow: hidden;
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:hover {
+      transform: none;
+    }
+
+    &:active {
+      transform: none;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        100deg,
+        transparent 20%,
+        color-mix(in lab, var(--white) 55%, transparent) 50%,
+        transparent 80%
+      );
+      transform: translateX(-160%) skewX(-18deg);
+      opacity: 0;
+    }
+
+    &:hover::before {
+      animation: ctaShine 900ms ease both;
+    }
+  }
+}
+
+.intro-ctaSecondary {
+  --buttonTextColor: var(--accent);
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0.5rem), calc(100% - 0.5rem) 100%, 0 100%);
+
+  /* Inset inner shape over the accent layer leaves a uniform 2px outline
+     that follows the clipped corner, diagonal included */
+  &::after {
+    inset: 2px;
+    background: color-mix(in lab, var(--background) 88%, transparent);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0.323rem), calc(100% - 0.323rem) 100%, 0 100%);
+  }
+
+  &:hover::after {
+    background: color-mix(in lab, var(--accent) 16%, var(--background));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &::before {
+      z-index: 1;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        color-mix(in lab, var(--white) 85%, transparent) 40deg,
+        transparent 90deg,
+        transparent 180deg,
+        color-mix(in lab, var(--white) 45%, transparent) 220deg,
+        transparent 270deg
+      );
+      mix-blend-mode: screen;
+    }
+
+    &:hover::before {
+      animation: ctaShine 900ms ease both;
+    }
+  }
+}
+
+.intro-scrollLabel {
+  position: absolute;
+  top: calc(100% + var(--spaceS));
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--textLight);
+  font-size: var(--fontSizeCaption);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

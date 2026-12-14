@@ -1,0 +1,19 @@
+.mac-wrap {
+  position: relative;
+  width: min(100%, 640px);
+  aspect-ratio: 4 / 3;
+}
+
+.mac-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.mac-fallback {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}

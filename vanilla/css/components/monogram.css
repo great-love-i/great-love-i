@@ -1,0 +1,33 @@
+@layer components {
+  .mono-monogram {
+    fill: var(--textTitle);
+    transition: fill var(--durationL) ease;
+  }
+
+  .mono-highlight {
+    fill: var(--accent);
+    opacity: 0;
+    transform: scale3d(1, 0, 1);
+    transform-origin: top;
+    transition: opacity 0.1s ease var(--durationM);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        transform var(--durationM) var(--bezierFastoutSlowin),
+        opacity 0.1s ease var(--durationM);
+    }
+
+    :is(a:hover, .mono-monogram:hover) & {
+      opacity: 1;
+      transform: scale3d(1, 1, 1);
+      transform-origin: bottom;
+      transition: opacity 0.1s ease;
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition:
+          transform var(--durationM) var(--bezierFastoutSlowin),
+          opacity 0.1s ease;
+      }
+    }
+  }
+}

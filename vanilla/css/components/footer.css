@@ -1,0 +1,21 @@
+@layer components {
+  .ft-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    width: 100%;
+    padding: var(--space3XL) var(--spaceOuter);
+    z-index: var(--zIndex2);
+    position: relative;
+
+    @media (max-width: 696px) {
+      padding-block: var(--space2XL);
+    }
+  }
+
+  .ft-date {
+    display: inline-flex;
+    align-items: center;
+  }
+}

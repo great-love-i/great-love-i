@@ -1,0 +1,38 @@
+@layer components {
+  .btt-button {
+    right: max(var(--spaceOuter), env(safe-area-inset-right));
+    bottom: max(var(--spaceL), env(safe-area-inset-bottom));
+    z-index: var(--zIndex4);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition-property: opacity, visibility;
+    transition-duration: var(--durationM);
+    transition-timing-function: var(--bezierFastoutSlowin);
+
+    &[data-visible="true"] {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition-property: opacity, visibility, transform;
+      transform: translate3d(0, var(--spaceM), 0);
+
+      &[data-visible="true"] {
+        transform: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+}
+
+/* Unlayered so position: fixed wins over the base button's position: relative
+   regardless of stylesheet load order */
+.btt-button {
+  position: fixed;
+}

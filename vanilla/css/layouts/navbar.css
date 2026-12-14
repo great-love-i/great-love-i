@@ -1,0 +1,251 @@
+@layer layout {
+  .nav-navbar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: var(--zIndex4);
+    isolation: isolate;
+    transition-property: transform;
+    transition-duration: var(--durationM);
+    transition-timing-function: var(--bezierFastoutSlowin);
+
+    &[data-hidden="true"] {
+      transform: translate3d(0, -100%, 0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .nav-inner {
+    position: relative;
+    z-index: var(--zIndex3);
+    display: flex;
+    align-items: center;
+    gap: var(--spaceL);
+    min-height: var(--headerHeight);
+    padding-top: env(safe-area-inset-top);
+    padding-inline: max(var(--spaceOuter), env(safe-area-inset-left))
+      max(var(--spaceOuter), env(safe-area-inset-right));
+    background: color-mix(in lab, var(--background) 82%, transparent);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid color-mix(in lab, var(--text) 10%, transparent);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    color: var(--textTitle);
+    padding: var(--spaceS) 0;
+  }
+
+  .nav-nav {
+    display: flex;
+    align-items: center;
+    gap: var(--spaceM);
+    margin-left: auto;
+
+    @media (max-width: 1040px), (max-height: 696px) and (max-width: 1040px) {
+      display: none;
+    }
+  }
+
+  .nav-navList {
+    display: flex;
+    align-items: center;
+    gap: var(--spaceXS);
+  }
+
+  .nav-navLink {
+    padding: var(--spaceS) var(--spaceM);
+    color: color-mix(in lab, var(--text) 80%, transparent);
+    font-weight: var(--fontWeightMedium);
+    font-size: var(--fontSizeBodyM);
+    text-decoration: none;
+    position: relative;
+    transition: color var(--durationS) ease;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+
+    @media (pointer: coarse) {
+      min-height: 2.75rem;
+    }
+
+    @media (pointer: fine) {
+      min-height: 2.75rem;
+    }
+
+    &:hover,
+    &:active,
+    &[aria-current="page"] {
+      color: var(--textTitle);
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      right: var(--spaceM);
+      bottom: 0;
+      left: var(--spaceM);
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0) translateZ(0);
+      transform-origin: right;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &::after {
+        transition: transform var(--durationM) var(--bezierFastoutSlowin);
+      }
+    }
+
+    &:hover::after,
+    &:active::after,
+    &[aria-current="page"]::after {
+      transform: scaleX(1) translateZ(0);
+      transform-origin: left;
+    }
+  }
+
+  .nav-navIcons {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: var(--zIndex2);
+  }
+
+  .nav-navIconLink {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spaceS);
+    min-width: var(--space2XL);
+    min-height: var(--space2XL);
+    color: var(--textLight);
+    transition: color var(--durationM) var(--bezierFastoutSlowin);
+
+    &:hover,
+    &:active {
+      color: var(--accent);
+    }
+  }
+
+  .nav-navIcon {
+    fill: currentColor;
+    transition: fill var(--durationM) ease;
+  }
+
+  .nav-mobileNav {
+    --backdrop: blur(24px);
+
+    position: fixed;
+    inset: 0;
+    padding-top: var(--headerHeight);
+    background: color-mix(in lab, var(--background) 70%, transparent);
+    transform: translate3d(0, -100%, 0);
+    transition-property: background;
+    transition-duration: var(--durationL);
+    transition-timing-function: var(--bezierFastoutSlowin);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: env(safe-area-inset-bottom);
+    -webkit-backdrop-filter: var(--backdrop);
+    backdrop-filter: var(--backdrop);
+
+    /* Safe centering: auto margins center tall content but let short
+       landscape screens scroll instead of clipping the first/last links */
+    & > :first-child {
+      margin-top: auto;
+    }
+
+    & > :last-child {
+      margin-bottom: auto;
+    }
+
+    @media (max-width: 1040px), (max-height: 696px) and (max-width: 1040px) {
+      display: flex;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition-property: transform, background;
+    }
+
+    &[data-visible="true"] {
+      transform: none;
+    }
+
+    & .nav-navIcons {
+      margin-top: var(--spaceL);
+    }
+  }
+
+  .nav-mobileNavLink {
+    width: 100%;
+    font-size: var(--fontSizeBodyXL);
+    font-weight: var(--fontWeightMedium);
+    text-align: center;
+    text-decoration: none;
+    color: var(--textBody);
+    padding: var(--spaceL);
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: var(--durationS);
+    transition-timing-function: var(--bezierFastoutSlowin);
+    transition-delay: var(--transitionDelay);
+    position: relative;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition-property: transform, opacity;
+      transform: translate3d(0, calc(var(--spaceXL) * -1), 0);
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: var(--space3XL);
+      left: var(--space3XL);
+      height: 4px;
+      background: var(--accent);
+      transform: scaleX(0) translateY(-1px);
+      transform-origin: right;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &::after {
+        transition: transform var(--durationM) var(--bezierFastoutSlowin);
+      }
+    }
+
+    &:hover::after,
+    &:active::after,
+    &:focus::after {
+      transform: scaleX(1) translateY(-1px);
+      transform-origin: left;
+    }
+
+    &[aria-current="page"] {
+      color: var(--textTitle);
+    }
+
+    &[aria-current="page"]::after {
+      transform: scaleX(1) translateY(-1px);
+      transform-origin: left;
+    }
+
+    &[data-visible="true"] {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

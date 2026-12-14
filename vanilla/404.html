@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+        }
+      }
+    </script>
+    <style>
+      /* Paint the theme background before the design tokens load. */
+      html {
+        background: oklch(17.76% 0 0);
+        color: oklch(100% 0 0);
+      }
+      html:has(body[data-theme="light"]) {
+        background: oklch(96.12% 0 0);
+        color: oklch(0% 0 0);
+      }
+    </style>
+    <title>404 | Page not found</title>
+    <meta name="description" content="This page could not be found." />
+    <link rel="manifest" href="/assets/manifest.json" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/fonts.css" />
+    <link rel="stylesheet" href="/css/reset.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/root.css" />
+    <link rel="stylesheet" href="/css/components/back-to-top.css" />
+    <link rel="stylesheet" href="/css/components/button.css" />
+    <link rel="stylesheet" href="/css/components/decoder-text.css" />
+    <link rel="stylesheet" href="/css/components/divider.css" />
+    <link rel="stylesheet" href="/css/components/external-link-guard.css" />
+    <link rel="stylesheet" href="/css/components/heading.css" />
+    <link rel="stylesheet" href="/css/components/icon.css" />
+    <link rel="stylesheet" href="/css/components/monogram.css" />
+    <link rel="stylesheet" href="/css/components/progress.css" />
+    <link rel="stylesheet" href="/css/components/section.css" />
+    <link rel="stylesheet" href="/css/components/text.css" />
+    <link rel="stylesheet" href="/css/components/visually-hidden.css" />
+    <link rel="stylesheet" href="/css/layouts/navbar.css" />
+    <link rel="stylesheet" href="/css/layouts/nav-toggle.css" />
+    <link rel="stylesheet" href="/css/layouts/theme-toggle.css" />
+    <link rel="stylesheet" href="/css/layouts/error.css" />
+  </head>
+  <body data-theme="dark">
+    <script>
+      try {
+        var t = localStorage.getItem("theme");
+        var stored = t === "light" || t === "dark" ? t : null;
+        var resolved =
+          stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.body.dataset.theme = resolved;
+        document.querySelector('meta[name="color-scheme"]').content = stored || "light dark";
+        document.querySelector('meta[name="theme-color"]').content =
+          resolved === "dark" ? "#111" : "#F2F2F2";
+      } catch (e) {}
+    </script>
+    <div id="root" data-page="notFound"></div>
+    <script type="module" src="/js/entries/not-found.js"></script>
+  </body>
+</html>

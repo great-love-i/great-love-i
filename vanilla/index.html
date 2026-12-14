@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111" />
+    <meta name="color-scheme" content="light dark" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+        }
+      }
+    </script>
+    <style>
+      /* Paint the theme background before the design tokens load. */
+      html {
+        background: oklch(17.76% 0 0);
+        color: oklch(100% 0 0);
+      }
+      html:has(body[data-theme="light"]) {
+        background: oklch(96.12% 0 0);
+        color: oklch(0% 0 0);
+      }
+    </style>
+    <title>Sumit Sharma | Cybersecurity + Networking</title>
+    <meta
+      name="description"
+      content="Portfolio of Sumit Sharma, a Bachelor of Computer Science Cyber Security & Network Technology (Hons) student at Lincoln International College, Kathmandu. Focus areas: secure architectures, low-level systems, and network defense."
+    />
+    <meta name="author" content="Sumit Sharma" />
+    <link rel="canonical" href="https://great-love-i.github.io" />
+    <meta property="og:image" content="https://great-love-i.github.io/social-image.jpg" />
+    <meta property="og:image:alt" content="Banner for the site" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="800" />
+    <meta property="og:title" content="Sumit Sharma | Cybersecurity + Networking" />
+    <meta property="og:site_name" content="Sumit Sharma" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://great-love-i.github.io" />
+    <meta
+      property="og:description"
+      content="Portfolio of Sumit Sharma, a Bachelor of Computer Science Cyber Security & Network Technology (Hons) student at Lincoln International College, Kathmandu. Focus areas: secure architectures, low-level systems, and network defense."
+    />
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta
+      property="twitter:description"
+      content="Portfolio of Sumit Sharma, a Bachelor of Computer Science Cyber Security & Network Technology (Hons) student at Lincoln International College, Kathmandu. Focus areas: secure architectures, low-level systems, and network defense."
+    />
+    <meta property="twitter:title" content="Sumit Sharma | Cybersecurity + Networking" />
+    <meta property="twitter:site" content="https://great-love-i.github.io" />
+    <meta property="twitter:creator" content="@sumit_sharma_o0" />
+    <meta property="twitter:image" content="https://great-love-i.github.io/social-image.jpg" />
+    <link
+      rel="preload"
+      href="/assets/fonts/inter.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      href="/assets/fonts/space-grotesk.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <link rel="manifest" href="/assets/manifest.json" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="shortcut icon" href="/assets/shortcut.png" type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="/assets/icon-256.png" sizes="256x256" />
+    <link rel="author" href="/assets/humans.txt" type="text/plain" />
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/fonts.css" />
+    <link rel="stylesheet" href="/css/reset.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/root.css" />
+    <link rel="stylesheet" href="/css/components/back-to-top.css" />
+    <link rel="stylesheet" href="/css/components/button.css" />
+    <link rel="stylesheet" href="/css/components/decoder-text.css" />
+    <link rel="stylesheet" href="/css/components/divider.css" />
+    <link rel="stylesheet" href="/css/components/external-link-guard.css" />
+    <link rel="stylesheet" href="/css/components/footer.css" />
+    <link rel="stylesheet" href="/css/components/heading.css" />
+    <link rel="stylesheet" href="/css/components/icon.css" />
+    <link rel="stylesheet" href="/css/components/link.css" />
+    <link rel="stylesheet" href="/css/components/monogram.css" />
+    <link rel="stylesheet" href="/css/components/progress.css" />
+    <link rel="stylesheet" href="/css/components/section.css" />
+    <link rel="stylesheet" href="/css/components/text.css" />
+    <link rel="stylesheet" href="/css/components/visually-hidden.css" />
+    <link rel="stylesheet" href="/css/layouts/navbar.css" />
+    <link rel="stylesheet" href="/css/layouts/nav-toggle.css" />
+    <link rel="stylesheet" href="/css/layouts/theme-toggle.css" />
+    <link rel="stylesheet" href="/css/home.css" />
+    <link rel="stylesheet" href="/css/routes/intro.css" />
+    <link rel="stylesheet" href="/css/routes/displacement-sphere.css" />
+    <link rel="stylesheet" href="/css/routes/macbook.css" />
+    <link rel="stylesheet" href="/css/routes/profile.css" />
+    <link rel="stylesheet" href="/css/routes/tech-stack.css" />
+    <link rel="stylesheet" href="/css/routes/education.css" />
+    <link rel="stylesheet" href="/css/routes/experience.css" />
+    <link rel="stylesheet" href="/css/routes/contact-section.css" />
+    <link rel="stylesheet" href="/css/routes/section-shell.css" />
+  </head>
+  <body data-theme="dark">
+    <script>
+      try {
+        var t = localStorage.getItem("theme");
+        var stored = t === "light" || t === "dark" ? t : null;
+        var resolved =
+          stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.body.dataset.theme = resolved;
+        document.querySelector('meta[name="color-scheme"]').content = stored || "light dark";
+        document.querySelector('meta[name="theme-color"]').content =
+          resolved === "dark" ? "#111" : "#F2F2F2";
+      } catch (e) {}
+    </script>
+    <div id="root" data-page="home"></div>
+    <script type="module" src="/js/entries/home.js"></script>
+  </body>
+</html>

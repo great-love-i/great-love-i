@@ -1,0 +1,6 @@
+@layer components {
+  .ta-textarea {
+    resize: var(--resize);
+    min-height: 3rem;
+  }
+}

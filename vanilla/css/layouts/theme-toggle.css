@@ -1,0 +1,82 @@
+@layer layout {
+  .ttog-toggle {
+    position: relative;
+    flex-shrink: 0;
+    transform: translate3d(0, 0, 0);
+
+    /* Desktop nav already takes the free space; on stacked layouts the
+       toggle is the first right-aligned control. */
+    @media (max-width: 1040px), (max-height: 696px) and (max-width: 1040px) {
+      margin-left: auto;
+    }
+  }
+
+  .ttog-circle {
+    fill: currentColor;
+    transform: scale(0.6);
+    transform-origin: center;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition-property: transform, fill;
+      transition-duration: var(--durationL);
+      transition-delay: 0s;
+      transition-timing-function: var(--bezierFastoutSlowin);
+    }
+
+    &[data-mask="true"] {
+      fill: white;
+    }
+
+    body[data-theme="dark"] & {
+      transform: none;
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition-delay: 0.3s;
+      }
+    }
+  }
+
+  .ttog-mask {
+    fill: black;
+    transform: translate3d(100%, -100%, 0);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform var(--durationL) var(--bezierFastoutSlowin);
+      transition-delay: 0s;
+    }
+
+    body[data-theme="dark"] & {
+      transform: none;
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition-delay: 0.3s;
+      }
+    }
+  }
+
+  .ttog-path {
+    stroke: currentColor;
+    fill: none;
+    stroke-linecap: round;
+    stroke-width: 3;
+    stroke-dasharray: 7 7;
+    stroke-dashoffset: 0;
+    opacity: 1;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition-property: stroke-dashoffset, opacity;
+      transition-duration: var(--durationL);
+      transition-timing-function: var(--bezierFastoutSlowin);
+      transition-delay: 0.3s;
+    }
+
+    body[data-theme="dark"] & {
+      stroke-dashoffset: 7;
+      opacity: 0;
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition-delay: 0s;
+      }
+    }
+  }
+}
