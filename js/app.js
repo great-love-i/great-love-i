@@ -40,6 +40,40 @@ export function createApp(page) {
   const offStorage = on(window, "storage", onStorage);
   const offSystem = on(mediaQuery, "change", onSystemChange);
 
+  // Fallback where Speculation Rules are unsupported (Firefox/Safari):
+  // prefetch cross-page links on hover/focus/touch. Same-page anchors,
+  // external and mailto links are skipped; nothing fires on a
+  // save-data or 2g connection.
+  const supportsSpeculation =
+    typeof HTMLScriptElement !== "undefined" &&
+    typeof HTMLScriptElement.supports === "function" &&
+    HTMLScriptElement.supports("speculationrules");
+  const connection = navigator.connection;
+  const constrained =
+    connection?.saveData || connection?.effectiveType === "slow-2g" || connection?.effectiveType === "2g";
+  const prefetched = new Set();
+  function prefetchOnIntent(event) {
+    const anchor = event.target?.closest?.("a[href]");
+    if (!anchor) return;
+    const url = new URL(anchor.href, window.location.href);
+    if (url.origin !== window.location.origin) return;
+    const stripSlash = (pathname) =>
+      pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
+    if (stripSlash(url.pathname) === stripSlash(window.location.pathname)) return;
+    if (prefetched.has(url.pathname)) return;
+    prefetched.add(url.pathname);
+    const link = document.createElement("link");
+    link.rel = "prefetch";
+    link.as = "document";
+    link.href = url.href;
+    document.head.appendChild(link);
+  }
+  const prefetchEnabled = !supportsSpeculation && !constrained;
+  const offPrefetchPointer = prefetchEnabled
+    ? on(document, "pointerover", prefetchOnIntent, { passive: true })
+    : () => {};
+  const offPrefetchFocus = prefetchEnabled ? on(document, "focusin", prefetchOnIntent) : () => {};
+
   const progress = createProgress();
   const skipLink = createVisuallyHidden({
     showOnFocus: true,
@@ -71,6 +105,8 @@ export function createApp(page) {
       offTheme();
       offStorage();
       offSystem();
+      offPrefetchPointer();
+      offPrefetchFocus();
       progress.destroy();
       skipLink.destroy();
       navbar.destroy();
