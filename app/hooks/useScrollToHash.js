@@ -5,14 +5,26 @@ export function useScrollToHash() {
   const scrollTimeout = useRef(
     /** @type {ReturnType<typeof setTimeout> | undefined} */ (undefined),
   );
+  const activeHandler = useRef(/** @type {(() => void) | null} */ (null));
   const reduceMotion = useReducedMotion();
   const pathname = window.location.pathname;
 
+  const removeActive = useCallback(() => {
+    if (activeHandler.current) {
+      window.removeEventListener("scroll", activeHandler.current);
+      activeHandler.current = null;
+    }
+    clearTimeout(scrollTimeout.current);
+  }, []);
+
   const scrollToHash = useCallback(
     (hash, onDone = undefined) => {
+      // One active listener only. Rapid nav clicks must not leak the old one.
+      removeActive();
+
       const id = hash.split("#")[1];
       const targetElement = document.getElementById(id);
-      if (!targetElement) return;
+      if (!targetElement) return () => {};
 
       // scrollIntoView fires no scroll event when the target is already in
       // view, so complete immediately instead of waiting forever.
@@ -21,7 +33,7 @@ export function useScrollToHash() {
         targetElement.focus({ preventScroll: true });
         onDone?.();
         history.replaceState(null, "", `${pathname}#${id}`);
-        return;
+        return () => {};
       }
 
       targetElement.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
@@ -30,6 +42,7 @@ export function useScrollToHash() {
         clearTimeout(scrollTimeout.current);
 
         scrollTimeout.current = setTimeout(() => {
+          if (activeHandler.current === handleScroll) activeHandler.current = null;
           window.removeEventListener("scroll", handleScroll);
 
           if (window.location.pathname === pathname) {
@@ -40,14 +53,16 @@ export function useScrollToHash() {
         }, 50);
       };
 
+      activeHandler.current = handleScroll;
       window.addEventListener("scroll", handleScroll);
 
       return () => {
+        if (activeHandler.current === handleScroll) activeHandler.current = null;
         window.removeEventListener("scroll", handleScroll);
         clearTimeout(scrollTimeout.current);
       };
     },
-    [reduceMotion, pathname],
+    [reduceMotion, pathname, removeActive],
   );
 
   return scrollToHash;

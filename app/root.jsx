@@ -29,8 +29,13 @@ const speculationRules = JSON.stringify({
 });
 
 function storedTheme() {
-  const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
-  return savedTheme === "light" || savedTheme === "dark" ? savedTheme : null;
+  // Storage can throw (blocked or sandboxed). Fall back to system theme.
+  try {
+    const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
+    return savedTheme === "light" || savedTheme === "dark" ? savedTheme : null;
+  } catch {
+    return null;
+  }
 }
 
 function systemTheme() {
@@ -48,10 +53,14 @@ export function App({ children }) {
     setTheme(target);
     // Back to the system preference means "no override": drop the stored
     // value instead of pinning the scheme the OS already wants.
-    if (target === systemTheme()) {
-      window.localStorage.removeItem(THEME_STORAGE_KEY);
-    } else {
-      window.localStorage.setItem(THEME_STORAGE_KEY, target);
+    try {
+      if (target === systemTheme()) {
+        window.localStorage.removeItem(THEME_STORAGE_KEY);
+      } else {
+        window.localStorage.setItem(THEME_STORAGE_KEY, target);
+      }
+    } catch {
+      // Storage unavailable. Keep in-memory theme only.
     }
   }
 
@@ -84,13 +93,6 @@ export function App({ children }) {
       window.removeEventListener("storage", onStorage);
       mediaQuery.removeEventListener("change", onSystemChange);
     };
-  }, []);
-
-  useEffect(() => {
-    console.info(
-      `${config.ascii}\n`,
-      `Taking a peek huh? Check out the source code: ${config.repo}\n\n`,
-    );
   }, []);
 
   // React never executes <script> rendered by a component, so inject the

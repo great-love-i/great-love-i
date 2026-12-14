@@ -1,4 +1,5 @@
 import { Button } from "~/components/button";
+import { externalUrl } from "~/utils/url";
 import { useEffect, useRef, useState } from "react";
 import styles from "./external-link-guard.module.css";
 
@@ -6,11 +7,7 @@ function getExternalUrl(anchor) {
   const href = anchor.getAttribute("href");
   if (!href || anchor.hasAttribute("download")) return null;
 
-  const url = new URL(href, window.location.href);
-  if (url.protocol !== "http:" && url.protocol !== "https:") return null;
-  if (url.origin === window.location.origin) return null;
-
-  return url;
+  return externalUrl(href, window.location.href);
 }
 
 /**

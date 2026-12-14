@@ -4,8 +4,6 @@
     --buttonFontSize: 1.125rem;
     --buttonPadding: 0 var(--spaceL);
     --buttonTextColor: var(--background);
-    --buttonTextOpacity: 1;
-    --buttonLoaderDelay: 0s;
 
     min-height: var(--buttonSize);
     padding: var(--buttonPadding);
@@ -95,16 +93,6 @@
       }
     }
 
-    &[data-loading="true"] {
-      --buttonTextOpacity: 0;
-    }
-
-    @media (--mediaReduceMotion) {
-      &[data-loading="true"] {
-        --buttonTextOpacity: 1;
-      }
-    }
-
     &[data-icon-only="true"] {
       --buttonPadding: 0;
       --buttonTextColor: var(--textBody);
@@ -143,7 +131,6 @@
   .text {
     font-size: var(--buttonFontSize);
     font-weight: var(--fontWeightMedium);
-    opacity: var(--buttonTextOpacity);
     position: relative;
     line-height: 1.25;
     flex: 1 1 auto;
@@ -151,25 +138,6 @@
     align-items: center;
     justify-content: center;
     overflow-wrap: anywhere;
-    transition: opacity var(--durationM) var(--bezierFastoutSlowin);
-  }
-
-  .loader {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    color: var(--background);
-    opacity: 0;
-    transition: opacity var(--durationM) ease var(--buttonLoaderDelay);
-
-    &[data-visible="true"] {
-      opacity: 1;
-    }
-
-    @media (--mediaReduceMotion) {
-      display: none;
-    }
   }
 
   .icon {
@@ -193,16 +161,6 @@
       .button:hover &[data-shift="true"],
       .button:focus-visible &[data-shift="true"] {
         transform: translate3d(var(--spaceXS), 0, 0);
-      }
-    }
-
-    .button[data-loading="true"] & {
-      opacity: 0;
-    }
-
-    @media (--mediaReduceMotion) {
-      .button[data-loading="true"] & {
-        opacity: 1;
       }
     }
   }

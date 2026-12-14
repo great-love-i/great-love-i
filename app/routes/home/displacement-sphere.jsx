@@ -95,7 +95,6 @@ export const DisplacementSphere = (props) => {
       geometry.current = new SphereGeometry(32, segments, segments);
       sphere.current = new Mesh(geometry.current, material.current);
       sphere.current.position.z = 0;
-      sphere.current.modifier = Math.random();
       scene.current.add(sphere.current);
     });
 
@@ -124,10 +123,15 @@ export const DisplacementSphere = (props) => {
     lights.current = [dirLight, ambientLight];
     lights.current.forEach((light) => scene.current.add(light));
 
+    // Reduced-motion has no animation loop. Render once so theme applies.
+    if (reduceMotion) {
+      renderer.current?.render(scene.current, camera.current);
+    }
+
     return () => {
       removeLights(lights.current);
     };
-  }, [theme]);
+  }, [reduceMotion, theme]);
 
   useEffect(() => {
     if (!renderer.current || !camera.current || !sphere.current) return;
@@ -189,7 +193,7 @@ export const DisplacementSphere = (props) => {
         uniforms.current.time.value = 0.00005 * (Date.now() - start.current);
       }
 
-      sphere.current.rotation.z += 0.001;
+      sphere.current.rotation.z += dt * 0.06;
       sphere.current.rotation.x = stepSpring(rotationX, dt);
       sphere.current.rotation.y = stepSpring(rotationY, dt);
 

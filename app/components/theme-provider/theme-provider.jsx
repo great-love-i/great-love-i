@@ -1,40 +1,14 @@
 ﻿import { createContext, useContext } from "react";
-import { classes, media } from "~/utils/style";
+import { media } from "~/utils/style";
 import { themes, tokens } from "./theme";
 
 export const ThemeContext = createContext(
   /** @type {{ theme?: string, toggleTheme?: (newTheme?: string) => void }} */ ({}),
 );
 
-export const ThemeProvider = ({
-  theme = "dark",
-  children,
-  className = undefined,
-  as: Component = "div",
-  toggleTheme = undefined,
-  ...rest
-}) => {
-  const parentTheme = useTheme();
-  const isRootProvider = !parentTheme.theme;
-  const Tag = /** @type {import("react").ElementType} */ (Component);
-
-  return (
-    <ThemeContext.Provider
-      value={{
-        theme,
-        toggleTheme: toggleTheme || parentTheme.toggleTheme,
-      }}
-    >
-      {isRootProvider && children}
-      {/* Nested providers need a div to override theme tokens */}
-      {!isRootProvider && (
-        <Tag className={classes(className)} data-theme={theme} {...rest}>
-          {children}
-        </Tag>
-      )}
-    </ThemeContext.Provider>
-  );
-};
+export const ThemeProvider = ({ theme = "dark", children, toggleTheme = undefined }) => (
+  <ThemeContext.Provider value={{ theme, toggleTheme }}>{children}</ThemeContext.Provider>
+);
 
 export function useTheme() {
   const currentTheme = useContext(ThemeContext);

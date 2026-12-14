@@ -48,7 +48,8 @@ function DecoderTextComponent(props) {
 
     const renderOutput = () => {
       const characterMap = output.current.map((item) => {
-        return `<span class="${styles[item.type]}">${item.value}</span>`;
+        const value = item.value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        return `<span class="${styles[item.type]}">${value}</span>`;
       });
 
       containerInstance.innerHTML = characterMap.join("");

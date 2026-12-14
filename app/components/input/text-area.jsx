@@ -21,7 +21,8 @@ export const TextArea = ({
 
   useEffect(() => {
     const style = getComputedStyle(textareaRef.current);
-    const lineHeight = parseInt(style.lineHeight, 10);
+    // Computed line-height can be "normal". Fall back to 1.6 of font size.
+    const lineHeight = parseInt(style.lineHeight, 10) || (parseFloat(style.fontSize) || 16) * 1.6;
     const paddingHeight = parseInt(style.paddingTop, 10) + parseInt(style.paddingBottom, 10);
     setTextareaDimensions({ lineHeight, paddingHeight });
   }, []);

@@ -1,13 +1,8 @@
 import { Icon } from "~/components/icon";
-import { Loader } from "~/components/loader";
-import { Transition } from "~/components/transition";
 import { VisuallyHidden } from "~/components/visually-hidden";
 import { classes } from "~/utils/style";
+import { externalUrl } from "~/utils/url";
 import styles from "./button.module.css";
-
-function isExternalLink(href) {
-  return href?.includes("://");
-}
 
 export function Button({ href = undefined, ref = undefined, ...rest }) {
   return <ButtonContent href={href} ref={ref} {...rest} />;
@@ -17,10 +12,7 @@ function ButtonContent({
   className = undefined,
   as = undefined,
   secondary = undefined,
-  loading = undefined,
-  loadingText = "Loading…",
   icon = undefined,
-  iconEnd = undefined,
   iconHoverShift = undefined,
   iconOnly = undefined,
   children = undefined,
@@ -32,7 +24,7 @@ function ButtonContent({
   ref = undefined,
   ...rest
 }) {
-  const isExternal = isExternalLink(href);
+  const isExternal = href ? externalUrl(href, window.location.href) !== null : false;
   const defaultComponent = href ? "a" : "button";
   const Component = as || defaultComponent;
   const effectiveTarget = target || (isExternal ? "_blank" : undefined);
@@ -40,7 +32,6 @@ function ButtonContent({
   return (
     <Component
       className={classes(styles.button, className)}
-      data-loading={loading}
       data-icon-only={iconOnly}
       data-secondary={secondary}
       data-icon={icon}
@@ -48,7 +39,6 @@ function ButtonContent({
       rel={rel || (isExternal ? "noopener noreferrer" : undefined)}
       target={effectiveTarget}
       disabled={disabled}
-      aria-busy={loading || undefined}
       aria-disabled={disabled && href ? true : undefined}
       tabIndex={disabled && href ? -1 : undefined}
       enterKeyHint={enterKeyHint}
@@ -68,26 +58,6 @@ function ButtonContent({
       {effectiveTarget === "_blank" && !iconOnly && (
         <VisuallyHidden> (opens in new tab)</VisuallyHidden>
       )}
-      {!!iconEnd && (
-        <Icon
-          className={styles.icon}
-          data-end={!iconOnly}
-          data-shift={iconHoverShift}
-          icon={iconEnd}
-          aria-hidden="true"
-        />
-      )}
-      <Transition unmount in={loading}>
-        {({ visible, nodeRef }) => (
-          <Loader
-            ref={nodeRef}
-            className={styles.loader}
-            width={32}
-            text={loadingText}
-            data-visible={visible}
-          />
-        )}
-      </Transition>
     </Component>
   );
 }

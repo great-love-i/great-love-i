@@ -3,6 +3,7 @@ import { delay } from "./delay";
 import { createSpring, springAtRest, stepSpring } from "./spring";
 import { classes, cssProps, msToNum, numToMs, numToPx } from "./style";
 import { throttle } from "./throttle";
+import { externalUrl } from "./url";
 
 describe("spring", () => {
   test("createSpring defaults", () => {
@@ -69,5 +70,30 @@ describe("throttle", () => {
 describe("delay", () => {
   test("resolves after the timeout", async () => {
     await expect(delay(1)).resolves.toBeUndefined();
+  });
+});
+
+describe("externalUrl", () => {
+  const base = "https://example.com/page";
+
+  test("returns cross-origin https URL", () => {
+    expect(externalUrl("https://other.com/x", base)?.href).toBe("https://other.com/x");
+  });
+
+  test("returns cross-origin protocol-relative URL", () => {
+    expect(externalUrl("//other.com/x", base)?.href).toBe("https://other.com/x");
+  });
+
+  test("returns null for same-origin links", () => {
+    expect(externalUrl("/contact", base)).toBeNull();
+    expect(externalUrl("#a://b", base)).toBeNull();
+    expect(externalUrl("https://example.com/other", base)).toBeNull();
+  });
+
+  test("returns null for non-http schemes and invalid hrefs", () => {
+    expect(externalUrl("mailto:a@b.com", base)).toBeNull();
+    expect(externalUrl("http://[invalid", base)).toBeNull();
+    expect(externalUrl(undefined, base)).toBeNull();
+    expect(externalUrl("", base)).toBeNull();
   });
 });

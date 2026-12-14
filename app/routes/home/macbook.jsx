@@ -175,15 +175,22 @@ export function MacBook({ textureSrc, alt, decorative = true }) {
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
   const [failed, setFailed] = useState(false);
-  const [near, setNear] = useState(false);
+  const [started, setStarted] = useState(false);
 
-  // Only create a WebGL renderer when near the viewport
+  // Create WebGL renderer once, when first near viewport. Keep scene after
+  // that. Scrolling away and back must not rebuild the whole scene.
   useEffect(() => {
     const wrap = wrapRef.current;
     if (!wrap) return undefined;
-    const observer = new IntersectionObserver(([entry]) => setNear(entry.isIntersecting), {
-      rootMargin: "600px 0px",
-    });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setStarted(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "600px 0px" },
+    );
     observer.observe(wrap);
     return () => observer.disconnect();
   }, []);
@@ -191,7 +198,7 @@ export function MacBook({ textureSrc, alt, decorative = true }) {
   useEffect(() => {
     const wrap = wrapRef.current;
     const canvas = canvasRef.current;
-    if (!wrap || !canvas || !near) return undefined;
+    if (!wrap || !canvas || !started) return undefined;
 
     let renderer;
     try {
@@ -289,6 +296,7 @@ export function MacBook({ textureSrc, alt, decorative = true }) {
     bezel.position.set(0, LID_H / 2 - 0.02, LID_T / 2 + 0.004);
     lid.add(bezel);
 
+    let cancelled = false;
     let textureDirty = true;
     const screen = new Mesh(
       new PlaneGeometry(3.08, 1.925),
@@ -298,6 +306,10 @@ export function MacBook({ textureSrc, alt, decorative = true }) {
     lid.add(screen);
 
     new TextureLoader().load(textureSrc, (imageTexture) => {
+      if (cancelled) {
+        imageTexture.dispose();
+        return;
+      }
       const texture = roundedScreenTexture(imageTexture.image);
       texture.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
       screen.material.map = texture;
@@ -446,9 +458,12 @@ export function MacBook({ textureSrc, alt, decorative = true }) {
     rafId = requestAnimationFrame(tick);
 
     return () => {
+      cancelled = true;
       cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", onScroll);
       resizeObserver.disconnect();
+      pmremGenerator.dispose();
+      scene.environment?.dispose();
       scene.traverse((object) => {
         if (object.isMesh) {
           object.geometry.dispose();
@@ -461,7 +476,7 @@ export function MacBook({ textureSrc, alt, decorative = true }) {
       });
       renderer.dispose();
     };
-  }, [textureSrc, near]);
+  }, [textureSrc, started]);
 
   if (failed) {
     return (

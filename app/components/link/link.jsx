@@ -1,5 +1,6 @@
 import { VisuallyHidden } from "~/components/visually-hidden";
 import { classes } from "~/utils/style";
+import { externalUrl } from "~/utils/url";
 import styles from "./link.module.css";
 
 export function Link({
@@ -12,7 +13,7 @@ export function Link({
   ref = undefined,
   ...rest
 }) {
-  const isExternal = href?.includes("://");
+  const isExternal = href ? externalUrl(href, window.location.href) !== null : false;
   const relValue = rel || (isExternal ? "noreferrer noopener" : undefined);
   const targetValue = target || (isExternal ? "_blank" : undefined);
 

@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import { classes } from "~/utils/style";
 import styles from "./heading.module.css";
 
@@ -15,16 +14,14 @@ export const Heading = ({
   const Component = as || `h${Math.max(clampedLevel, 1)}`;
 
   return (
-    <Fragment>
-      <Component
-        className={classes(styles.heading, className)}
-        data-align={align}
-        data-weight={weight}
-        data-level={clampedLevel}
-        {...rest}
-      >
-        {children}
-      </Component>
-    </Fragment>
+    <Component
+      className={classes(styles.heading, className)}
+      data-align={align}
+      data-weight={weight}
+      data-level={clampedLevel}
+      {...rest}
+    >
+      {children}
+    </Component>
   );
 };

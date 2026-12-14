@@ -1,15 +1,8 @@
 import { Button } from "~/components/button";
+import { socialLinks } from "~/layouts/navbar/nav-data";
 import { RevealSection, SectionHeader } from "./section-shell";
 import config from "~/config.json";
 import styles from "./contact-section.module.css";
-
-const CONTACT_EMAIL = "sumitsharma9753108@gmail.com";
-
-const socials = [
-  { label: "GitHub", href: `https://github.com/${config.github}`, icon: "github" },
-  { label: "LinkedIn", href: `https://www.linkedin.com/in/${config.linkedin}`, icon: "linkedin" },
-  { label: "Instagram", href: `https://www.instagram.com/${config.instagram}`, icon: "instagram" },
-];
 
 export const ContactSection = ({ id, visible, sectionRef }) => (
   <RevealSection
@@ -33,13 +26,13 @@ export const ContactSection = ({ id, visible, sectionRef }) => (
           <Button href="/contact" icon="send">
             Send me a message
           </Button>
-          <a className={styles.emailLink} href={`mailto:${CONTACT_EMAIL}`}>
-            <span translate="no">{CONTACT_EMAIL}</span>
+          <a className={styles.emailLink} href={`mailto:${config.email}`}>
+            <span translate="no">{config.email}</span>
           </a>
         </div>
         <div className={styles.socials} data-visible={transitionVisible}>
-          {socials.map(({ label, href, icon }) => (
-            <Button key={label} secondary href={href} icon={icon}>
+          {socialLinks.map(({ label, url, icon }) => (
+            <Button key={label} secondary href={url} icon={icon}>
               <span translate="no">{label}</span>
             </Button>
           ))}

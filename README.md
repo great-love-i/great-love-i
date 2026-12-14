@@ -46,21 +46,9 @@ bun run build
 # publish the contents of build/client/ to your host's web root
 ```
 
-Or serve it with Docker (builds with Bun, serves `build/client` via `server.mjs` on port 3000):
+Pure frontend. There is no server, API, or database in this repo.
 
-```bash
-docker build -t great-love-i .
-docker run --rm -p 3000:3000 great-love-i
-```
-
-Or serve it with Bun (no extra runtime deps). `server.mjs` serves the built HTML and hashed assets with immutable cache headers. Honors `PORT` (default 3000):
-
-```bash
-bun run build
-bun start
-```
-
-Hovering an internal link prerenders that page in supporting browsers (Speculation Rules in `app/root.jsx`). Fonts are self-hosted variable files in `public/fonts/` (see `public/fonts.css`); the Three.js hero chunks load only at idle.
+Hovering an internal link prerenders that page in supporting browsers (Speculation Rules in `app/root.jsx`). Fonts are self-hosted variable files in `public/fonts/` (see `app/fonts.css`); the Three.js hero chunks load only at idle.
 
 The theme follows the visitor's system color scheme by default. The header toggle stores an override in `localStorage`, but only while it differs from the system preference — toggling back to the system scheme removes the stored value. The contact form composes the message in the visitor's mail app via a `mailto:` link. There is no mail backend.
 
@@ -77,7 +65,6 @@ app/
   utils/        style, three.js helpers
 contact/        contact page HTML entry
 public/         favicons, manifest, robots, sitemap, humans.txt
-scripts/        dev banner
 index.html      home page HTML entry
 404.html        not-found page HTML entry
 ```

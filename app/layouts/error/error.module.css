@@ -62,8 +62,7 @@
     width: 100%;
   }
 
-  .title,
-  .titleFlatline {
+  .title {
     margin-bottom: var(--spaceM);
     transition-property: opacity;
     transition-timing-function: var(--bezierFastoutSlowin);
@@ -79,19 +78,6 @@
     &[data-visible="true"] {
       transform: none;
       opacity: 1;
-    }
-  }
-
-  .titleFlatline {
-    color: var(--accent);
-    display: flex;
-    align-items: center;
-    gap: var(--spaceM);
-    overflow-wrap: anywhere;
-
-    svg {
-      flex: 0 0 auto;
-      color: var(--accent);
     }
   }
 

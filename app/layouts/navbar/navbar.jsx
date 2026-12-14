@@ -78,8 +78,8 @@ export const Navbar = () => {
 
   // Handle smooth scroll nav items
   useEffect(() => {
-    if (!target || location.pathname !== "/") return;
-    scrollToHash(target, () => setTarget(null));
+    if (!target || location.pathname !== "/") return undefined;
+    return scrollToHash(target, () => setTarget(null));
   }, [location.pathname, scrollToHash, target]);
 
   // Trap focus inside the mobile menu while open; Escape closes and refocuses the toggle
@@ -93,7 +93,7 @@ export const Navbar = () => {
     const header = /** @type {HTMLElement | null} */ (document.querySelector("header"));
     const background = [
       .../** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll("#root > *")),
-    ].filter((element) => element !== header);
+    ].filter((element) => element !== header && element.tagName !== "DIALOG");
     background.forEach((element) => {
       element.inert = true;
     });

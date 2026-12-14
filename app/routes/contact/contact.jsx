@@ -9,6 +9,7 @@ import { Text } from "~/components/text";
 import { tokens } from "~/components/theme-provider/theme";
 import { Transition } from "~/components/transition";
 import { useFormInput } from "~/hooks";
+import config from "~/config.json";
 import { VisuallyHidden } from "~/components/visually-hidden";
 import { useEffect, useState } from "react";
 import { cssProps, msToNum, numToMs } from "~/utils/style";
@@ -17,7 +18,7 @@ import styles from "./contact.module.css";
 const MAX_EMAIL_LENGTH = 512;
 const MAX_MESSAGE_LENGTH = 4096;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const CONTACT_EMAIL = "sumitsharma9753108@gmail.com";
+const CONTACT_EMAIL = config.email;
 
 export const Contact = () => {
   const email = useFormInput("");
@@ -78,6 +79,15 @@ export const Contact = () => {
       nextErrors.message = `Message must be shorter than ${MAX_MESSAGE_LENGTH} characters.`;
     }
 
+    const subject = encodeURIComponent(`Portfolio message from ${trimmedEmail}`);
+    const body = encodeURIComponent(`From: ${trimmedEmail}\n\n${message.value}`);
+
+    // Mail apps limit mailto URL length. Encoded text can be far longer
+    // than raw characters (emoji encode to 12 chars each).
+    if (subject.length + body.length > 2000) {
+      nextErrors.message = "Message is too long for your mail app. Shorten it or email directly.";
+    }
+
     setErrors(nextErrors);
 
     if (Object.keys(nextErrors).length > 0) {
@@ -87,8 +97,6 @@ export const Contact = () => {
     }
 
     // Frontend-only: hand the composed message off to the visitor's mail app
-    const subject = encodeURIComponent(`Portfolio message from ${trimmedEmail}`);
-    const body = encodeURIComponent(`From: ${trimmedEmail}\n\n${message.value}`);
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
     setSent(true);
   }

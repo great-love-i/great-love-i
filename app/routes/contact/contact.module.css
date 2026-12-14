@@ -119,8 +119,6 @@
 }
 
 .button {
-  --buttonLoaderDelay: var(--durationL);
-
   margin-top: calc(var(--spaceXL) * 2);
   transition-delay: var(--delay);
   transition-duration: var(--durationXL);
