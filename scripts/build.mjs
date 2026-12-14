@@ -52,10 +52,13 @@ const read = (rel) => fs.readFileSync(path.join(root, rel), "utf8");
 const core = read("css/core.css");
 const coreNoInput = withoutSections(core, INPUT_SECTIONS);
 
+// Unlayered and last in bundle: wins over page opacity:0 reveal rules in
+// print. Layered core print rule loses to unlayered page rules.
+const printRule = '\n@media print{[data-visible="false"]{opacity:1!important}}\n';
 const pages = [
-  ["home.css", coreNoInput + "\n" + read("css/home-page.css")],
-  ["contact.css", core + "\n" + read("css/contact-page.css")],
-  ["error.css", coreNoInput + "\n" + read("css/error-page.css")],
+  ["home.css", coreNoInput + "\n" + read("css/home-page.css") + printRule],
+  ["contact.css", core + "\n" + read("css/contact-page.css") + printRule],
+  ["error.css", coreNoInput + "\n" + read("css/error-page.css") + printRule],
 ];
 
 // Space Grotesk is only used for the hero name (config.name plus the

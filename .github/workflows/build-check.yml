@@ -18,4 +18,4 @@ jobs:
       - name: Fail if performance budgets are exceeded
         run: npm run check
       - name: Fail if dist/ is stale relative to sources
-        run: git diff --exit-code -- dist
+        run: git add -A dist && git diff --cached --exit-code
