@@ -30,6 +30,11 @@ const entries = [
     text: "Learning information assurance, network security, and ethical hacking fundamentals alongside my degree modules.",
   },
   {
+    title: "Identity & access management",
+    tag: "Independent practice",
+    text: "Who can access what, how sign-in is verified, and which tools enforce it.",
+  },
+  {
     title: "Linux environment",
     tag: "Daily environment",
     text: "Kali Linux is my daily environment for coursework and labs. I use Git and GitHub for project work.",
@@ -41,7 +46,7 @@ function createExperienceContent(api) {
     titleId: api.titleId,
     title: "Experience",
     description:
-      "Coursework and self-learning outside class — mostly home labs and programming practice while I build fundamentals.",
+      "Coursework and self-learning outside class, mostly home labs and programming practice as I learn the basics.",
     api,
   });
 
