@@ -40,8 +40,14 @@ export function createExternalLinkGuard() {
   const continueButton = createButton({
     children: "",
     onClick: () => {
-      window.open(pendingUrl.href, "_blank", "noopener,noreferrer");
-      dialogEl.close();
+      const opened = window.open(pendingUrl.href, "_blank", "noopener,noreferrer");
+      if (opened) {
+        dialogEl.close();
+      } else {
+        document
+          .getElementById("external-link-description")
+          ?.append(" The new tab was blocked. Copy the address below instead.");
+      }
     },
   });
 
