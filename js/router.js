@@ -18,7 +18,9 @@ export function scrollToHash(hash, onDone = undefined) {
   let scrollTimeout;
   let cancelled = false;
   let handleScroll = () => {};
+  let handleScrollEnd = () => {};
   let interrupt;
+  const startedAt = performance.now();
 
   removeActive();
 
@@ -30,6 +32,7 @@ export function scrollToHash(hash, onDone = undefined) {
     if (cancelled) return;
     cancelled = true;
     window.removeEventListener("scroll", handleScroll);
+    window.removeEventListener("scrollend", handleScrollEnd);
     if (interrupt) {
       window.removeEventListener("wheel", interrupt);
       window.removeEventListener("touchstart", interrupt);
@@ -39,10 +42,30 @@ export function scrollToHash(hash, onDone = undefined) {
     if (activeCleanup === cleanup) activeCleanup = null;
   };
 
-  // scrollIntoView fires no scroll event when the target is already in
-  // view, so complete immediately instead of waiting forever.
-  const rect = targetElement.getBoundingClientRect();
-  if (rect.top >= 0 && rect.bottom <= window.innerHeight) {
+  const finish = () => {
+    cleanup();
+
+    if (window.location.pathname === pathname) {
+      targetElement.focus({ preventScroll: true });
+      onDone?.();
+      history.replaceState(null, "", `${pathname}${search}#${id}`);
+    }
+  };
+
+  // scrollIntoView aligns the element top to the scrollport top minus
+  // scroll-padding. A tall target already aligned there fires no scroll
+  // event, and a short target already fully visible needs no scroll at all.
+  const nearTarget = () => {
+    const rect = targetElement.getBoundingClientRect();
+    const pad =
+      parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    return (
+      Math.abs(rect.top - pad) <= 16 ||
+      (rect.top >= 0 && rect.bottom <= window.innerHeight)
+    );
+  };
+
+  if (nearTarget()) {
     targetElement.focus({ preventScroll: true });
     onDone?.();
     history.replaceState(null, "", `${pathname}${search}#${id}`);
@@ -51,18 +74,27 @@ export function scrollToHash(hash, onDone = undefined) {
 
   targetElement.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
 
+  // scrollend is authoritative where supported. The 50ms quiet check is the
+  // fallback for browsers without it, but neither finishes away from the
+  // target (a stalled animation must not steal focus mid-scroll); after 4s
+  // finish anyway so a mis-measured alignment cannot hang the listeners.
+  const checkSettled = () => {
+    scrollTimeout = setTimeout(() => {
+      if (cancelled) return;
+      if (nearTarget() || performance.now() - startedAt > 4000) finish();
+      else checkSettled();
+    }, 50);
+  };
+
   handleScroll = () => {
     clearTimeout(scrollTimeout);
+    checkSettled();
+  };
 
-    scrollTimeout = setTimeout(() => {
-      cleanup();
-
-      if (window.location.pathname === pathname) {
-        targetElement.focus({ preventScroll: true });
-        onDone?.();
-        history.replaceState(null, "", `${pathname}${search}#${id}`);
-      }
-    }, 50);
+  handleScrollEnd = () => {
+    if (cancelled) return;
+    if (nearTarget() || performance.now() - startedAt > 4000) finish();
+    else cleanup();
   };
 
   // User grabs scroll back mid-animation: stop without focus/hash write.
@@ -70,6 +102,7 @@ export function scrollToHash(hash, onDone = undefined) {
 
   activeCleanup = cleanup;
   window.addEventListener("scroll", handleScroll);
+  window.addEventListener("scrollend", handleScrollEnd);
   window.addEventListener("wheel", interrupt, { passive: true });
   window.addEventListener("touchstart", interrupt, { passive: true });
   window.addEventListener("pointerdown", interrupt);
