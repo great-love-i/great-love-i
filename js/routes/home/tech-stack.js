@@ -17,7 +17,7 @@ const groups = [
   { label: "Virtualization", items: ["UTM", "VMware", "Oracle VirtualBox"] },
   {
     label: "Operating Systems",
-    items: ["Windows 11", "macOS", "Kali Linux", "Parrot Security OS"],
+    items: ["Windows 11", "macOS", "Kali Linux", "Parrot Security OS", "Windows Server 2019 Administration"],
   },
   {
     label: "Security Tools",
