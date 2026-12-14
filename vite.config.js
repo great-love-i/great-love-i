@@ -25,7 +25,7 @@ export default defineConfig({
   build: {
     outDir: "build/client",
     assetsInlineLimit: 1024,
-    rollupOptions: {
+    rolldownOptions: {
       input: {
         home: "index.html",
         contact: "contact/index.html",
