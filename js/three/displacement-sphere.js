@@ -53,7 +53,7 @@ export function createDisplacementSphere(props = undefined) {
   let fallbackEl = null;
 
   function renderOnce() {
-    if (state.renderer && state.scene && state.camera) {
+    if (!failed && state.renderer && state.scene && state.camera) {
       state.renderer.render(state.scene, state.camera);
     }
   }
@@ -95,11 +95,6 @@ export function createDisplacementSphere(props = undefined) {
     state.camera.aspect = width / height;
     state.camera.updateProjectionMatrix();
 
-    // Render a single frame on resize when not animating
-    if (reducedMotionStore.get()) {
-      renderOnce();
-    }
-
     const aspect = width / height;
     if (aspect < 0.7) {
       state.sphere.position.set(14, 10, 0);
@@ -107,6 +102,11 @@ export function createDisplacementSphere(props = undefined) {
       state.sphere.position.set(18, 14, 0);
     } else {
       state.sphere.position.set(22, 16, 0);
+    }
+
+    // Render a single frame on resize when not animating
+    if (reducedMotionStore.get()) {
+      renderOnce();
     }
   }
 
@@ -248,10 +248,23 @@ export function createDisplacementSphere(props = undefined) {
   // In-viewport state starts false; IO below will flip it and re-sync.
   const offViewport = observeInViewport(canvasEl, (next) => {
     isInViewport = next;
+    applyResize();
     syncMouseListener();
     syncAnimate();
   });
   syncAnimate();
+
+  const onContextLost = (event) => {
+    event.preventDefault();
+    if (destroyed || failed) return;
+    failed = true;
+    cancelAnimationFrame(animationFrame);
+    animateRunning = false;
+    syncMouseListener();
+    fallbackEl = h("div", { "aria-hidden": "true", class: styles.fallback });
+    canvasEl.replaceWith(fallbackEl);
+  };
+  canvasEl.addEventListener("webglcontextlost", onContextLost);
 
   const offTheme = themeStore.subscribe((theme) => {
     themeRef = theme;
@@ -286,6 +299,7 @@ export function createDisplacementSphere(props = undefined) {
       if (destroyed) return;
       destroyed = true;
       cancelAnimationFrame(animationFrame);
+      canvasEl.removeEventListener("webglcontextlost", onContextLost);
       if (mouseAttached) window.removeEventListener("mousemove", onMouseMove);
       offViewport();
       offTheme();

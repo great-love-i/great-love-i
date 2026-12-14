@@ -49,6 +49,8 @@ export function createIntro({ id, scrollIndicatorHidden = undefined }) {
   );
 
   function handleScrollClick(event) {
+    // Modifier/middle clicks are explicit new-tab intent: pass through.
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     scrollToHash(event.currentTarget.href);
   }
@@ -140,10 +142,13 @@ export function createIntro({ id, scrollIndicatorHidden = undefined }) {
   }
 
   // Defer the decorative sphere chunk until idle so hero text paints first
+  const loadThreeSafe = () => {
+    loadThree().catch(() => {});
+  };
   if ("requestIdleCallback" in window) {
-    idleId = window.requestIdleCallback(() => loadThree(), { timeout: 1500 });
+    idleId = window.requestIdleCallback(loadThreeSafe, { timeout: 1500 });
   } else {
-    timeoutId = setTimeout(() => loadThree(), 600);
+    timeoutId = setTimeout(loadThreeSafe, 600);
   }
 
   return {

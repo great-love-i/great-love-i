@@ -204,12 +204,7 @@ export function createMacBook({ textureSrc, alt, decorative = true }) {
     const wrap = wrapEl;
     const canvas = canvasEl;
 
-    let renderer;
-    try {
-      renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });
-    } catch {
-      // WebGL unavailable: render the no-canvas fallback via `failed`.
-      failed = true;
+    const showFallback = () => {
       const img = h("img", {
         class: styles.fallback,
         src: textureSrc,
@@ -220,8 +215,25 @@ export function createMacBook({ textureSrc, alt, decorative = true }) {
         decoding: "async",
       });
       wrap.replaceChildren(img);
+    };
+
+    let renderer;
+    try {
+      renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });
+    } catch {
+      // WebGL unavailable: render the no-canvas fallback via `failed`.
+      failed = true;
+      showFallback();
       return;
     }
+
+    const onContextLost = (event) => {
+      event.preventDefault();
+      if (cancelled) return;
+      cleanupScene?.();
+      showFallback();
+    };
+    canvas.addEventListener("webglcontextlost", onContextLost);
 
     let reduceMotion = reducedMotionStore.get();
     let offReducedMotion;
@@ -334,6 +346,10 @@ export function createMacBook({ textureSrc, alt, decorative = true }) {
       screen.material.needsUpdate = true;
       textureDirty = true;
       scheduleTick();
+    }, undefined, () => {
+      if (cancelled) return;
+      cleanupScene?.();
+      showFallback();
     });
 
     // Display notch with camera
@@ -505,16 +521,22 @@ export function createMacBook({ textureSrc, alt, decorative = true }) {
     offReducedMotion = reducedMotionStore.subscribe((next) => {
       reduceMotion = next;
       if (next) {
+        lidAngle = OPEN_ANGLE;
+        yawAngle = FRONT_YAW;
+        lid.rotation.x = OPEN_ANGLE;
+        macbook.rotation.y = FRONT_YAW;
+        macbook.position.y = 0;
         textureDirty = true;
         resizeDirty = true;
         scrollDirty = true;
-        scheduleTick();
       }
+      scheduleTick();
     });
 
     cleanupScene = () => {
       cancelled = true;
       cancelAnimationFrame(rafId);
+      canvas.removeEventListener("webglcontextlost", onContextLost);
       offReducedMotion?.();
       offScroll();
       resizeObserver.disconnect();
