@@ -3,8 +3,7 @@ import { config, homePath, isHomePath, siteUrl } from "../config.js";
 import { createMonogram } from "../components/monogram.js";
 import { createTransition } from "../components/transition.js";
 import { scrollToHash } from "../router.js";
-import { windowSizeStore } from "../store.js";
-import { applyStyleProps, cssProps, media, msToNum, numToMs } from "../utils/style.js";
+import { applyStyleProps, cssProps, msToNum, numToMs } from "../utils/style.js";
 import { durationL, durationS } from "../utils/theme-tokens.js";
 import { createNavToggle } from "./nav-toggle.js";
 import { createThemeToggle } from "./theme-toggle.js";
@@ -292,21 +291,6 @@ export function createNavbar() {
     mobileTransition.setIn(next);
   }
 
-  // Close the mobile menu when the viewport grows past the mobile breakpoint,
-  // otherwise body scroll stays locked with no visible way to close it.
-  let prevIsMobile = windowSizeStore.get().width <= media.tablet;
-  const offWindowSize = windowSizeStore.subscribe(({ width }) => {
-    const isMobile = width <= media.tablet;
-    if (prevIsMobile !== isMobile) {
-      prevIsMobile = isMobile;
-      if (!isMobile && menuOpen) {
-        const focusInMenu = document.getElementById("mobile-nav")?.contains(document.activeElement);
-        setMenuOpen(false);
-        if (focusInMenu) navToggle.el.focus();
-      }
-    }
-  });
-
   // Scroll-spy: highlight the nav link for the home section crossing mid-viewport.
   // Deferred to mount() because page sections attach to the document after
   // this factory runs (app.js calls mount() once assembled, like React effects).
@@ -382,7 +366,6 @@ export function createNavbar() {
       teardownMenuEffect();
       cancelScroll?.();
       offHashChange?.();
-      offWindowSize();
       scrollSpyObserver?.disconnect();
       offLogoClick();
       desktopLinkEls.forEach((l) => l.off());

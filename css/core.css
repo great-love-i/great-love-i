@@ -1096,15 +1096,9 @@
     padding: var(--spaceS) 0;
   }
 
+  /* Navigation lives in the hamburger menu at every width now. */
   .nav-nav {
-    display: flex;
-    align-items: center;
-    gap: var(--spaceM);
-    margin-inline-start: auto;
-
-    @media (max-width: 1040px), (max-height: 696px) and (max-width: 1040px) {
-      display: none;
-    }
+    display: none;
   }
 
   .nav-navList {
@@ -1169,10 +1163,11 @@
     transition-property: background;
     transition-duration: var(--durationL);
     transition-timing-function: var(--bezierFastoutSlowin);
-    display: none;
+    display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
     justify-content: flex-start;
+    padding-inline: var(--spaceOuter);
     overflow-y: auto;
     overscroll-behavior: contain;
     padding-bottom: env(safe-area-inset-bottom);
@@ -1187,10 +1182,6 @@
       margin-bottom: auto;
     }
 
-    @media (max-width: 1040px), (max-height: 696px) and (max-width: 1040px) {
-      display: flex;
-    }
-
     @media (prefers-reduced-motion: no-preference) {
       transition-property: transform, background;
     }
@@ -1202,34 +1193,40 @@
   }
 
   .nav-mobileNavLink {
-    width: 100%;
-    font-size: var(--fontSizeBodyXL);
+    width: min(100%, var(--maxWidthL));
+    margin-inline: auto;
+    font-size: var(--fontSizeH3);
     font-weight: var(--fontWeightMedium);
-    text-align: center;
+    text-align: start;
     text-decoration: none;
     color: var(--textBody);
-    padding: var(--spaceL);
+    padding: var(--spaceM) var(--spaceS);
+    border-top: 1px solid color-mix(in lab, var(--text) 12%, transparent);
     opacity: 0;
-    transition-property: opacity;
+    transition-property: opacity, color;
     transition-duration: var(--durationS);
     transition-timing-function: var(--bezierFastoutSlowin);
     transition-delay: var(--transitionDelay);
     position: relative;
 
     @media (prefers-reduced-motion: no-preference) {
-      transition-property: transform, opacity;
+      transition-property: transform, opacity, color;
       transform: translate3d(0, calc(var(--spaceXL) * -1), 0);
+    }
+
+    &:last-child {
+      border-bottom: 1px solid color-mix(in lab, var(--text) 12%, transparent);
     }
 
     &::after {
       content: "";
       position: absolute;
-      top: 50%;
-      inset-inline: var(--space3XL);
-      height: 4px;
+      inset-inline-start: 0;
+      inset-block: var(--spaceS);
+      width: 3px;
       background: var(--accent);
-      transform: scaleX(0) translateY(-1px);
-      transform-origin: right;
+      transform: scaleY(0);
+      transform-origin: top;
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -1238,22 +1235,24 @@
       }
     }
 
+    &:hover,
+    &:active,
+    &:focus-visible {
+      color: var(--textTitle);
+    }
+
     &:hover::after,
     &:active::after,
-    &:focus::after {
-      transform: scaleX(1) translateY(-1px);
-      transform-origin: left;
+    &:focus-visible::after,
+    &[aria-current="page"]::after,
+    &[aria-current="location"]::after {
+      transform: scaleY(1);
+      transform-origin: bottom;
     }
 
     &[aria-current="page"],
     &[aria-current="location"] {
       color: var(--textTitle);
-    }
-
-    &[aria-current="page"],
-    &[aria-current="location"]::after {
-      transform: scaleX(1) translateY(-1px);
-      transform-origin: left;
     }
 
     &[data-visible="true"] {
@@ -1266,12 +1265,8 @@
 /* ===== css/layouts/nav-toggle.css ===== */
 @layer layout {
   .ntog-toggle {
-    display: none;
+    display: flex;
     flex-shrink: 0;
-
-    @media (max-width: 1040px), (max-height: 696px) and (max-width: 1040px) {
-      display: flex;
-    }
   }
 
   .ntog-inner {
@@ -1338,9 +1333,7 @@
 
     /* Desktop nav already takes the free space; on stacked layouts the
        toggle is the first right-aligned control. */
-    @media (max-width: 1040px), (max-height: 696px) and (max-width: 1040px) {
-      margin-inline-start: auto;
-    }
+    margin-inline-start: auto;
   }
 
   .ttog-circle {
