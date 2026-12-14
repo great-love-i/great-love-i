@@ -13,9 +13,6 @@ const styles = {
   navbar: "nav-navbar",
   inner: "nav-inner",
   logo: "nav-logo",
-  nav: "nav-nav",
-  navList: "nav-navList",
-  navLink: "nav-navLink",
   mobileNav: "nav-mobileNav",
   mobileNavLink: "nav-mobileNavLink",
 };
@@ -35,21 +32,6 @@ export function createNavbar() {
     if (url === nonTrailing) return url.includes("#") ? "location" : "page";
     return undefined;
   };
-
-  // Desktop links
-  const desktopLinkEls = navLinks.map(({ label, pathname }) => {
-    const el = h(
-      "a",
-      {
-        href: pathname,
-        class: styles.navLink,
-        ...(getCurrent(pathname) ? { "aria-current": getCurrent(pathname) } : {}),
-      },
-      label,
-    );
-    const off = on(el, "click", handleNavItemClick);
-    return { el, off, pathname };
-  });
 
   const monogram = createMonogram({ highlight: true });
   const logoEl = h(
@@ -73,11 +55,6 @@ export function createNavbar() {
     "div",
     { class: styles.inner },
     logoEl,
-    h(
-      "nav",
-      { class: styles.nav, "aria-label": "Primary" },
-      h("div", { class: styles.navList }, desktopLinkEls.map((l) => l.el)),
-    ),
     themeToggle.el,
     navToggle.el,
   );
@@ -131,11 +108,6 @@ export function createNavbar() {
   });
 
   function renderCurrent() {
-    for (const { el, pathname } of desktopLinkEls) {
-      const cur = getCurrent(pathname);
-      if (cur) el.setAttribute("aria-current", cur);
-      else el.removeAttribute("aria-current");
-    }
     mobileLinkEls.forEach((el, i) => {
       const cur = getCurrent(navLinks[i].pathname);
       if (cur) el.setAttribute("aria-current", cur);
@@ -162,6 +134,7 @@ export function createNavbar() {
   // --- Hide header on scroll down (effect re-subscribes when menuOpen changes)
   let offScrollFx = null;
   let offFocusInFx = null;
+  let pendingScrollFrame = null;
   function setupScrollEffect() {
     teardownScrollEffect();
     let lastY = window.scrollY;
@@ -170,7 +143,8 @@ export function createNavbar() {
     const onScroll = () => {
       if (ticking) return;
       ticking = true;
-      requestAnimationFrame(() => {
+      pendingScrollFrame = requestAnimationFrame(() => {
+        pendingScrollFrame = null;
         ticking = false;
         const y = window.scrollY;
         const focusInside = headerEl.contains(document.activeElement);
@@ -198,6 +172,8 @@ export function createNavbar() {
     offFocusInFx = on(document, "focusin", onFocusIn);
   }
   function teardownScrollEffect() {
+    if (pendingScrollFrame !== null) cancelAnimationFrame(pendingScrollFrame);
+    pendingScrollFrame = null;
     offScrollFx?.();
     offFocusInFx?.();
     offScrollFx = null;
@@ -325,6 +301,8 @@ export function createNavbar() {
   }
 
   function handleNavItemClick(event) {
+    // Modifier/middle clicks are explicit new-tab intent: pass through.
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const hash = event.currentTarget.href.split("#")[1];
     target = null;
 
@@ -337,8 +315,12 @@ export function createNavbar() {
   }
 
   function handleMobileNavClick(event) {
-    handleNavItemClick(event);
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    // Close first: the open menu makes the page inert, and scrollToHash may
+    // focus its target synchronously (already-in-view case), which inert
+    // would silently swallow.
     if (menuOpen) setMenuOpen(false);
+    handleNavItemClick(event);
   }
 
   renderCurrent();
@@ -370,7 +352,6 @@ export function createNavbar() {
       offHashChange?.();
       scrollSpyObserver?.disconnect();
       offLogoClick();
-      desktopLinkEls.forEach((l) => l.off());
       mobileTransition.destroy();
       themeToggle.destroy();
       navToggle.destroy();
