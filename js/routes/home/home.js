@@ -47,10 +47,31 @@ export function createHome() {
 
   let sectionObserver = null;
   let indicatorObserver = null;
+  let scrollFrame = null;
+  const revealed = new Set();
+
+  // A jump scroll (hash link or restored position) can skip a section without
+  // the observer ever seeing it. Reveal sections already above the viewport.
+  function revealPassedSections() {
+    scrollFrame = null;
+    for (const section of sections) {
+      if (!section.handle || revealed.has(section.id)) continue;
+      if (section.el.getBoundingClientRect().bottom < 0) {
+        revealed.add(section.id);
+        section.handle.setVisible(true);
+      }
+    }
+  }
+
+  function onScroll() {
+    if (scrollFrame === null) scrollFrame = requestAnimationFrame(revealPassedSections);
+  }
 
   return {
     el,
     mount() {
+      window.addEventListener("scroll", onScroll, { passive: true });
+      requestAnimationFrame(revealPassedSections);
       sectionObserver = new IntersectionObserver(
         (entries, observer) => {
           entries.forEach((entry) => {
@@ -58,6 +79,7 @@ export function createHome() {
               const section = entry.target;
               observer.unobserve(section);
               if (section.id) {
+                revealed.add(section.id);
                 const found = sections.find((s) => s.id === section.id);
                 found?.handle?.setVisible(true);
               }
@@ -80,6 +102,8 @@ export function createHome() {
       indicatorObserver.observe(intro.el);
     },
     destroy() {
+      window.removeEventListener("scroll", onScroll);
+      if (scrollFrame !== null) cancelAnimationFrame(scrollFrame);
       sectionObserver?.disconnect();
       indicatorObserver?.disconnect();
       intro.destroy();
