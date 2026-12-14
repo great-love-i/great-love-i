@@ -77,18 +77,14 @@ export function createIntro({ id, scrollIndicatorHidden = undefined }) {
   const macMedia = window.matchMedia("(min-width: 1041px)");
   let macbookLoading = false;
   let offMacMedia = null;
-  const heroRowEl = h(
-    "div",
-    { class: styles.heroRow },
-    macbookWrapEl,
-    h(
-      "header",
-      { class: styles.text },
-      heading.el,
-      sublineEl,
-      h("div", { class: styles.ctaRow }, projectsButton.el, contactButton.el),
-    ),
+  const heroTextEl = h(
+    "header",
+    { class: styles.text },
+    heading.el,
+    sublineEl,
+    h("div", { class: styles.ctaRow }, projectsButton.el, contactButton.el),
   );
+  const heroRowEl = h("div", { class: styles.heroRow }, macbookWrapEl, heroTextEl);
 
   const scrollHidden = createVisuallyHidden({ children: "Scroll to about" });
   const scrollIndicatorEl = h(
@@ -139,7 +135,7 @@ export function createIntro({ id, scrollIndicatorHidden = undefined }) {
       decoder.setStart(visible);
     },
   });
-  sectionEl.append(motionButton.el);
+  heroTextEl.append(motionButton.el);
 
   async function loadSphere() {
     try {

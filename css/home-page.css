@@ -171,10 +171,7 @@
 }
 
 .intro-motionToggle {
-  position: absolute;
-  left: env(safe-area-inset-left, 0px);
-  bottom: max(var(--spaceL), env(safe-area-inset-bottom));
-  z-index: var(--zIndex3);
+  margin-top: var(--spaceM);
 }
 
 html[data-motion-paused="true"] .intro-scrollIndicator::before {
