@@ -39,7 +39,7 @@ export function createApp(page) {
     // Theme color doesn't support oklch so I'm hard coding these hexes for now
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", theme === "dark" ? "#111" : "#F2F2F2");
+      ?.setAttribute("content", theme === "dark" ? "#2d2d2d" : "#F5F5F5");
     document
       .querySelector('meta[name="color-scheme"]')
       ?.setAttribute("content", storedTheme() ?? "light dark");
