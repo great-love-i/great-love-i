@@ -13,9 +13,6 @@ const styles = {
   navbar: "nav-navbar",
   inner: "nav-inner",
   logo: "nav-logo",
-  nav: "nav-nav",
-  navList: "nav-navList",
-  navLink: "nav-navLink",
   mobileNav: "nav-mobileNav",
   mobileNavLink: "nav-mobileNavLink",
 };
@@ -35,21 +32,6 @@ export function createNavbar() {
     if (url === nonTrailing) return url.includes("#") ? "location" : "page";
     return undefined;
   };
-
-  // Desktop links (visible at wide widths; the hamburger menu takes over below)
-  const desktopLinkEls = navLinks.map(({ label, pathname }) => {
-    const el = h(
-      "a",
-      {
-        href: pathname,
-        class: styles.navLink,
-        ...(getCurrent(pathname) ? { "aria-current": getCurrent(pathname) } : {}),
-      },
-      label,
-    );
-    const off = on(el, "click", handleNavItemClick);
-    return { el, off, pathname };
-  });
 
   const monogram = createMonogram({ highlight: true });
   const logoEl = h(
@@ -73,11 +55,6 @@ export function createNavbar() {
     "div",
     { class: styles.inner },
     logoEl,
-    h(
-      "nav",
-      { class: styles.nav, "aria-label": "Primary" },
-      h("div", { class: styles.navList }, desktopLinkEls.map((l) => l.el)),
-    ),
     themeToggle.el,
     navToggle.el,
   );
@@ -131,11 +108,6 @@ export function createNavbar() {
   });
 
   function renderCurrent() {
-    for (const { el, pathname } of desktopLinkEls) {
-      const cur = getCurrent(pathname);
-      if (cur) el.setAttribute("aria-current", cur);
-      else el.removeAttribute("aria-current");
-    }
     mobileLinkEls.forEach((el, i) => {
       const cur = getCurrent(navLinks[i].pathname);
       if (cur) el.setAttribute("aria-current", cur);
@@ -380,7 +352,6 @@ export function createNavbar() {
       offHashChange?.();
       scrollSpyObserver?.disconnect();
       offLogoClick();
-      desktopLinkEls.forEach((l) => l.off());
       mobileTransition.destroy();
       themeToggle.destroy();
       navToggle.destroy();
