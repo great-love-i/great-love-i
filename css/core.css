@@ -30,6 +30,15 @@
    button text inherits body color (invisible on light primary). */
 @layer theme, base, components, layout;
 
+/* Cross-document view transitions for MPA navigations (home <-> contact).
+   Progressive enhancement: unsupported browsers keep instant navigation.
+   Disabled under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
 @layer base {
   :root {
     font-synthesis: none;
