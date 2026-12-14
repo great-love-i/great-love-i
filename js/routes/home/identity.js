@@ -10,6 +10,7 @@ const styles = {
 };
 
 const entries = [
+  { label: "Goal", value: "IAM (Identity and Access Management) professional" },
   { label: "IAM", value: "RBAC, ABAC, SSO" },
   { label: "Authentication", value: "MFA, OAuth 2.0, OpenID Connect" },
   { label: "Directory services", value: "Active Directory, LDAP" },
