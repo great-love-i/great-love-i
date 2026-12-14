@@ -16,6 +16,11 @@ python3 -m http.server 7778
 ```
 
 Pages: `/` (home), `/contact/` (contact), `/404.html` (not found).
+
+## Performance budgets
+
+`npm run check` enforces per-file size budgets on `dist/` (see
+`scripts/check-budgets.mjs`) and runs in CI on every push.
 Three.js 0.187.0 loads from the jsDelivr CDN through the import map in
 `index.html` (home only); everything else is local.
 
