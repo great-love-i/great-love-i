@@ -45,7 +45,7 @@ function createProfileContent(api) {
     children: [
       "I’m Sumit, a cyber security student at ",
       collegeLink.el,
-      " in Kathmandu. What pulls me to this field is simple: I want to understand how systems and networks really work underneath — and how they fail, so they can be made harder to break.",
+      " in Kathmandu. I am interested in how systems and networks work underneath, and in how they fail. I want to learn to make them harder to break.",
     ],
   });
   const desc2 = createText({
@@ -54,7 +54,7 @@ function createProfileContent(api) {
     className: styles.description,
     attrs: { "data-visible": "false" },
     children: [
-      "I learn by building: programming in Python and C++, running Linux and networking labs at home, capturing packets, mapping routing tables, writing small scanners. My code and experiments are on ",
+      "I learn by building things. I program in Python and C++, run Linux and networking labs at home, capture packets, map routing tables, and write small scanners. My code and experiments are on ",
       githubLink.el,
       ".",
     ],
@@ -65,7 +65,7 @@ function createProfileContent(api) {
     className: styles.description,
     attrs: { "data-visible": "false" },
     children:
-      "My goal in life is to become an IAM (Identity and Access Management) professional — someone trusted to control who can access what, verify sign-ins, and keep systems secure.",
+      "My goal in life is to become an IAM (Identity and Access Management) professional. In that job I would control who can access what, check sign-ins, and keep systems secure.",
   });
   const button = createButton({
     secondary: true,
