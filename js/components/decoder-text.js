@@ -48,6 +48,8 @@ export function createDecoderText({
   let output = text.split("").map((value) => ({ type: CharType.Value, value }));
   let currentStart = start;
   let cancelled = false;
+  let destroyed = false;
+  let runGeneration = 0;
   let animationFrame;
 
   const contentEl = h("span", { "aria-hidden": "true", class: styles.content });
@@ -71,15 +73,17 @@ export function createDecoderText({
 
   // Port of the React effect body; re-runs when start/reduced-motion changes.
   function run() {
+    if (destroyed) return;
     cancelled = false;
     cancelAnimationFrame(animationFrame);
+    const generation = ++runGeneration;
     const reduceMotion = reducedMotionStore.get();
     const content = text.split("");
 
     let lastTime;
 
     const step = (now) => {
-      if (cancelled) return;
+      if (cancelled || generation !== runGeneration) return;
       const dt = Math.min((now - (lastTime ?? now)) / 1000, 1 / 30);
       lastTime = now;
 
@@ -93,7 +97,7 @@ export function createDecoderText({
 
     const startSpring = async () => {
       await delay(startDelay);
-      if (cancelled) return;
+      if (cancelled || generation !== runGeneration || !currentStart || reducedMotionStore.get()) return;
       decoderSpring.target = content.length;
       animationFrame = requestAnimationFrame(step);
     };
@@ -118,13 +122,15 @@ export function createDecoderText({
   return {
     el,
     destroy() {
+      destroyed = true;
       cancelled = true;
+      runGeneration++;
       cancelAnimationFrame(animationFrame);
       offMotion();
       label.destroy();
     },
     setStart(next) {
-      if (currentStart === next) return;
+      if (destroyed || currentStart === next) return;
       currentStart = next;
       cancelled = true;
       cancelAnimationFrame(animationFrame);
