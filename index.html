@@ -15,16 +15,35 @@
       }
     </script>
     <style>
-      /* Paint the theme background before the design tokens load. */
+      /* Paint the theme background before the design tokens load. Without
+         JavaScript, fall back to the OS color scheme. */
       html {
         background: oklch(17.76% 0 0);
         color: oklch(100% 0 0);
       }
-      html:has(body[data-theme="light"]) {
+      @media (prefers-color-scheme: light) {
+        html:not([data-theme="dark"]) {
+          background: oklch(96.12% 0 0);
+          color: oklch(0% 0 0);
+        }
+      }
+      html[data-theme="light"] {
         background: oklch(96.12% 0 0);
         color: oklch(0% 0 0);
       }
     </style>
+    <script>
+      try {
+        var t = localStorage.getItem("theme");
+        var stored = t === "light" || t === "dark" ? t : null;
+        var resolved =
+          stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = resolved;
+        document.querySelector('meta[name="color-scheme"]').content = stored || "light dark";
+        document.querySelector('meta[name="theme-color"]').content =
+          resolved === "dark" ? "#2d2d2d" : "#F5F5F5";
+      } catch (e) {}
+    </script>
     <title>Sumit Sharma | Cybersecurity + Networking</title>
     <meta
       name="description"
@@ -107,19 +126,7 @@
     <link rel="stylesheet" href="css/routes/contact-section.css" />
     <link rel="stylesheet" href="css/routes/section-shell.css" />
   </head>
-  <body data-theme="dark">
-    <script>
-      try {
-        var t = localStorage.getItem("theme");
-        var stored = t === "light" || t === "dark" ? t : null;
-        var resolved =
-          stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-        document.body.dataset.theme = resolved;
-        document.querySelector('meta[name="color-scheme"]').content = stored || "light dark";
-        document.querySelector('meta[name="theme-color"]').content =
-          resolved === "dark" ? "#2d2d2d" : "#F5F5F5";
-      } catch (e) {}
-    </script>
+  <body>
     <div id="root" data-page="home">
       <noscript>
         <header>

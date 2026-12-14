@@ -33,9 +33,9 @@ export function createApp(page) {
   const rootEl = document.getElementById("root");
 
   // Theme effect: apply resolved theme (inline pre-paint script already set
-  // body[data-theme]; this keeps it in sync on toggle/storage/system changes).
+  // html[data-theme]; this keeps it in sync on toggle/storage/system changes).
   function applyTheme(theme) {
-    document.body.dataset.theme = theme;
+    document.documentElement.dataset.theme = theme;
     // Theme color doesn't support oklch so I'm hard coding these hexes for now
     document
       .querySelector('meta[name="theme-color"]')

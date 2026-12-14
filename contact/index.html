@@ -6,16 +6,35 @@
     <meta name="theme-color" content="#2d2d2d" />
     <meta name="color-scheme" content="light dark" />
     <style>
-      /* Paint the theme background before the design tokens load. */
+      /* Paint the theme background before the design tokens load. Without
+         JavaScript, fall back to the OS color scheme. */
       html {
         background: oklch(17.76% 0 0);
         color: oklch(100% 0 0);
       }
-      html:has(body[data-theme="light"]) {
+      @media (prefers-color-scheme: light) {
+        html:not([data-theme="dark"]) {
+          background: oklch(96.12% 0 0);
+          color: oklch(0% 0 0);
+        }
+      }
+      html[data-theme="light"] {
         background: oklch(96.12% 0 0);
         color: oklch(0% 0 0);
       }
     </style>
+    <script>
+      try {
+        var t = localStorage.getItem("theme");
+        var stored = t === "light" || t === "dark" ? t : null;
+        var resolved =
+          stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = resolved;
+        document.querySelector('meta[name="color-scheme"]').content = stored || "light dark";
+        document.querySelector('meta[name="theme-color"]').content =
+          resolved === "dark" ? "#2d2d2d" : "#F5F5F5";
+      } catch (e) {}
+    </script>
     <title>Sumit Sharma | Contact</title>
     <meta name="description" content="Send me a message about a project, or just to say hello." />
     <meta name="author" content="Sumit Sharma" />
@@ -78,19 +97,7 @@
     <link rel="stylesheet" href="../css/layouts/theme-toggle.css" />
     <link rel="stylesheet" href="../css/routes/contact.css" />
   </head>
-  <body data-theme="dark">
-    <script>
-      try {
-        var t = localStorage.getItem("theme");
-        var stored = t === "light" || t === "dark" ? t : null;
-        var resolved =
-          stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-        document.body.dataset.theme = resolved;
-        document.querySelector('meta[name="color-scheme"]').content = stored || "light dark";
-        document.querySelector('meta[name="theme-color"]').content =
-          resolved === "dark" ? "#2d2d2d" : "#F5F5F5";
-      } catch (e) {}
-    </script>
+  <body>
     <div id="root" data-page="contact">
       <noscript>
         <main>
