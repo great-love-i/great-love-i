@@ -29,7 +29,6 @@ const groups = [
 function createTechStackContent(api) {
   const header = createSectionHeader({
     titleId: api.titleId,
-    index: "01",
     title: "Tech stack",
     description: "The languages and tools I use for coursework and personal projects.",
     api,

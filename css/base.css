@@ -70,7 +70,8 @@
   }
 
   @media print {
-    [data-visible="false"] {
+    [data-visible="false"],
+    [data-status] {
       visibility: visible;
       opacity: 1;
       transform: none;

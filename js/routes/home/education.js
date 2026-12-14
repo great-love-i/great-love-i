@@ -28,10 +28,9 @@ const entries = [
 function createEducationContent(api) {
   const header = createSectionHeader({
     titleId: api.titleId,
-    index: "02",
     title: "Education",
     description:
-      "I'm currently an undergraduate studying cyber security and networking. Coursework covers networks and systems, Linux and Windows Server administration, programming, databases, and security — plus maths, statistics, and professional skills.",
+      "I’m currently an undergraduate studying cyber security and networking. Coursework covers networks and systems, Linux and Windows Server administration, programming, databases, and security — plus maths, statistics, and professional skills.",
     api,
   });
 

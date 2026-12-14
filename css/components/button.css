@@ -1,7 +1,7 @@
 @layer components {
   .btn-button {
     --buttonSize: 3.5rem;
-    --buttonFontSize: 1.125rem;
+    --buttonFontSize: var(--fontSizeBodyL);
     --buttonPadding: 0 var(--spaceL);
     --buttonTextColor: var(--background);
 
@@ -34,15 +34,7 @@
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      transition-property: transform, opacity, color, background;
-
-      &:hover {
-        transform: scale(1.03);
-      }
-
-      &:active {
-        transform: scale(1);
-      }
+      transition-property: opacity, color, background;
     }
 
     &[data-secondary="true"] {
@@ -54,6 +46,10 @@
       position: relative;
       inset-inline-start: calc(var(--buttonSpace) * -1);
       min-height: 2.75rem;
+
+      @media (max-width: 696px) {
+        inset-inline-start: 0;
+      }
 
       @media (pointer: coarse) {
         min-height: 3rem;

@@ -19,6 +19,10 @@
     padding-top: var(--spaceXS);
     padding-bottom: var(--lineStrokeWidth);
 
+    @media (pointer: coarse) {
+      padding-block: 0.75rem;
+    }
+
     &:hover,
     &:focus-visible {
       background:

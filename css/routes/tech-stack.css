@@ -42,8 +42,6 @@
   color: var(--accent);
   font-size: var(--fontSizeBodyS);
   font-weight: var(--fontWeightBold);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   text-wrap: balance;
 }
 

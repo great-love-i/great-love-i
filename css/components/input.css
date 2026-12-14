@@ -1,6 +1,6 @@
 @layer components {
   .inp-container {
-    --inputFontSize: 1rem;
+    --inputFontSize: var(--fontSizeBodyM);
     --inputFocusColor: var(--accent);
     --inputUnderlineColor: color-mix(in lab, var(--text) 45%, transparent);
 

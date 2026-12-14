@@ -16,7 +16,6 @@ const styles = {
 function createContactSectionContent(api) {
   const header = createSectionHeader({
     titleId: api.titleId,
-    index: "04",
     title: "Contact",
     description:
       "I am open to collaborating on coursework projects and open-source work. If you have a project in mind or want to talk, send me a message.",

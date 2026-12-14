@@ -39,7 +39,6 @@ const entries = [
 function createExperienceContent(api) {
   const header = createSectionHeader({
     titleId: api.titleId,
-    index: "03",
     title: "Experience",
     description:
       "Coursework and self-learning outside class — mostly home labs and programming practice while I build fundamentals.",

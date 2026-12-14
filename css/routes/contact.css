@@ -9,6 +9,7 @@
   min-height: 100dvh;
   width: 100%;
   padding-top: calc(var(--headerHeight) + var(--space3XL) + env(safe-area-inset-top));
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 .contact-form {

@@ -16,7 +16,7 @@
     /* About — right edge */
     radial-gradient(
       circle 8vmin at calc(103% - 9vmin) calc(25% - 8vmin),
-      color-mix(in lab, var(--accent) 45%, var(--white)),
+      color-mix(in lab, var(--accent) 60%, var(--background)),
       transparent 70%
     ),
     radial-gradient(
@@ -29,7 +29,7 @@
     /* Tech stack — left edge */
     radial-gradient(
       circle 8vmin at calc(-3% + 9vmin) calc(42% - 8vmin),
-      color-mix(in lab, var(--accent) 45%, var(--white)),
+      color-mix(in lab, var(--accent) 60%, var(--background)),
       transparent 70%
     ),
     radial-gradient(
@@ -42,7 +42,7 @@
     /* Education — right edge */
     radial-gradient(
       circle 8vmin at calc(103% - 9vmin) calc(60% - 8vmin),
-      color-mix(in lab, var(--accent) 45%, var(--white)),
+      color-mix(in lab, var(--accent) 60%, var(--background)),
       transparent 70%
     ),
     radial-gradient(
@@ -55,7 +55,7 @@
     /* Experience — left edge */
     radial-gradient(
       circle 8vmin at calc(-3% + 9vmin) calc(77% - 8vmin),
-      color-mix(in lab, var(--accent) 45%, var(--white)),
+      color-mix(in lab, var(--accent) 60%, var(--background)),
       transparent 70%
     ),
     radial-gradient(
@@ -68,7 +68,7 @@
     /* Contact — right edge */
     radial-gradient(
       circle 8vmin at calc(103% - 9vmin) calc(92% - 8vmin),
-      color-mix(in lab, var(--accent) 45%, var(--white)),
+      color-mix(in lab, var(--accent) 60%, var(--background)),
       transparent 70%
     ),
     radial-gradient(

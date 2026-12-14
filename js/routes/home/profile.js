@@ -43,7 +43,7 @@ function createProfileContent(api) {
     className: styles.description,
     attrs: { "data-visible": "false" },
     children: [
-      "I'm Sumit, a Bachelor of Computer Science Cyber Security & Network Technology (Hons) student at ",
+      "I’m Sumit, a Bachelor of Computer Science Cyber Security & Network Technology (Hons) student at ",
       collegeLink.el,
       " in Kathmandu. My coursework covers secure architectures, low-level systems, and network protocols: how they work, how they fail, and how to make them harder to break. My code and experiments are on ",
       githubLink.el,

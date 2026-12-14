@@ -9,7 +9,7 @@
     grid-template-columns: 1fr 1fr;
     min-height: 100vh;
     min-height: 100dvh;
-    padding-top: calc(var(--headerHeight) + var(--spaceXL));
+    padding-top: calc(var(--headerHeight) + var(--spaceXL) + env(safe-area-inset-top));
 
     @media (max-width: 1040px) {
       padding-bottom: var(--space4XL);
@@ -32,7 +32,7 @@
     }
 
     @media (max-width: 1040px) {
-      border-width: var(--space4XL);
+      border-width: var(--spaceOuter);
     }
 
     @media (max-width: 696px) {
