@@ -27,6 +27,7 @@ function getExternalUrl(anchor) {
 export function createExternalLinkGuard() {
   let pendingUrl = null;
   let returnFocus = null;
+  const blockedNote = document.createTextNode(" The new tab was blocked. Copy the address below instead.");
 
   const hostEl = h("span", { class: styles.host, translate: "no" });
   const urlEl = h("p", { class: styles.url, id: "external-link-url", translate: "no" });
@@ -43,10 +44,8 @@ export function createExternalLinkGuard() {
       const opened = window.open(pendingUrl.href, "_blank", "noopener,noreferrer");
       if (opened) {
         dialogEl.close();
-      } else {
-        document
-          .getElementById("external-link-description")
-          ?.append(" The new tab was blocked. Copy the address below instead.");
+      } else if (!blockedNote.isConnected) {
+        document.getElementById("external-link-description")?.append(blockedNote);
       }
     },
   });
@@ -88,6 +87,7 @@ export function createExternalLinkGuard() {
 
   function setPendingUrl(url) {
     pendingUrl = url;
+    blockedNote.remove();
     renderPending();
     if (pendingUrl && !dialogEl.open) {
       dialogEl.showModal();

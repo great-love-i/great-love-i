@@ -354,6 +354,8 @@ export function createNavbar() {
           target = hash;
           setCurrent(`${window.location.pathname}${hash}`);
           runScrollTarget();
+        } else if (isHomePath()) {
+          setCurrent(window.location.pathname);
         }
       };
       offHashChange = on(window, "hashchange", followHash);

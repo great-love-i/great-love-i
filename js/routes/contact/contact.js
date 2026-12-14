@@ -46,6 +46,7 @@ export function createContact() {
   const message = createFormInput("");
   const initDelay = durationS;
   let errors = {};
+  let destroyed = false;
   let sent = false;
   let copied = false;
   let copyFailed = false;
@@ -94,6 +95,7 @@ export function createContact() {
       copied = false;
       copyFailed = true;
     }
+    if (destroyed) return;
     renderCopyState();
     clearTimeout(copyTimeout);
     if (copied) {
@@ -319,7 +321,9 @@ export function createContact() {
     onClick: () => {
       setSent(false);
       requestAnimationFrame(() =>
-        requestAnimationFrame(() => document.getElementById("contact-email")?.focus()),
+        requestAnimationFrame(() => {
+          if (!destroyed) document.getElementById("contact-email")?.focus();
+        }),
       );
     },
     children: "Edit message",
@@ -374,6 +378,7 @@ export function createContact() {
   return {
     el: sectionEl,
     destroy() {
+      destroyed = true;
       clearTimeout(copyTimeout);
       clearTimeout(sentFocusTimer);
       offSubmit?.();

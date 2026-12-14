@@ -47,7 +47,7 @@ export function createProgress() {
     if (state !== "idle") return;
     controller = new AbortController();
 
-    Promise.all(el.getAnimations({ subtree: true }).map((animation) => animation.finished)).then(() => {
+    Promise.allSettled(el.getAnimations({ subtree: true }).map((animation) => animation.finished)).then(() => {
       if (controller.signal.aborted) return;
       finished = true;
       render();

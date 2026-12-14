@@ -32,6 +32,12 @@ export function createBackToTop() {
       button.el.removeAttribute("aria-hidden");
       button.el.removeAttribute("tabindex");
     } else {
+      // Hiding the focused element removes it from the accessibility tree.
+      if (document.activeElement === button.el) {
+        const main = document.getElementById("main-content");
+        if (main) main.focus({ preventScroll: true });
+        else button.el.blur();
+      }
       button.el.setAttribute("aria-hidden", "true");
       button.el.setAttribute("tabindex", "-1");
     }
