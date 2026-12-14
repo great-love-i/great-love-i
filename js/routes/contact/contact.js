@@ -22,6 +22,8 @@ const styles = {
   divider: "contact-divider",
   input: "contact-input",
   button: "contact-button",
+  formActions: "contact-formActions",
+  close: "contact-close",
   complete: "contact-complete",
   completeTitle: "contact-completeTitle",
   completeText: "contact-completeText",
@@ -254,6 +256,14 @@ export function createContact() {
     attrs: { "data-status": "exited", style: getDelay(durationM, initDelay) },
     children: "Send message",
   });
+  const backButton = createButton({
+    secondary: true,
+    className: styles.button,
+    href: siteUrl(""),
+    icon: "chevron-left",
+    attrs: { "data-status": "exited", style: getDelay(durationM, initDelay) },
+    children: "Back",
+  });
 
   let offSubmit = null;
   formTransition = createTransition({
@@ -280,7 +290,7 @@ export function createContact() {
           "Prefer email directly? ",
           h("a", { href: `mailto:${CONTACT_EMAIL}` }, h("span", { translate: "no" }, CONTACT_EMAIL)),
         ),
-        sendButton.el,
+        h("div", { class: styles.formActions }, backButton.el, sendButton.el),
       );
       nodeRef.current = formEl;
       // Attach per mount: the form element is rebuilt on remount after
@@ -325,16 +335,24 @@ export function createContact() {
     },
     children: "Copy email address",
   });
+  const handleEditMessage = () => {
+    // Form remounts synchronously inside setIn; focus it directly.
+    setSent(false);
+    if (!destroyed) document.getElementById("contact-email")?.focus();
+  };
   const editButton = createButton({
     secondary: true,
     iconHoverShift: true,
     icon: "chevron-right",
-    onClick: () => {
-      // Form remounts synchronously inside setIn; focus it directly.
-      setSent(false);
-      if (!destroyed) document.getElementById("contact-email")?.focus();
-    },
+    onClick: handleEditMessage,
     children: "Edit message",
+  });
+  const closeButton = createButton({
+    iconOnly: true,
+    icon: "close",
+    className: styles.close,
+    attrs: { "aria-label": "Back to edit message" },
+    onClick: handleEditMessage,
   });
 
   statusSpan = h("span", { role: "status" }, "");
@@ -358,6 +376,7 @@ export function createContact() {
       completeEl = h(
         "div",
         { class: styles.complete },
+        closeButton.el,
         completeTitle.el,
         completeText.el,
         h(
@@ -399,10 +418,12 @@ export function createContact() {
       emailInput.destroy();
       messageInput.destroy();
       sendButton.destroy();
+      backButton.destroy();
       completeTitle.destroy();
       completeText.destroy();
       copyButton.destroy();
       editButton.destroy();
+      closeButton.destroy();
       statusHidden.destroy();
       completeBackButton.destroy();
       footer.destroy();

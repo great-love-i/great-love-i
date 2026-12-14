@@ -120,7 +120,6 @@
 }
 
 .contact-button {
-  margin-top: calc(var(--spaceXL) * 2);
   transition-delay: var(--delay);
   transition-duration: var(--durationXL);
   opacity: 0;
@@ -163,7 +162,16 @@
   }
 }
 
+.contact-formActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spaceM);
+  margin-top: calc(var(--spaceXL) * 2);
+}
+
 .contact-complete {
+  position: relative;
   grid-area: 1 / 1;
   justify-self: stretch;
   max-width: var(--maxWidthS);
@@ -175,6 +183,12 @@
   justify-content: center;
   padding: var(--spaceXL) var(--spaceOuter);
   text-align: center;
+}
+
+.contact-close {
+  position: absolute;
+  top: var(--spaceS);
+  inset-inline-end: var(--spaceS);
 }
 
 .contact-completeTitle {
