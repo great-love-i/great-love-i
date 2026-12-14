@@ -17,7 +17,7 @@ const baseTokens = {
   fontWeightRegular: 400,
   fontWeightMedium: 500,
   fontWeightBold: 700,
-  fontSizeH0: "clamp(2.25rem, 1.5rem + 4.5vw, 4.5rem)",
+  fontSizeH0: "clamp(2.5rem, 1.5rem + 4.5vw, 4.5rem)",
   fontSizeH1: "clamp(2.375rem, 1.71rem + 3vw, 4rem)",
   fontSizeH2: "clamp(2.125rem, 1.6rem + 2.2vw, 3rem)",
   fontSizeH3: "clamp(1.5rem, 1.28rem + 1.1vw, 2rem)",

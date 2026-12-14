@@ -8,12 +8,14 @@
     padding: var(--space3XL) var(--spaceOuter);
     z-index: var(--zIndex2);
     position: relative;
-    color: var(--textLight);
+
+    @media (--mediaMobile) {
+      padding-block: var(--space2XL);
+    }
   }
 
   .date {
     display: inline-flex;
     align-items: center;
-    min-height: 2.75rem;
   }
 }

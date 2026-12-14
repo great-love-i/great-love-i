@@ -2,8 +2,13 @@
   .toggle {
     position: relative;
     flex-shrink: 0;
-    margin-left: auto;
     transform: translate3d(0, 0, 0);
+
+    /* Desktop nav already takes the free space; on stacked layouts the
+       toggle is the first right-aligned control. */
+    @media (--mediaTablet), (--mediaMobileLS) {
+      margin-left: auto;
+    }
   }
 
   .circle {

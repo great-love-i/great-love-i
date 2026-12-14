@@ -48,8 +48,20 @@ export const Navbar = () => {
       });
     };
 
+    // Focus can land in the header without a scroll event (keyboard tab), and
+    // the header is only translated off-screen, not removed from the tab order.
+    const onFocusIn = (event) => {
+      if (document.querySelector("header")?.contains(event.target)) {
+        setHeaderHidden(false);
+      }
+    };
+
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    document.addEventListener("focusin", onFocusIn);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("focusin", onFocusIn);
+    };
   }, [menuOpen]);
 
   useEffect(() => {
@@ -75,6 +87,17 @@ export const Navbar = () => {
     if (!menuOpen) return undefined;
 
     document.body.style.overflow = "hidden";
+
+    // The menu covers the page, so make everything except the header inert:
+    // screen readers then cannot browse content behind the overlay.
+    const header = document.querySelector("header");
+    const background = [...document.querySelectorAll("#root > *")].filter(
+      (element) => element !== header,
+    );
+    background.forEach((element) => {
+      element.inert = true;
+    });
+
     // Links are visibility:hidden until the enter transition flips data-visible
     // (a commit or two later), so focus once they are focusable
     const focusTimer = setTimeout(() => {
@@ -89,13 +112,11 @@ export const Navbar = () => {
       }
       if (event.key !== "Tab") return;
 
-      const nav = document.getElementById("mobile-nav");
-      if (!nav) return;
-      const toggle = document.getElementById("nav-toggle");
-      const focusable = [
-        ...(toggle ? [toggle] : []),
-        ...nav.querySelectorAll("a[href], button:not([disabled])"),
-      ].filter((element) => element.offsetParent !== null);
+      const focusable = header
+        ? [...header.querySelectorAll("a[href], button:not([disabled])")].filter(
+            (element) => element.offsetParent !== null,
+          )
+        : [];
       if (!focusable.length) return;
 
       const first = focusable[0];
@@ -113,6 +134,9 @@ export const Navbar = () => {
     return () => {
       clearTimeout(focusTimer);
       document.body.style.overflow = "";
+      background.forEach((element) => {
+        element.inert = false;
+      });
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [menuOpen]);
@@ -127,6 +151,7 @@ export const Navbar = () => {
       stack: "#stack",
       education: "#education",
       experience: "#experience",
+      "home-contact": "#home-contact",
     };
     const sections = Object.keys(hashById)
       .map((id) => document.getElementById(id))
@@ -204,7 +229,7 @@ export const Navbar = () => {
         <ThemeToggle />
         <NavToggle
           id="nav-toggle"
-          aria-controls="mobile-nav"
+          aria-controls={menuOpen ? "mobile-nav" : undefined}
           onClick={() => setMenuOpen(!menuOpen)}
           menuOpen={menuOpen}
         />

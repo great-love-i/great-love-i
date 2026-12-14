@@ -17,10 +17,10 @@
   max-width: var(--maxWidthS);
   width: 100%;
   margin-inline: auto;
-  padding: var(--space2XL) var(--spaceOuter);
+  padding: var(--space2XL) 0;
 
   @media (--mediaMobile) {
-    padding: var(--space2XL) var(--spaceOuter);
+    padding: var(--space2XL) 0;
     align-self: flex-start;
   }
 }
@@ -260,7 +260,7 @@
 .hint {
   margin-top: var(--spaceM);
   color: var(--textLight);
-  font-size: var(--fontSizeCaption);
+  font-size: var(--fontSizeBodyS);
   line-height: var(--lineHeightBody);
 }
 

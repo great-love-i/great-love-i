@@ -1,6 +1,5 @@
 .profile {
   width: 100%;
-  scroll-margin-top: calc(var(--headerHeight) + var(--spaceL));
   padding-block: var(--space4XL);
   display: flex;
   justify-content: center;
@@ -26,6 +25,7 @@
 }
 
 .description {
+  max-width: var(--maxWidthProse);
   margin-bottom: var(--spaceXL);
 }
 

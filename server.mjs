@@ -1,6 +1,17 @@
 // Production static server (Bun). Serves the Vite build output with cache
 // headers per file type. Run after `bun run build`: `bun start`
+import { gzipSync } from "node:zlib";
+
 const clientDir = `${import.meta.dir}/build/client`;
+const COMPRESSIBLE = /\.(html|css|js|mjs|json|svg|txt|xml)$/;
+const gzipCache = new Map();
+
+async function gzipBody(pathname, file) {
+  if (!gzipCache.has(pathname)) {
+    gzipCache.set(pathname, gzipSync(new Uint8Array(await file.arrayBuffer())));
+  }
+  return gzipCache.get(pathname);
+}
 
 const CACHE = [
   [/^\/assets\//, "public, max-age=31536000, immutable"],
@@ -37,11 +48,18 @@ Bun.serve({
     if (request.method === "GET") {
       const file = await staticFile(pathname);
       if (file) {
-        return new Response(file, {
-          headers: {
-            "Cache-Control": cacheControl(file.name.endsWith(".html") ? "x.html" : pathname),
-          },
-        });
+        const headers = {
+          "Cache-Control": cacheControl(file.name.endsWith(".html") ? "x.html" : pathname),
+          Vary: "Accept-Encoding",
+          "Content-Type": file.type,
+        };
+        const acceptsGzip = request.headers.get("accept-encoding")?.includes("gzip");
+        if (acceptsGzip && COMPRESSIBLE.test(file.name) && file.size > 1024) {
+          return new Response(await gzipBody(`${pathname}:${file.size}`, file), {
+            headers: { ...headers, "Content-Encoding": "gzip" },
+          });
+        }
+        return new Response(file, { headers });
       }
     }
 

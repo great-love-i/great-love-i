@@ -13,7 +13,6 @@ export const ThemeToggle = ({ ...rest }) => {
       iconOnly
       className={styles.toggle}
       aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-      aria-pressed={theme === "dark"}
       onClick={() => toggleTheme()}
       {...rest}
     >

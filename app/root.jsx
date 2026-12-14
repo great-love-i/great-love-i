@@ -60,10 +60,19 @@ export function App({ children }) {
     );
   }, []);
 
+  // React never executes <script> rendered by a component, so inject the
+  // speculation rules into the head as a real script element.
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.type = "speculationrules";
+    script.textContent = speculationRules;
+    document.head.appendChild(script);
+    return () => script.remove();
+  }, []);
+
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: themeStyles }} />
-      <script type="speculationrules" dangerouslySetInnerHTML={{ __html: speculationRules }} />
       <ThemeProvider theme={theme} toggleTheme={toggleTheme}>
         <Progress />
         <VisuallyHidden showOnFocus as="a" className={styles.skip} href="#main-content">

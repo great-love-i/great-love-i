@@ -101,7 +101,7 @@ export const Contact = () => {
             <Heading
               className={styles.title}
               data-status={status}
-              level={3}
+              level={2}
               as="h1"
               style={getDelay(tokens.base.durationXS, initDelay, 0.3)}
             >
@@ -127,9 +127,19 @@ export const Contact = () => {
               hintId="contact-hint"
               enterKeyHint="next"
               id="contact-email"
+              onKeyDown={(event) => {
+                if (event.key === "Enter") {
+                  event.preventDefault();
+                  document.getElementById("contact-message")?.focus();
+                }
+              }}
               onChange={(event) => {
                 email.onChange(event);
-                setErrors((prevErrors) => ({ ...prevErrors, email: undefined }));
+                const value = event.target.value.trim();
+                setErrors((prevErrors) => ({
+                  ...prevErrors,
+                  email: EMAIL_PATTERN.test(value) ? undefined : prevErrors.email,
+                }));
               }}
               error={errors.email || email.error || undefined}
             />
@@ -145,11 +155,12 @@ export const Contact = () => {
               maxLength={MAX_MESSAGE_LENGTH}
               {...message}
               hintId="contact-hint"
-              enterKeyHint="send"
               id="contact-message"
               onChange={(event) => {
                 message.onChange(event);
-                setErrors((prevErrors) => ({ ...prevErrors, message: undefined }));
+                if (event.target.value.trim()) {
+                  setErrors((prevErrors) => ({ ...prevErrors, message: undefined }));
+                }
               }}
               error={errors.message || message.error || undefined}
             />

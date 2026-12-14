@@ -10,6 +10,17 @@ export function useScrollToHash() {
     (hash, onDone) => {
       const id = hash.split("#")[1];
       const targetElement = document.getElementById(id);
+      if (!targetElement) return;
+
+      // scrollIntoView fires no scroll event when the target is already in
+      // view, so complete immediately instead of waiting forever.
+      const rect = targetElement.getBoundingClientRect();
+      if (rect.top >= 0 && rect.bottom <= window.innerHeight) {
+        targetElement.focus({ preventScroll: true });
+        onDone?.();
+        history.replaceState(null, "", `${pathname}#${id}`);
+        return;
+      }
 
       targetElement.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
 

@@ -3,7 +3,7 @@
     line-height: var(--lineHeightTitle);
     color: var(--textTitle);
     text-wrap: balance;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
     transition: color var(--durationM) ease;
 
     &[data-level="0"] {

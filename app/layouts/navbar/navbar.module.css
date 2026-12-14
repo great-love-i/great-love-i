@@ -234,6 +234,15 @@
       transform-origin: left;
     }
 
+    &[aria-current="page"] {
+      color: var(--textTitle);
+    }
+
+    &[aria-current="page"]::after {
+      transform: scaleX(1) translateY(-1px);
+      transform-origin: left;
+    }
+
     &[data-visible="true"] {
       opacity: 1;
       transform: none;

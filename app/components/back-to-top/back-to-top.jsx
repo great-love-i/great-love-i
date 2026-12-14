@@ -17,8 +17,10 @@ export const BackToTop = () => {
   }, []);
 
   const handleClick = () => {
+    // Contact and 404 have no #intro; move focus before the button hides itself.
+    const focusTarget = document.getElementById("intro") || document.getElementById("main-content");
+    focusTarget?.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
-    document.getElementById("intro")?.focus({ preventScroll: true });
   };
 
   return (

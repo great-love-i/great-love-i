@@ -6,13 +6,7 @@ import { RevealSection, SectionHeader } from "./section-shell";
 import styles from "./profile.module.css";
 
 export const Profile = ({ id, visible, sectionRef }) => (
-  <RevealSection
-    id={id}
-    visible={visible}
-    sectionRef={sectionRef}
-    className={styles.profile}
-    contentClassName={styles.content}
-  >
+  <RevealSection id={id} visible={visible} sectionRef={sectionRef} className={styles.profile}>
     {({ visible: transitionVisible, titleId }) => (
       <div className={styles.column}>
         <div className={styles.tag} aria-hidden="true">

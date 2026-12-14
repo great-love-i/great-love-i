@@ -7,7 +7,7 @@
   .skip {
     isolation: isolate;
     color: var(--background);
-    z-index: var(--zIndex4);
+    z-index: var(--zIndex5);
 
     &:focus {
       padding: var(--spaceS) var(--spaceM);

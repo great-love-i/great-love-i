@@ -1,5 +1,4 @@
 .stack {
-  scroll-margin-top: calc(var(--headerHeight) + var(--spaceL));
   display: flex;
   padding-block: var(--space4XL);
 
@@ -41,7 +40,7 @@
 .cardTitle {
   margin-bottom: var(--spaceM);
   color: var(--accent);
-  font-size: var(--fontSizeCaption);
+  font-size: var(--fontSizeBodyS);
   font-weight: var(--fontWeightBold);
   letter-spacing: 0.08em;
   text-transform: uppercase;

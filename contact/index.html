@@ -5,6 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#111" />
     <meta name="color-scheme" content="dark light" />
+    <style>
+      /* Paint the theme background before React injects the design tokens. */
+      html {
+        background: oklch(17.76% 0 0);
+        color: oklch(100% 0 0);
+      }
+      html:has(body[data-theme="light"]) {
+        background: oklch(96.12% 0 0);
+        color: oklch(0% 0 0);
+      }
+    </style>
     <title>Sumit Sharma | Contact</title>
     <meta name="description" content="Send me a message about a project, or just to say hello." />
     <meta name="author" content="Sumit Sharma" />
@@ -30,17 +41,9 @@
     <meta property="twitter:site" content="https://great-love-i.github.io" />
     <meta property="twitter:creator" content="@sumit_sharma_o0" />
     <meta property="twitter:image" content="https://great-love-i.github.io/social-image.jpg" />
-    <link rel="stylesheet" href="/fonts.css" />
     <link
       rel="preload"
       href="/fonts/inter.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin="anonymous"
-    />
-    <link
-      rel="preload"
-      href="/fonts/space-grotesk.woff2"
       as="font"
       type="font/woff2"
       crossorigin="anonymous"

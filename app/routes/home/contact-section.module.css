@@ -1,5 +1,4 @@
 .contact {
-  scroll-margin-top: calc(var(--headerHeight) + var(--spaceL));
   display: flex;
   padding-block: var(--space4XL);
 

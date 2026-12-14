@@ -2,6 +2,13 @@
   max-width: var(--maxWidthL);
   width: 100%;
   margin: 0 auto;
+
+  /* Keep reveal-gated content in the accessibility tree and tab order.
+     The visual reveal is handled by opacity in each section's styles, and
+     focusing any child flips the section to visible via RevealSection. */
+  & [data-visible="false"] {
+    visibility: visible;
+  }
 }
 
 .title {

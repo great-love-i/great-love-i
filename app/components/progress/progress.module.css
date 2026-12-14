@@ -17,6 +17,10 @@
     transform-origin: left;
     transition: transform var(--duration) var(--bezierFastoutSlowin) var(--delay);
 
+    @media (--mediaReduceMotion) {
+      transition: none;
+    }
+
     [data-theme="light"] & {
       height: 0.1875rem;
     }

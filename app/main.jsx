@@ -4,6 +4,7 @@ import { App } from "./root";
 import { Contact } from "./routes/contact/contact";
 import { Home } from "./routes/home/home";
 import { NotFound } from "./routes/not-found";
+import "./fonts.css";
 import "./reset.css";
 import "./global.css";
 
