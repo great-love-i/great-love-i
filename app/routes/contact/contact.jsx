@@ -23,7 +23,7 @@ export const Contact = () => {
   const email = useFormInput("");
   const message = useFormInput("");
   const initDelay = tokens.base.durationS;
-  const [errors, setErrors] = useState({});
+  const [errors, setErrors] = useState(/** @type {{ email?: string, message?: string }} */ ({}));
   const [sent, setSent] = useState(false);
   const [copied, setCopied] = useState(false);
   const [copyFailed, setCopyFailed] = useState(false);

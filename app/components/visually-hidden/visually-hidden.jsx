@@ -2,16 +2,17 @@ import { classes } from "~/utils/style";
 import styles from "./visually-hidden.module.css";
 
 export function VisuallyHidden({
-  className,
-  showOnFocus,
+  className = undefined,
+  showOnFocus = undefined,
   as: Component = "span",
   children,
-  visible,
-  ref,
+  visible = undefined,
+  ref = undefined,
   ...rest
 }) {
+  const Tag = /** @type {import("react").ElementType} */ (Component);
   return (
-    <Component
+    <Tag
       className={classes(styles.hidden, className)}
       data-hidden={!visible && !showOnFocus}
       data-show-on-focus={showOnFocus}
@@ -19,6 +20,6 @@ export function VisuallyHidden({
       {...rest}
     >
       {children}
-    </Component>
+    </Tag>
   );
 }

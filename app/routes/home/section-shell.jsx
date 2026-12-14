@@ -17,8 +17,8 @@ export const RevealSection = ({
   id,
   visible,
   sectionRef,
-  className,
-  contentClassName,
+  className = undefined,
+  contentClassName = undefined,
   children,
 }) => {
   const [focused, setFocused] = useState(false);
@@ -49,11 +49,11 @@ export const RevealSection = ({
 export const SectionHeader = ({
   visible,
   titleId,
-  index,
+  index = undefined,
   title,
-  description,
-  descriptionClassName,
-  titleClassName,
+  description = undefined,
+  descriptionClassName = undefined,
+  titleClassName = undefined,
 }) => (
   <Fragment>
     {index && (

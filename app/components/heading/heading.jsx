@@ -5,10 +5,10 @@ import styles from "./heading.module.css";
 export const Heading = ({
   children,
   level = 1,
-  as,
+  as = undefined,
   align = "auto",
   weight = "medium",
-  className,
+  className = undefined,
   ...rest
 }) => {
   const clampedLevel = Math.min(Math.max(level, 0), 5);

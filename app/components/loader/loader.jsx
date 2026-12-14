@@ -5,13 +5,13 @@ import { classes, cssProps } from "~/utils/style";
 import styles from "./loader.module.css";
 
 export function Loader({
-  className,
-  style,
+  className = undefined,
+  style = undefined,
   width = 32,
   height = 4,
   text = "Loading…",
-  center,
-  ref,
+  center = undefined,
+  ref = undefined,
   ...rest
 }) {
   const reduceMotion = useReducedMotion();
@@ -35,7 +35,6 @@ export function Loader({
       <div
         ref={ref}
         aria-hidden="true"
-        focusable="false"
         className={classes(styles.loader, className)}
         data-center={center}
         style={cssProps({ width, height }, style)}

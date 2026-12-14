@@ -7,13 +7,14 @@ export const Text = ({
   as: Component = "span",
   align = "auto",
   weight = "auto",
-  secondary,
-  className,
-  ref,
+  secondary = undefined,
+  className = undefined,
+  ref = undefined,
   ...rest
 }) => {
+  const Tag = /** @type {import("react").ElementType} */ (Component);
   return (
-    <Component
+    <Tag
       className={classes(styles.text, className)}
       data-align={align}
       data-size={size}
@@ -23,6 +24,6 @@ export const Text = ({
       {...rest}
     >
       {children}
-    </Component>
+    </Tag>
   );
 };

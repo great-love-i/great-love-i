@@ -11,25 +11,25 @@ export const Input = ({
   id,
   label,
   value,
-  multiline,
-  className,
-  style,
-  error,
-  onBlur,
-  autoComplete,
-  required,
-  maxLength,
-  type,
+  multiline = undefined,
+  className = undefined,
+  style = undefined,
+  error = undefined,
+  onBlur = undefined,
+  autoComplete = undefined,
+  required = undefined,
+  maxLength = undefined,
+  type = undefined,
   onChange,
   name,
   hintId,
-  enterKeyHint,
-  spellCheck,
+  enterKeyHint = undefined,
+  spellCheck = undefined,
   ...rest
 }) => {
   const [focused, setFocused] = useState(false);
   const generatedId = useId();
-  const errorRef = useRef();
+  const errorRef = useRef(/** @type {HTMLDivElement | null} */ (null));
   const inputId = id || `${generatedId}input`;
   const labelId = `${inputId}-label`;
   const errorId = `${inputId}-error`;

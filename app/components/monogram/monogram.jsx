@@ -1,7 +1,12 @@
 import { classes } from "~/utils/style";
 import styles from "./monogram.module.css";
 
-export function Monogram({ highlight, className, ref, ...props }) {
+export function Monogram({
+  highlight = undefined,
+  className = undefined,
+  ref = undefined,
+  ...props
+}) {
   return (
     <svg
       aria-hidden="true"

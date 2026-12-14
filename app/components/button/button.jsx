@@ -9,27 +9,27 @@ function isExternalLink(href) {
   return href?.includes("://");
 }
 
-export function Button({ href, ref, ...rest }) {
+export function Button({ href = undefined, ref = undefined, ...rest }) {
   return <ButtonContent href={href} ref={ref} {...rest} />;
 }
 
 function ButtonContent({
-  className,
-  as,
-  secondary,
-  loading,
+  className = undefined,
+  as = undefined,
+  secondary = undefined,
+  loading = undefined,
   loadingText = "Loading…",
-  icon,
-  iconEnd,
-  iconHoverShift,
-  iconOnly,
-  children,
-  rel,
-  target,
-  href,
-  disabled,
-  enterKeyHint,
-  ref,
+  icon = undefined,
+  iconEnd = undefined,
+  iconHoverShift = undefined,
+  iconOnly = undefined,
+  children = undefined,
+  rel = undefined,
+  target = undefined,
+  href = undefined,
+  disabled = undefined,
+  enterKeyHint = undefined,
+  ref = undefined,
   ...rest
 }) {
   const isExternal = isExternalLink(href);

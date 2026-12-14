@@ -482,7 +482,7 @@ export function MacBook({ textureSrc, alt, decorative = true }) {
   return (
     <div className={styles.wrap} ref={wrapRef}>
       {decorative ? (
-        <canvas className={styles.canvas} ref={canvasRef} aria-hidden="true" focusable="false" />
+        <canvas className={styles.canvas} ref={canvasRef} aria-hidden="true" />
       ) : (
         <canvas className={styles.canvas} ref={canvasRef} aria-label={alt} role="img" />
       )}

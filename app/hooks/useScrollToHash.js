@@ -2,12 +2,14 @@ import { useReducedMotion } from "./useReducedMotion";
 import { useCallback, useRef } from "react";
 
 export function useScrollToHash() {
-  const scrollTimeout = useRef();
+  const scrollTimeout = useRef(
+    /** @type {ReturnType<typeof setTimeout> | undefined} */ (undefined),
+  );
   const reduceMotion = useReducedMotion();
   const pathname = window.location.pathname;
 
   const scrollToHash = useCallback(
-    (hash, onDone) => {
+    (hash, onDone = undefined) => {
       const id = hash.split("#")[1];
       const targetElement = document.getElementById(id);
       if (!targetElement) return;

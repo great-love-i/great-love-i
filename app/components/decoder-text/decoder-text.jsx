@@ -29,75 +29,79 @@ function shuffle(content, output, position) {
   });
 }
 
-export const DecoderText = memo(
-  ({ text, start = true, delay: startDelay = 0, className, ...rest }) => {
-    const output = useRef([{ type: CharType.Glyph, value: "" }]);
-    const container = useRef();
-    const reduceMotion = useReducedMotion();
-    // Spring simulation state is mutable by design; hold it in a ref and
-    // only read it inside the effect below.
-    const decoderSpringRef = useRef(createSpring({ stiffness: 8, damping: 5 }));
+/**
+ * @param {{ text: string, start?: boolean, delay?: number, className?: string } & import("react").HTMLAttributes<HTMLSpanElement>} props
+ */
+function DecoderTextComponent(props) {
+  const { text, start = true, delay: startDelay = 0, className, ...rest } = props;
+  const output = useRef([{ type: CharType.Glyph, value: "" }]);
+  const container = useRef(/** @type {HTMLSpanElement | null} */ (null));
+  const reduceMotion = useReducedMotion();
+  // Spring simulation state is mutable by design; hold it in a ref and
+  // only read it inside the effect below.
+  const decoderSpringRef = useRef(createSpring({ stiffness: 8, damping: 5 }));
 
-    useEffect(() => {
-      const decoderSpring = decoderSpringRef.current;
-      const containerInstance = container.current;
-      const content = text.split("");
+  useEffect(() => {
+    const decoderSpring = decoderSpringRef.current;
+    const containerInstance = container.current;
+    const content = text.split("");
 
-      const renderOutput = () => {
-        const characterMap = output.current.map((item) => {
-          return `<span class="${styles[item.type]}">${item.value}</span>`;
-        });
+    const renderOutput = () => {
+      const characterMap = output.current.map((item) => {
+        return `<span class="${styles[item.type]}">${item.value}</span>`;
+      });
 
-        containerInstance.innerHTML = characterMap.join("");
-      };
+      containerInstance.innerHTML = characterMap.join("");
+    };
 
-      let animationFrame;
-      let cancelled = false;
-      let lastTime;
+    let animationFrame;
+    let cancelled = false;
+    let lastTime;
 
-      const step = (now) => {
-        if (cancelled) return;
-        const dt = Math.min((now - (lastTime ?? now)) / 1000, 1 / 30);
-        lastTime = now;
+    const step = (now) => {
+      if (cancelled) return;
+      const dt = Math.min((now - (lastTime ?? now)) / 1000, 1 / 30);
+      lastTime = now;
 
-        output.current = shuffle(content, output.current, stepSpring(decoderSpring, dt));
-        renderOutput();
+      output.current = shuffle(content, output.current, stepSpring(decoderSpring, dt));
+      renderOutput();
 
-        if (!springAtRest(decoderSpring)) {
-          animationFrame = requestAnimationFrame(step);
-        }
-      };
-
-      const startSpring = async () => {
-        await delay(startDelay);
-        if (cancelled) return;
-        decoderSpring.target = content.length;
+      if (!springAtRest(decoderSpring)) {
         animationFrame = requestAnimationFrame(step);
-      };
-
-      if (start && !reduceMotion) {
-        startSpring();
       }
+    };
 
-      if (reduceMotion) {
-        output.current = content.map((value, index) => ({
-          type: CharType.Value,
-          value: content[index],
-        }));
-        renderOutput();
-      }
+    const startSpring = async () => {
+      await delay(startDelay);
+      if (cancelled) return;
+      decoderSpring.target = content.length;
+      animationFrame = requestAnimationFrame(step);
+    };
 
-      return () => {
-        cancelled = true;
-        cancelAnimationFrame(animationFrame);
-      };
-    }, [reduceMotion, start, startDelay, text]);
+    if (start && !reduceMotion) {
+      startSpring();
+    }
 
-    return (
-      <span className={classes(styles.text, className)} {...rest}>
-        <VisuallyHidden className={styles.label}>{text}</VisuallyHidden>
-        <span aria-hidden="true" className={styles.content} ref={container} />
-      </span>
-    );
-  },
-);
+    if (reduceMotion) {
+      output.current = content.map((value, index) => ({
+        type: CharType.Value,
+        value: content[index],
+      }));
+      renderOutput();
+    }
+
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(animationFrame);
+    };
+  }, [reduceMotion, start, startDelay, text]);
+
+  return (
+    <span className={classes(styles.text, className)} {...rest}>
+      <VisuallyHidden className={styles.label}>{text}</VisuallyHidden>
+      <span aria-hidden="true" className={styles.content} ref={container} />
+    </span>
+  );
+}
+
+export const DecoderText = memo(DecoderTextComponent);

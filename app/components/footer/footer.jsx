@@ -5,7 +5,7 @@ import styles from "./footer.module.css";
 
 const currentYear = new Date().getFullYear();
 
-export const Footer = ({ className }) => {
+export const Footer = ({ className = undefined }) => {
   return (
     <footer className={classes(styles.footer, className)}>
       <Text size="caption" align="center">

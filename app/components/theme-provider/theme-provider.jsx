@@ -2,18 +2,21 @@
 import { classes, media } from "~/utils/style";
 import { themes, tokens } from "./theme";
 
-export const ThemeContext = createContext({});
+export const ThemeContext = createContext(
+  /** @type {{ theme?: string, toggleTheme?: (newTheme?: string) => void }} */ ({}),
+);
 
 export const ThemeProvider = ({
   theme = "dark",
   children,
-  className,
+  className = undefined,
   as: Component = "div",
-  toggleTheme,
+  toggleTheme = undefined,
   ...rest
 }) => {
   const parentTheme = useTheme();
   const isRootProvider = !parentTheme.theme;
+  const Tag = /** @type {import("react").ElementType} */ (Component);
 
   return (
     <ThemeContext.Provider
@@ -25,9 +28,9 @@ export const ThemeProvider = ({
       {isRootProvider && children}
       {/* Nested providers need a div to override theme tokens */}
       {!isRootProvider && (
-        <Component className={classes(className)} data-theme={theme} {...rest}>
+        <Tag className={classes(className)} data-theme={theme} {...rest}>
           {children}
-        </Component>
+        </Tag>
       )}
     </ThemeContext.Provider>
   );

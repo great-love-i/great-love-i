@@ -15,7 +15,7 @@ const DisplacementSphere = lazy(() =>
 );
 const MacBook = lazy(() => import("./macbook").then((module) => ({ default: module.MacBook })));
 
-export function Intro({ id, sectionRef, scrollIndicatorHidden, ...rest }) {
+export function Intro({ id, sectionRef, scrollIndicatorHidden = undefined, ...rest }) {
   const titleId = `${id}-title`;
   const scrollToHash = useScrollToHash();
   const isHydrated = useHydrated();

@@ -98,7 +98,7 @@ export function Error({ error }) {
             </div>
 
             <div className={styles.videoContainer} data-visible={visible}>
-              <div className={styles.errorPanel} aria-hidden="true" focusable="false">
+              <div className={styles.errorPanel} aria-hidden="true">
                 <span className={styles.errorPanelCode}>{flatlined ? "0x00" : error.status}</span>
                 <span className={styles.errorPanelLine}>
                   {flatlined

@@ -16,7 +16,7 @@ export const Navbar = () => {
     () => `${window.location.pathname}${window.location.hash}`,
   );
   const [menuOpen, setMenuOpen] = useState(false);
-  const [target, setTarget] = useState();
+  const [target, setTarget] = useState(/** @type {string | null} */ (null));
   const [headerHidden, setHeaderHidden] = useState(false);
   const location = window.location;
   const windowSize = useWindowSize();
@@ -90,10 +90,10 @@ export const Navbar = () => {
 
     // The menu covers the page, so make everything except the header inert:
     // screen readers then cannot browse content behind the overlay.
-    const header = document.querySelector("header");
-    const background = [...document.querySelectorAll("#root > *")].filter(
-      (element) => element !== header,
-    );
+    const header = /** @type {HTMLElement | null} */ (document.querySelector("header"));
+    const background = [
+      .../** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll("#root > *")),
+    ].filter((element) => element !== header);
     background.forEach((element) => {
       element.inert = true;
     });
@@ -101,7 +101,7 @@ export const Navbar = () => {
     // Links are visibility:hidden until the enter transition flips data-visible
     // (a commit or two later), so focus once they are focusable
     const focusTimer = setTimeout(() => {
-      document.querySelector("#mobile-nav a")?.focus();
+      /** @type {HTMLElement | null} */ (document.querySelector("#mobile-nav a"))?.focus();
     }, 100);
 
     const handleKeyDown = (event) => {
@@ -113,9 +113,11 @@ export const Navbar = () => {
       if (event.key !== "Tab") return;
 
       const focusable = header
-        ? [...header.querySelectorAll("a[href], button:not([disabled])")].filter(
-            (element) => element.offsetParent !== null,
-          )
+        ? [
+            .../** @type {NodeListOf<HTMLElement>} */ (
+              header.querySelectorAll("a[href], button:not([disabled])")
+            ),
+          ].filter((element) => element.offsetParent !== null)
         : [];
       if (!focusable.length) return;
 
@@ -177,7 +179,7 @@ export const Navbar = () => {
     const nonTrailing = current?.endsWith("/") ? current?.slice(0, -1) : current;
 
     if (url === nonTrailing) {
-      return "page";
+      return /** @type {"page"} */ ("page");
     }
 
     return undefined;

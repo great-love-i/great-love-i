@@ -2,7 +2,7 @@ import { classes } from "~/utils/style";
 import styles from "./icon.module.css";
 import sprites from "./icons.svg";
 
-export function Icon({ icon, className, size, ref, ...rest }) {
+export function Icon({ icon, className = undefined, size = undefined, ref = undefined, ...rest }) {
   return (
     <svg
       aria-hidden="true"

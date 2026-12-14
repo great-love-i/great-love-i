@@ -11,12 +11,12 @@ import styles from "./home.module.css";
 export const Home = () => {
   const [visibleSections, setVisibleSections] = useState([]);
   const [scrollIndicatorHidden, setScrollIndicatorHidden] = useState(false);
-  const intro = useRef();
-  const details = useRef();
-  const stack = useRef();
-  const education = useRef();
-  const experience = useRef();
-  const homeContact = useRef();
+  const intro = useRef(null);
+  const details = useRef(null);
+  const stack = useRef(null);
+  const education = useRef(null);
+  const experience = useRef(null);
+  const homeContact = useRef(null);
 
   useEffect(() => {
     const sections = [intro, details, stack, education, experience, homeContact];
@@ -59,7 +59,7 @@ export const Home = () => {
 
   return (
     <div className={styles.home}>
-      <div aria-hidden="true" focusable="false" className={styles.pageBackground} />
+      <div aria-hidden="true" className={styles.pageBackground} />
       <Intro id="intro" sectionRef={intro} scrollIndicatorHidden={scrollIndicatorHidden} />
       <Profile sectionRef={details} visible={visibleSections.includes("about")} id="about" />
       <TechStack sectionRef={stack} visible={visibleSections.includes("stack")} id="stack" />

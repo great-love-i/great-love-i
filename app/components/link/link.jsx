@@ -2,7 +2,16 @@ import { VisuallyHidden } from "~/components/visually-hidden";
 import { classes } from "~/utils/style";
 import styles from "./link.module.css";
 
-export function Link({ rel, target, children, secondary, className, href, ref, ...rest }) {
+export function Link({
+  rel = undefined,
+  target = undefined,
+  children,
+  secondary = undefined,
+  className = undefined,
+  href,
+  ref = undefined,
+  ...rest
+}) {
   const isExternal = href?.includes("://");
   const relValue = rel || (isExternal ? "noreferrer noopener" : undefined);
   const targetValue = target || (isExternal ? "_blank" : undefined);

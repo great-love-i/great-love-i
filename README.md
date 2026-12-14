@@ -30,9 +30,12 @@ bun run lint
 bun run format
 bun run format:check
 bun run test
+bun run typecheck
 ```
 
-GitHub Actions (`.github/workflows/ci.yml`) runs lint, format check, tests, and build on every push and pull request, with the Bun version taken from `packageManager` in `package.json`.
+`bun run typecheck` runs `tsc` over the JavaScript sources (`checkJs` in `tsconfig.json`, gradual mode: JSX/prop and shape errors are enforced, implicit-any parameters are not yet). The same `tsconfig.json` also carries the `~/*` path alias that `vite.config.js` reads.
+
+GitHub Actions (`.github/workflows/ci.yml`) runs lint, format check, tests, typecheck, and build on every push and pull request, with the Bun version taken from `packageManager` in `package.json`.
 
 ## Deploy (static hosting)
 

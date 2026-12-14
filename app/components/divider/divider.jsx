@@ -8,8 +8,8 @@ export const Divider = ({
   notchHeight = "10px",
   collapseDelay = 0,
   collapsed = false,
-  className,
-  style,
+  className = undefined,
+  style = undefined,
   ...rest
 }) => (
   <div

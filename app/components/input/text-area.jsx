@@ -3,19 +3,21 @@ import { classes, cssProps } from "~/utils/style";
 import styles from "./text-area.module.css";
 
 export const TextArea = ({
-  className,
+  className = undefined,
   resize = "none",
   value,
   onChange,
   minRows = 1,
-  maxRows,
-  enterKeyHint,
-  spellCheck,
+  maxRows = undefined,
+  enterKeyHint = undefined,
+  spellCheck = undefined,
   ...rest
 }) => {
   const [rows, setRows] = useState(minRows);
-  const [textareaDimensions, setTextareaDimensions] = useState();
-  const textareaRef = useRef();
+  const [textareaDimensions, setTextareaDimensions] = useState(
+    /** @type {{ lineHeight: number, paddingHeight: number } | undefined} */ (undefined),
+  );
+  const textareaRef = useRef(/** @type {HTMLTextAreaElement | null} */ (null));
 
   useEffect(() => {
     const style = getComputedStyle(textareaRef.current);

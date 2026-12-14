@@ -8,8 +8,8 @@ export function Progress() {
     document.readyState === "complete" ? "idle" : "loading",
   );
   const animationComplete = state === "idle" && finished;
-  const progressRef = useRef();
-  const timeout = useRef(0);
+  const progressRef = useRef(/** @type {HTMLDivElement | null} */ (null));
+  const timeout = useRef(/** @type {ReturnType<typeof setTimeout> | undefined} */ (undefined));
 
   // No client router any more: the bar tracks the initial document load.
   useEffect(() => {
@@ -57,7 +57,6 @@ export function Progress() {
   return (
     <div
       aria-hidden="true"
-      focusable="false"
       className={styles.progress}
       data-status={state}
       data-visible={visible}
