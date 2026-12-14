@@ -23,7 +23,7 @@ export const navLinks = [
   },
   {
     label: "Contact",
-    pathname: sitePath("contact"),
+    pathname: sitePath("#home-contact"),
   },
 ];
 

@@ -60,8 +60,9 @@ export function createIntro({ id, scrollIndicatorHidden = undefined }) {
     children: "Projects",
   });
   const contactButton = createButton({
-    href: siteUrl("contact"),
+    href: siteUrl("#home-contact"),
     className: styles.ctaSecondary,
+    onClick: handleScrollClick,
     children: "Contact",
   });
 
