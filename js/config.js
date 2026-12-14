@@ -16,7 +16,7 @@ export const config = {
   role: "Cybersecurity",
   email: "sumitsharma9753108@gmail.com",
   github: "great-love-i",
-  linkedin: "sumit-sharma",
+  linkedin: "sumit-sharma-a25620385",
   instagram: "sumit_sharma_o0",
   repo: "https://github.com/great-love-i/great-love-i",
 };
