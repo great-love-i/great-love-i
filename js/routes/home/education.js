@@ -30,7 +30,7 @@ function createEducationContent(api) {
     titleId: api.titleId,
     title: "Education",
     description:
-      "I’m currently an undergraduate studying cyber security and networking. Coursework covers networks and systems, Linux and Windows Server administration, programming, databases, and security — plus maths, statistics, and professional skills.",
+      "I’m currently an undergraduate studying cyber security and networking. Coursework covers networks and systems, Linux and Windows Server administration, programming, databases, and security. It also includes maths, statistics, and professional skills.",
     api,
   });
 

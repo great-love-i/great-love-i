@@ -18,7 +18,7 @@ function createContactSectionContent(api) {
     titleId: api.titleId,
     title: "Contact",
     description:
-      "I am open to collaborating on coursework projects and open-source work. If you have a project in mind or want to talk, send me a message.",
+      "I want to collaborate on coursework projects and open-source work. If you have a project in mind or want to talk, send me a message.",
     descriptionClassName: styles.description,
     api,
   });

@@ -76,7 +76,7 @@ export function createContact() {
       copyButton.textEl.textContent = copied
         ? "Copied"
         : copyFailed
-          ? "Copy failed — try again"
+          ? "Copy failed. Try again"
           : "Copy email address";
     }
     if (statusSpan) {
@@ -334,7 +334,7 @@ export function createContact() {
     className: styles.completeText,
     attrs: { "data-status": "exited", style: getDelay(durationXS) },
     children:
-      "Your mail app should now have the message ready to send there. If nothing opened, nothing was sent from this page — send your message to the address below instead.",
+      "Your mail app should now have the message ready to send there. If nothing opened, nothing was sent from this page. Send your message to the address below instead.",
   });
 
   copyButton = createButton({

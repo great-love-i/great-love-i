@@ -6,7 +6,7 @@ export const navLinks = [
     pathname: sitePath("#about"),
   },
   {
-    label: "Tech Stack",
+    label: "Tech stack",
     pathname: sitePath("#stack"),
   },
   {
