@@ -28,6 +28,7 @@ Three.js 0.187.0 loads from the jsDelivr CDN through the import map in
 - `js/three/` — displacement sphere (custom Phong shaders) and procedural
   MacBook, plus scene disposal helpers
 - `assets/` — fonts, icons sprite, terminal texture, favicons, manifest
-- `robots.txt`, `sitemap.xml`, `favicon.ico`, `.well-known/security.txt` at
-  the root are copies of the `assets/` originals: crawlers and browsers
-  fetch those paths from the web root, not from `/assets/`
+- `robots.txt`, `sitemap.xml`, `favicon.ico`, `.well-known/security.txt` live
+  at the repository root: crawlers and browsers fetch those paths from the
+  web root, not from `/assets/`. `.nojekyll` keeps GitHub Pages from running
+  Jekyll, which would ignore the `.well-known/` directory
