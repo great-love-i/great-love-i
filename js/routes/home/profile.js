@@ -43,11 +43,9 @@ function createProfileContent(api) {
     className: styles.description,
     attrs: { "data-visible": "false" },
     children: [
-      "I’m Sumit, a Bachelor of Computer Science Cyber Security & Network Technology (Hons) student at ",
+      "I’m Sumit, a cyber security student at ",
       collegeLink.el,
-      " in Kathmandu. My coursework covers secure architectures, low-level systems, and network protocols: how they work, how they fail, and how to make them harder to break. My code and experiments are on ",
-      githubLink.el,
-      ".",
+      " in Kathmandu. What pulls me to this field is simple: I want to understand how systems and networks really work underneath — and how they fail, so they can be made harder to break.",
     ],
   });
   const desc2 = createText({
@@ -55,8 +53,19 @@ function createProfileContent(api) {
     as: "p",
     className: styles.description,
     attrs: { "data-visible": "false" },
+    children: [
+      "I learn by building: programming in Python and C++, running Linux and networking labs at home, capturing packets, mapping routing tables, writing small scanners. My code and experiments are on ",
+      githubLink.el,
+      ".",
+    ],
+  });
+  const desc3 = createText({
+    size: "l",
+    as: "p",
+    className: styles.description,
+    attrs: { "data-visible": "false" },
     children:
-      "Alongside coursework, I am learning step by step — programming in Python and C++, Linux and networking labs at home, and how systems work underneath. If you are working on something open-source and want to collaborate, get in touch.",
+      "My goal in life is to become an IAM (Identity and Access Management) professional — someone trusted to control who can access what, verify sign-ins, and keep systems secure.",
   });
   const button = createButton({
     secondary: true,
@@ -83,6 +92,7 @@ function createProfileContent(api) {
     header.el,
     desc1.el,
     desc2.el,
+    desc3.el,
     button.el,
   );
 
@@ -97,6 +107,7 @@ function createProfileContent(api) {
       githubLink.destroy();
       desc1.destroy();
       desc2.destroy();
+      desc3.destroy();
       button.destroy();
     },
   };
