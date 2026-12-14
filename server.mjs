@@ -1,13 +1,10 @@
 import { createRequestHandler } from "@remix-run/server-runtime";
-import { existsSync, statSync } from "node:fs";
-import { extname, join } from "node:path";
-import { fileURLToPath } from "node:url";
 
 // Production SSR server (Bun). Serves build/client statically first —
 // /, /contact are prerendered HTML from the build — and falls back to the
 // Remix request handler for dynamic responses (.data, 404 splat).
 // Run after `bun run build`: `bun start`
-const clientDir = fileURLToPath(new URL("./build/client", import.meta.url));
+const clientDir = `${import.meta.dir}/build/client`;
 const build = await import("./build/server/index.js");
 const handler = createRequestHandler(build, "production");
 
@@ -24,31 +21,33 @@ function cacheControl(pathname) {
   return "public, max-age=3600";
 }
 
-function staticFile(pathname) {
+async function staticFile(pathname) {
   const candidates =
     pathname === "/"
       ? ["index.html"]
-      : [pathname.slice(1), `${pathname.slice(1)}.html`, join(pathname.slice(1), "index.html")];
+      : [pathname.slice(1), `${pathname.slice(1)}.html`, `${pathname.slice(1)}/index.html`];
   for (const candidate of candidates) {
-    const file = join(clientDir, candidate);
-    if (existsSync(file) && statSync(file).isFile() && !candidate.endsWith("/")) {
+    const file = Bun.file(`${clientDir}/${candidate}`);
+    if (await file.exists()) {
       return file;
     }
   }
   return undefined;
 }
 
+const port = Number(Bun.env.PORT) || 3000;
+
 Bun.serve({
-  port: process.env.PORT || 3000,
+  port,
   async fetch(request) {
     const { pathname } = new URL(request.url);
 
     if (request.method === "GET" && !pathname.endsWith(".data")) {
-      const file = staticFile(pathname);
+      const file = await staticFile(pathname);
       if (file) {
-        return new Response(Bun.file(file), {
+        return new Response(file, {
           headers: {
-            "Cache-Control": cacheControl(extname(file) === ".html" ? "x.html" : pathname),
+            "Cache-Control": cacheControl(file.name.endsWith(".html") ? "x.html" : pathname),
           },
         });
       }
@@ -58,4 +57,4 @@ Bun.serve({
   },
 });
 
-console.info(`Listening on http://localhost:${process.env.PORT || 3000}`);
+console.info(`Listening on http://localhost:${port}`);
