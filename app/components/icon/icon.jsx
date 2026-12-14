@@ -1,9 +1,8 @@
 import { classes } from "~/utils/style";
 import styles from "./icon.module.css";
-import { forwardRef } from "react";
 import sprites from "./icons.svg";
 
-export const Icon = forwardRef(({ icon, className, size, ...rest }, ref) => {
+export function Icon({ icon, className, size, ref, ...rest }) {
   return (
     <svg
       aria-hidden="true"
@@ -17,4 +16,4 @@ export const Icon = forwardRef(({ icon, className, size, ...rest }, ref) => {
       <use href={`${sprites}#${icon}`} />
     </svg>
   );
-});
+}
