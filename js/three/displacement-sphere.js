@@ -83,14 +83,16 @@ export function createDisplacementSphere(props = undefined) {
 
   function applyResize() {
     if (!state.renderer || !state.camera || !state.sphere) return;
-    const { height } = windowSizeStore.get();
-    // clientWidth excludes the classic scrollbar; innerWidth overflowed the
-    // layout width and was clipped by the intro section.
-    const width = document.documentElement.clientWidth;
+    // The canvas is sized by CSS to fill the hero. Render at that exact size
+    // and let CSS keep control of the display size. The canvas is not in the
+    // document yet on first sizing, so fall back to the viewport there.
+    const parent = canvasEl.parentElement;
+    const width = parent?.clientWidth || document.documentElement.clientWidth;
+    const height = parent?.clientHeight || window.innerHeight;
+    if (!width || !height) return;
 
-    const adjustedHeight = height + height * 0.3;
-    state.renderer.setSize(width, adjustedHeight);
-    state.camera.aspect = width / adjustedHeight;
+    state.renderer.setSize(width, height, false);
+    state.camera.aspect = width / height;
     state.camera.updateProjectionMatrix();
 
     // Render a single frame on resize when not animating
@@ -98,7 +100,7 @@ export function createDisplacementSphere(props = undefined) {
       renderOnce();
     }
 
-    const aspect = width / adjustedHeight;
+    const aspect = width / height;
     if (aspect < 0.7) {
       state.sphere.position.set(14, 10, 0);
     } else if (aspect < 1.15) {
@@ -189,7 +191,7 @@ export function createDisplacementSphere(props = undefined) {
       failed = true;
       return;
     }
-    state.renderer.setSize(document.documentElement.clientWidth, innerHeight);
+    state.renderer.setSize(document.documentElement.clientWidth, innerHeight, false);
     state.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     state.renderer.outputColorSpace = LinearSRGBColorSpace;
 

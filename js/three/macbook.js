@@ -311,6 +311,8 @@ export function createMacBook({ textureSrc, alt, decorative = true }) {
     lid.add(bezel);
 
     let cancelled = false;
+    let tickQueued = false;
+    let rafId;
     let textureDirty = true;
     const screen = new Mesh(
       new PlaneGeometry(3.08, 1.925),
@@ -325,11 +327,13 @@ export function createMacBook({ textureSrc, alt, decorative = true }) {
         return;
       }
       const texture = roundedScreenTexture(imageTexture.image);
+      imageTexture.dispose();
       texture.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
       screen.material.map = texture;
       screen.material.color.set("#ffffff");
       screen.material.needsUpdate = true;
       textureDirty = true;
+      scheduleTick();
     });
 
     // Display notch with camera
@@ -370,7 +374,15 @@ export function createMacBook({ textureSrc, alt, decorative = true }) {
     scene.add(fillLight);
 
     const pmremGenerator = new PMREMGenerator(renderer);
-    scene.environment = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
+    const roomEnvironment = new RoomEnvironment();
+    scene.environment = pmremGenerator.fromScene(roomEnvironment, 0.04).texture;
+    roomEnvironment.traverse((object) => {
+      if (object.isMesh) {
+        object.geometry.dispose();
+        const materials = Array.isArray(object.material) ? object.material : [object.material];
+        materials.forEach((m) => m.dispose());
+      }
+    });
     scene.environmentIntensity = 0.55;
 
     let resizeDirty = true;
@@ -385,9 +397,11 @@ export function createMacBook({ textureSrc, alt, decorative = true }) {
     const onScroll = () => {
       measure();
       scrollDirty = true;
+      scheduleTick();
     };
     function resize() {
       resizeDirty = true;
+      scheduleTick();
       const { clientWidth, clientHeight } = wrap;
       if (!clientWidth || !clientHeight) return;
       renderer.setSize(clientWidth, clientHeight, false);
@@ -405,9 +419,14 @@ export function createMacBook({ textureSrc, alt, decorative = true }) {
     let entranceStart = null;
     let lastTime = performance.now();
 
-    let rafId;
-    const tick = () => {
+    function scheduleTick() {
+      if (cancelled || tickQueued) return;
+      tickQueued = true;
       rafId = requestAnimationFrame(tick);
+    }
+    function tick() {
+      tickQueued = false;
+      if (cancelled) return;
       const vh = window.innerHeight;
       if (rect.bottom < -80 || rect.top > vh + 80) return;
 
@@ -468,8 +487,9 @@ export function createMacBook({ textureSrc, alt, decorative = true }) {
       textureDirty = false;
       resizeDirty = false;
       scrollDirty = false;
-    };
-    rafId = requestAnimationFrame(tick);
+      scheduleTick();
+    }
+    scheduleTick();
 
     // Follow OS reduced-motion changes mid-session: render a static frame.
     offReducedMotion = reducedMotionStore.subscribe((next) => {
@@ -478,6 +498,7 @@ export function createMacBook({ textureSrc, alt, decorative = true }) {
         textureDirty = true;
         resizeDirty = true;
         scrollDirty = true;
+        scheduleTick();
       }
     });
 

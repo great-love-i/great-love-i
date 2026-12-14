@@ -16,15 +16,9 @@
 .sph-fallback {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(
-      circle at 78% 32%,
-      color-mix(in lab, var(--accent) 80%, transparent),
-      transparent 55%
-    ),
-    radial-gradient(
-      circle at 72% 40%,
-      color-mix(in lab, var(--accent) 50%, transparent),
-      transparent 70%
-    );
+  background: radial-gradient(
+    circle at 78% 32%,
+    color-mix(in lab, var(--accent) 45%, var(--background)) 0 34vmin,
+    transparent 34.1vmin
+  );
 }
