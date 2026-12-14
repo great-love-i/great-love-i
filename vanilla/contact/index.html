@@ -2,17 +2,9 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#111" />
     <meta name="color-scheme" content="light dark" />
-    <script type="importmap">
-      {
-        "imports": {
-          "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
-          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
-        }
-      }
-    </script>
     <style>
       /* Paint the theme background before the design tokens load. */
       html {
@@ -27,28 +19,28 @@
     <title>Sumit Sharma | Contact</title>
     <meta name="description" content="Send me a message about a project, or just to say hello." />
     <meta name="author" content="Sumit Sharma" />
-    <link rel="canonical" href="https://great-love-i.github.io/contact" />
-    <meta property="og:image" content="https://great-love-i.github.io/social-image.jpg" />
+    <link rel="canonical" href="https://great-love-i.github.io/contact/" />
+    <meta property="og:image" content="https://great-love-i.github.io/assets/social-image.jpg" />
     <meta property="og:image:alt" content="Banner for the site" />
     <meta property="og:image:width" content="1280" />
     <meta property="og:image:height" content="800" />
     <meta property="og:title" content="Sumit Sharma | Contact" />
     <meta property="og:site_name" content="Sumit Sharma" />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://great-love-i.github.io/contact" />
+    <meta property="og:url" content="https://great-love-i.github.io/contact/" />
     <meta
       property="og:description"
       content="Send me a message about a project, or just to say hello."
     />
-    <meta property="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta
-      property="twitter:description"
+      name="twitter:description"
       content="Send me a message about a project, or just to say hello."
     />
-    <meta property="twitter:title" content="Sumit Sharma | Contact" />
-    <meta property="twitter:site" content="https://great-love-i.github.io" />
-    <meta property="twitter:creator" content="@sumit_sharma_o0" />
-    <meta property="twitter:image" content="https://great-love-i.github.io/social-image.jpg" />
+    <meta name="twitter:title" content="Sumit Sharma | Contact" />
+    <meta name="twitter:site" content="@sumit_sharma_o0" />
+    <meta name="twitter:creator" content="@sumit_sharma_o0" />
+    <meta name="twitter:image" content="https://great-love-i.github.io/assets/social-image.jpg" />
     <link
       rel="preload"
       href="/assets/fonts/inter.woff2"
@@ -99,7 +91,14 @@
           resolved === "dark" ? "#111" : "#F2F2F2";
       } catch (e) {}
     </script>
-    <div id="root" data-page="contact"></div>
+    <div id="root" data-page="contact">
+      <noscript>
+        <p>
+          This page needs JavaScript to display its content. You can email Sumit Sharma at
+          <a href="mailto:sumitsharma9753108@gmail.com">sumitsharma9753108@gmail.com</a>.
+        </p>
+      </noscript>
+    </div>
     <script type="module" src="/js/entries/contact.js"></script>
   </body>
 </html>

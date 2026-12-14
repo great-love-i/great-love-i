@@ -28,3 +28,6 @@ HTML entry; everything else is local.
 - `js/three/` — displacement sphere (custom Phong shaders) and procedural
   MacBook, plus scene disposal helpers
 - `assets/` — fonts, icons sprite, terminal texture, favicons, manifest
+- `robots.txt`, `sitemap.xml`, `favicon.ico`, `.well-known/security.txt` at
+  the root are copies of the `assets/` originals: crawlers and browsers
+  fetch those paths from the web root, not from `/assets/`
