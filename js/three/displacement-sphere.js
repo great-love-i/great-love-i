@@ -34,7 +34,6 @@ export function createDisplacementSphere(props = undefined) {
   const canvasEl = h("canvas", { "aria-hidden": "true", class: styles.canvas, ...props });
 
   const state = {
-    start: 0,
     renderer: null,
     camera: null,
     scene: null,
@@ -45,6 +44,7 @@ export function createDisplacementSphere(props = undefined) {
     sphere: null,
   };
   let themeRef = themeStore.get();
+  let shaderTime = 0;
   const rotationX = createSpring(springConfig);
   const rotationY = createSpring(springConfig);
   let isInViewport = false;
@@ -145,14 +145,20 @@ export function createDisplacementSphere(props = undefined) {
 
         const animate = (now = performance.now()) => {
           if (destroyed) return;
-          if (!state.renderer || !state.scene || !state.camera || !state.sphere) return;
+          if (!state.renderer || !state.scene || !state.camera || !state.sphere) {
+            animateRunning = false;
+            return;
+          }
           animationFrame = requestAnimationFrame(animate);
 
           const dt = lastTime === undefined ? 1 / 60 : Math.min((now - lastTime) / 1000, 1 / 30);
           lastTime = now;
 
+          // Accumulate the clamped dt (same clock as the springs) so a
+          // hidden tab does not jump the morph phase on return.
+          shaderTime += dt * 0.05;
           if (state.uniforms !== undefined && state.uniforms !== null) {
-            state.uniforms.time.value = 0.00005 * (Date.now() - state.start);
+            state.uniforms.time.value = shaderTime;
           }
 
           state.sphere.rotation.z += dt * 0.06;
@@ -177,7 +183,6 @@ export function createDisplacementSphere(props = undefined) {
   }
 
   function init() {
-    state.start = Date.now();
     const { innerWidth, innerHeight } = window;
     try {
       state.renderer = new WebGLRenderer({
