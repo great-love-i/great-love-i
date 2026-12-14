@@ -1,4 +1,4 @@
-import { vitePlugin as remix } from "@remix-run/dev";
+import react from "@vitejs/plugin-react";
 import jsconfig from "./jsconfig.json" with { type: "json" };
 import { defineConfig } from "vite";
 
@@ -23,21 +23,18 @@ export default defineConfig({
     alias,
   },
   build: {
+    outDir: "build/client",
     assetsInlineLimit: 1024,
+    rollupOptions: {
+      input: {
+        home: "index.html",
+        contact: "contact/index.html",
+        notFound: "404.html",
+      },
+    },
   },
   server: {
     port: 7777,
   },
-  plugins: [
-    remix({
-      // SSR mode (default): real HTML from app/entry.server.jsx. The build
-      // prerenders / and /contact to static files (scripts/prerender.mjs),
-      // and server.mjs can also serve the same build dynamically.
-      routes(defineRoutes) {
-        return defineRoutes((route) => {
-          route("/", "routes/home/route.js", { index: true });
-        });
-      },
-    }),
-  ],
+  plugins: [react()],
 });

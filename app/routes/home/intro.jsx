@@ -4,7 +4,6 @@ import { Heading } from "~/components/heading";
 import { Section } from "~/components/section";
 import { Transition } from "~/components/transition";
 import { VisuallyHidden } from "~/components/visually-hidden";
-import { Link as RouterLink } from "@remix-run/react";
 import { useHydrated, useScrollToHash } from "~/hooks";
 import { Suspense, lazy, useEffect, useState } from "react";
 import config from "~/config.json";
@@ -96,8 +95,8 @@ export function Intro({ id, sectionRef, scrollIndicatorHidden, ...rest }) {
                 </div>
               </header>
             </div>
-            <RouterLink
-              to="/#about"
+            <a
+              href="/#about"
               className={styles.scrollIndicator}
               data-status={status}
               data-hidden={scrollIndicatorHidden}
@@ -107,7 +106,7 @@ export function Intro({ id, sectionRef, scrollIndicatorHidden, ...rest }) {
               <span aria-hidden="true" className={styles.scrollLabel}>
                 Scroll
               </span>
-            </RouterLink>
+            </a>
           </>
         )}
       </Transition>

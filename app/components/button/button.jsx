@@ -2,7 +2,6 @@ import { Icon } from "~/components/icon";
 import { Loader } from "~/components/loader";
 import { Transition } from "~/components/transition";
 import { VisuallyHidden } from "~/components/visually-hidden";
-import { Link } from "@remix-run/react";
 import { forwardRef } from "react";
 import { classes } from "~/utils/style";
 import styles from "./button.module.css";
@@ -12,11 +11,7 @@ function isExternalLink(href) {
 }
 
 export const Button = forwardRef(({ href, ...rest }, ref) => {
-  if (isExternalLink(href) || !href) {
-    return <ButtonContent href={href} ref={ref} {...rest} />;
-  }
-
-  return <ButtonContent as={Link} prefetch="intent" to={href} ref={ref} {...rest} />;
+  return <ButtonContent href={href} ref={ref} {...rest} />;
 });
 
 const ButtonContent = forwardRef(

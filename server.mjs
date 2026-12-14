@@ -1,16 +1,10 @@
-import { createRequestHandler } from "@remix-run/server-runtime";
-
-// Production SSR server (Bun). Serves build/client statically first —
-// /, /contact are prerendered HTML from the build — and falls back to the
-// Remix request handler for dynamic responses (.data, 404 splat).
-// Run after `bun run build`: `bun start`
+// Production static server (Bun). Serves the Vite build output with cache
+// headers per file type. Run after `bun run build`: `bun start`
 const clientDir = `${import.meta.dir}/build/client`;
-const build = await import("./build/server/index.js");
-const handler = createRequestHandler(build, "production");
 
 const CACHE = [
   [/^\/assets\//, "public, max-age=31536000, immutable"],
-  [/\.(woff2|png|svg|ico|txt|xml)$/, "public, max-age=2592000"],
+  [/\.(woff2|png|jpg|jpeg|webp|svg|ico|txt|xml)$/, "public, max-age=2592000"],
   [/\.html$/, "no-cache"],
 ];
 
@@ -22,10 +16,8 @@ function cacheControl(pathname) {
 }
 
 async function staticFile(pathname) {
-  const candidates =
-    pathname === "/"
-      ? ["index.html"]
-      : [pathname.slice(1), `${pathname.slice(1)}.html`, `${pathname.slice(1)}/index.html`];
+  const path = pathname === "/" ? "index.html" : pathname.slice(1);
+  const candidates = [path, `${path}.html`, `${path}/index.html`];
   for (const candidate of candidates) {
     const file = Bun.file(`${clientDir}/${candidate}`);
     if (await file.exists()) {
@@ -42,7 +34,7 @@ Bun.serve({
   async fetch(request) {
     const { pathname } = new URL(request.url);
 
-    if (request.method === "GET" && !pathname.endsWith(".data")) {
+    if (request.method === "GET") {
       const file = await staticFile(pathname);
       if (file) {
         return new Response(file, {
@@ -53,7 +45,12 @@ Bun.serve({
       }
     }
 
-    return handler(request);
+    const notFound = Bun.file(`${clientDir}/404.html`);
+    if (await notFound.exists()) {
+      return new Response(notFound, { status: 404, headers: { "Cache-Control": "no-cache" } });
+    }
+
+    return new Response("Not found", { status: 404 });
   },
 });
 

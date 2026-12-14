@@ -3,7 +3,6 @@ import { Monogram } from "~/components/monogram";
 import { tokens } from "~/components/theme-provider/theme";
 import { Transition } from "~/components/transition";
 import { useScrollToHash, useWindowSize } from "~/hooks";
-import { Link as RouterLink, useLocation } from "@remix-run/react";
 import { useEffect, useState } from "react";
 import { cssProps, media, msToNum, numToMs } from "~/utils/style";
 import { NavToggle } from "./nav-toggle";
@@ -17,7 +16,7 @@ export const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [target, setTarget] = useState();
   const [headerHidden, setHeaderHidden] = useState(false);
-  const location = useLocation();
+  const location = window.location;
   const windowSize = useWindowSize();
   const isMobile = windowSize.width <= media.tablet;
   const scrollToHash = useScrollToHash();
@@ -178,28 +177,26 @@ export const Navbar = () => {
   return (
     <header className={styles.navbar} data-hidden={headerHidden || undefined}>
       <div className={styles.inner}>
-        <RouterLink
-          prefetch="intent"
-          to={location.pathname === "/" ? "/#intro" : "/"}
+        <a
+          href={location.pathname === "/" ? "/#intro" : "/"}
           className={styles.logo}
           aria-label={`${config.name}, ${config.role}`}
           onClick={handleMobileNavClick}
         >
           <Monogram highlight />
-        </RouterLink>
+        </a>
         <nav className={styles.nav} aria-label="Primary">
           <div className={styles.navList}>
             {navLinks.map(({ label, pathname }) => (
-              <RouterLink
-                prefetch="intent"
-                to={pathname}
+              <a
+                href={pathname}
                 key={label}
                 className={styles.navLink}
                 aria-current={getCurrent(pathname)}
                 onClick={handleNavItemClick}
               >
                 {label}
-              </RouterLink>
+              </a>
             ))}
           </div>
           <NavbarIcons />
@@ -222,9 +219,8 @@ export const Navbar = () => {
             ref={nodeRef}
           >
             {navLinks.map(({ label, pathname }, index) => (
-              <RouterLink
-                prefetch="intent"
-                to={pathname}
+              <a
+                href={pathname}
                 key={label}
                 className={styles.mobileNavLink}
                 data-visible={visible}
@@ -235,7 +231,7 @@ export const Navbar = () => {
                 })}
               >
                 {label}
-              </RouterLink>
+              </a>
             ))}
             <NavbarIcons />
           </nav>

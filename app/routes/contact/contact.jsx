@@ -12,15 +12,7 @@ import { useFormInput } from "~/hooks";
 import { VisuallyHidden } from "~/components/visually-hidden";
 import { useEffect, useState } from "react";
 import { cssProps, msToNum, numToMs } from "~/utils/style";
-import { baseMeta } from "~/utils/meta";
 import styles from "./contact.module.css";
-
-export const meta = () => {
-  return baseMeta({
-    title: "Contact",
-    description: "Send me a message about a project, or just to say hello.",
-  });
-};
 
 const MAX_EMAIL_LENGTH = 512;
 const MAX_MESSAGE_LENGTH = 4096;

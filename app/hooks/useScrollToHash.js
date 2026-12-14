@@ -1,12 +1,10 @@
 import { useReducedMotion } from "./useReducedMotion";
-import { useLocation, useNavigate } from "@remix-run/react";
 import { useCallback, useRef } from "react";
 
 export function useScrollToHash() {
   const scrollTimeout = useRef();
-  const location = useLocation();
-  const navigate = useNavigate();
   const reduceMotion = useReducedMotion();
+  const pathname = window.location.pathname;
 
   const scrollToHash = useCallback(
     (hash, onDone) => {
@@ -21,10 +19,10 @@ export function useScrollToHash() {
         scrollTimeout.current = setTimeout(() => {
           window.removeEventListener("scroll", handleScroll);
 
-          if (window.location.pathname === location.pathname) {
+          if (window.location.pathname === pathname) {
             targetElement.focus({ preventScroll: true });
             onDone?.();
-            navigate(`${location.pathname}#${id}`, { scroll: false });
+            history.replaceState(null, "", `${pathname}#${id}`);
           }
         }, 50);
       };
@@ -36,7 +34,7 @@ export function useScrollToHash() {
         clearTimeout(scrollTimeout.current);
       };
     },
-    [navigate, reduceMotion, location.pathname],
+    [reduceMotion, pathname],
   );
 
   return scrollToHash;

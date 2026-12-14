@@ -1,5 +1,4 @@
 import { Footer } from "~/components/footer";
-import { baseMeta } from "~/utils/meta";
 import { Intro } from "./intro";
 import { Profile } from "./profile";
 import { TechStack } from "./tech-stack";
@@ -7,15 +6,7 @@ import { Education } from "./education";
 import { Experience } from "./experience";
 import { ContactSection } from "./contact-section";
 import { useEffect, useRef, useState } from "react";
-import config from "~/config.json";
 import styles from "./home.module.css";
-
-export const meta = () => {
-  return baseMeta({
-    title: "Cybersecurity + Networking",
-    description: `Portfolio of ${config.name}, a Bachelor of Computer Science Cyber Security & Network Technology (Hons) student at Lincoln International College, Kathmandu. Focus areas: secure architectures, low-level systems, and network defense.`,
-  });
-};
 
 export const Home = () => {
   const [visibleSections, setVisibleSections] = useState([]);

@@ -10,7 +10,7 @@
 
 ## Overview
 
-Portfolio of a cybersecurity and networking student at Lincoln International College, Kathmandu. Built with [Remix](https://remix.run/), [Three.js](https://threejs.org/), and [Motion](https://motion.dev/). The hero pairs a WebGL displacement sphere with a 3D MacBook that opens on load and closes as you scroll away. Sections cover profile, tech stack, education, experience, and contact. Dark and light themes included.
+Portfolio of a cybersecurity and networking student at Lincoln International College, Kathmandu. Built with [Vite](https://vite.dev/), [React](https://react.dev/), and [Three.js](https://threejs.org/), running on [Bun](https://bun.sh/). The hero pairs a WebGL displacement sphere with a 3D MacBook that opens on load and closes as you scroll away. Sections cover profile, tech stack, education, experience, and contact. Dark and light themes included.
 
 ## Run locally
 
@@ -33,21 +33,21 @@ bun run format:check
 
 ## Deploy (static hosting)
 
-Remix runs in SSR mode (`app/entry.server.jsx`). The build server-renders `/` and `/contact` to static HTML (`scripts/prerender.mjs`), so static hosts serve real content with no JS gate. Publish the static output to any static host, for example GitHub Pages, Cloudflare Pages, Netlify, or a plain web server:
+The build is a static multi-page app: `index.html` (home), `contact/index.html` (contact), and `404.html`. Publish the output to any static host, for example GitHub Pages, Cloudflare Pages, Netlify, or a plain web server:
 
 ```bash
 bun run build
 # publish the contents of build/client/ to your host's web root
 ```
 
-Or run it as a dynamic SSR server (Bun, no extra runtime deps). `server.mjs` serves the prerendered files and hashed assets (immutable cache) first, then SSR-renders anything else. Honors `PORT` (default 3000):
+Or serve it with Bun (no extra runtime deps). `server.mjs` serves the built HTML and hashed assets with immutable cache headers. Honors `PORT` (default 3000):
 
 ```bash
 bun run build
 bun start
 ```
 
-Hovering an internal link prerenders that page in supporting browsers (Speculation Rules in `app/root.jsx`, plus Remix `prefetch="intent"` everywhere else). Fonts are self-hosted variable files in `public/fonts/` (see `public/fonts.css`); the Three.js hero chunks load only at idle.
+Hovering an internal link prerenders that page in supporting browsers (Speculation Rules in `app/root.jsx`). Fonts are self-hosted variable files in `public/fonts/` (see `public/fonts.css`); the Three.js hero chunks load only at idle.
 
 Theme preference is stored in the visitor's browser (`localStorage`). The contact form composes the message in the visitor's mail app via a `mailto:` link. There is no mail backend.
 
@@ -61,9 +61,12 @@ app/
   routes/
     home/       hero (displacement sphere), project summaries, profile
     contact/    contact form (mailto, frontend-only)
-  utils/        style, three.js helpers, meta
+  utils/        style, three.js helpers
+contact/        contact page HTML entry
 public/         favicons, manifest, robots, sitemap, humans.txt
 scripts/        dev banner
+index.html      home page HTML entry
+404.html        not-found page HTML entry
 ```
 
 ## Contact

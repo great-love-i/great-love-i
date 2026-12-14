@@ -1,13 +1,23 @@
-import { useNavigation } from "@remix-run/react";
-import { useRef, useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./progress.module.css";
 
 export function Progress() {
   const [animationComplete, setAnimationComplete] = useState(false);
   const [visible, setVisible] = useState(false);
-  const { state } = useNavigation();
+  const [state, setState] = useState("loading");
   const progressRef = useRef();
   const timeout = useRef(0);
+
+  // No client router any more: the bar tracks the initial document load.
+  useEffect(() => {
+    if (document.readyState === "complete") {
+      setState("idle");
+      return undefined;
+    }
+    const onLoad = () => setState("idle");
+    window.addEventListener("load", onLoad, { once: true });
+    return () => window.removeEventListener("load", onLoad);
+  }, []);
 
   useEffect(() => {
     clearTimeout(timeout.current);
