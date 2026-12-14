@@ -274,6 +274,12 @@ export function createContact() {
           { class: styles.hint, id: "contact-hint" },
           "Opens your mail app with this message ready to send.",
         ),
+        h(
+          "p",
+          { class: styles.completeEmail },
+          "Prefer email directly? ",
+          h("a", { href: `mailto:${CONTACT_EMAIL}` }, h("span", { translate: "no" }, CONTACT_EMAIL)),
+        ),
         sendButton.el,
       );
       nodeRef.current = formEl;
