@@ -63,12 +63,13 @@ export function createDecoderText({
   );
 
   function renderOutput() {
-    const characterMap = output.map((item) => {
-      const value = item.value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-      return `<span class="${styles[item.type]}">${value}</span>`;
-    });
-
-    contentEl.innerHTML = characterMap.join("");
+    contentEl.replaceChildren(
+      ...output.map((item) => {
+        const span = h("span", { class: styles[item.type] });
+        span.textContent = item.value;
+        return span;
+      }),
+    );
   }
 
   // Port of the React effect body; re-runs when start/reduced-motion changes.
