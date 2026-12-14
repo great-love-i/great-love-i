@@ -43,6 +43,13 @@ bun run build
 # publish the contents of build/client/ to your host's web root
 ```
 
+Or serve it with Docker (builds with Bun, serves `build/client` via `server.mjs` on port 3000):
+
+```bash
+docker build -t great-love-i .
+docker run --rm -p 3000:3000 great-love-i
+```
+
 Or serve it with Bun (no extra runtime deps). `server.mjs` serves the built HTML and hashed assets with immutable cache headers. Honors `PORT` (default 3000):
 
 ```bash
