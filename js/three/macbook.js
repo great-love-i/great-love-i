@@ -394,8 +394,18 @@ export function createMacBook({ textureSrc, alt, decorative = true }) {
       const bounds = wrap.getBoundingClientRect();
       rect = { top: bounds.top, bottom: bounds.bottom };
     };
+    // Coalesce scroll bursts: measure at most once per frame (registered
+    // before the tick's own rAF so the tick sees the fresh rect). Reading
+    // layout on every raw scroll event forced a reflow per event.
+    let measureQueued = false;
     const onScroll = () => {
-      measure();
+      if (!measureQueued) {
+        measureQueued = true;
+        requestAnimationFrame(() => {
+          measureQueued = false;
+          measure();
+        });
+      }
       scrollDirty = true;
       scheduleTick();
     };

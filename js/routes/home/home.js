@@ -59,12 +59,16 @@ export function createHome() {
   // the observer ever seeing it. Reveal sections already above the viewport.
   function revealPassedSections() {
     scrollFrame = null;
+    // Read every rect before any write, so a reveal cannot force a
+    // reflow in the middle of the loop.
+    const passed = [];
     for (const section of sections) {
       if (!section.handle || revealed.has(section.id)) continue;
-      if (section.el.getBoundingClientRect().bottom < 0) {
-        revealed.add(section.id);
-        section.handle.setVisible(true);
-      }
+      if (section.el.getBoundingClientRect().bottom < 0) passed.push(section);
+    }
+    for (const section of passed) {
+      revealed.add(section.id);
+      section.handle.setVisible(true);
     }
   }
 
