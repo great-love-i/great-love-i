@@ -18,7 +18,13 @@ export function Loader({
 
   if (reduceMotion) {
     return (
-      <Text className={classes(styles.text, className)} weight="medium" role="status" {...rest}>
+      <Text
+        ref={ref}
+        className={classes(styles.text, className)}
+        weight="medium"
+        role="status"
+        {...rest}
+      >
         {text}
       </Text>
     );
