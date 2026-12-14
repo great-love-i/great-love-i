@@ -36,9 +36,9 @@ export const themeStore = createStore(storedTheme() ?? systemTheme());
 
 export function toggleTheme(newTheme) {
   const target = newTheme ?? (themeStore.get() === "dark" ? "light" : "dark");
-  themeStore.set(target);
   // Back to the system preference means "no override": drop the stored
   // value instead of pinning the scheme the OS already wants.
+  // Persist before set(): subscribers run sync and read storedTheme().
   try {
     if (target === systemTheme()) {
       window.localStorage.removeItem(THEME_STORAGE_KEY);
@@ -48,6 +48,7 @@ export function toggleTheme(newTheme) {
   } catch {
     // Storage unavailable. Keep in-memory theme only.
   }
+  themeStore.set(target);
 }
 
 // useReducedMotion equivalent
