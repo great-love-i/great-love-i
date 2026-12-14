@@ -69,6 +69,12 @@ export function createIntro({ id, scrollIndicatorHidden = undefined }) {
   });
 
   const macbookWrapEl = h("div", { class: styles.macbookWrap });
+  const macbookTextureSrc = siteUrl("assets/macbook-terminal.webp");
+  const macbookAlt =
+    "MacBook showing a Kali Linux terminal with home networking lab commands: nmap scan, python port scanner, tcpdump, and ip route";
+  const macMedia = window.matchMedia("(min-width: 1041px)");
+  let macbookLoading = false;
+  let offMacMedia = null;
   const heroRowEl = h(
     "div",
     { class: styles.heroRow },
@@ -120,30 +126,77 @@ export function createIntro({ id, scrollIndicatorHidden = undefined }) {
     },
   });
 
+  async function loadSphere() {
+    try {
+      const sphereModule = await import("../../three/displacement-sphere.js");
+      if (destroyed) return;
+      sphereHandle = sphereModule.createDisplacementSphere();
+      sectionEl.insertBefore(sphereHandle.el, heroRowEl);
+    } catch {
+      // CDN/chunk failure: CSS gradient fallback instead of a blank backdrop.
+      if (!destroyed && !sphereHandle) {
+        sectionEl.insertBefore(
+          h("div", { "aria-hidden": "true", class: "sph-fallback" }),
+          heroRowEl,
+        );
+      }
+    }
+  }
+
+  // At stacked widths the MacBook is only a faint backdrop under the hero
+  // text. Building its WebGL scene there costs GPU and battery for nothing
+  // the visitor can read, so create/destroy it as the wide breakpoint is
+  // crossed (resize, rotation) instead of deciding once at load.
+  async function syncMacBook() {
+    if (destroyed) return;
+    if (!macMedia.matches) {
+      macbookHandle?.destroy();
+      macbookHandle = null;
+      macbookWrapEl.replaceChildren();
+      return;
+    }
+    if (macbookHandle || macbookLoading) return;
+    macbookLoading = true;
+    try {
+      const macbookModule = await import("../../three/macbook.js");
+      if (destroyed || !macMedia.matches || macbookHandle) return;
+      macbookHandle = macbookModule.createMacBook({
+        textureSrc: macbookTextureSrc,
+        alt: macbookAlt,
+        decorative: false,
+      });
+      macbookWrapEl.append(macbookHandle.el);
+    } catch {
+      if (!destroyed && macMedia.matches && !macbookHandle) {
+        macbookWrapEl.replaceChildren(
+          h("img", {
+            class: "mac-fallback",
+            src: macbookTextureSrc,
+            alt: macbookAlt,
+            width: "1280",
+            height: "800",
+            fetchpriority: "high",
+            decoding: "async",
+          }),
+        );
+      }
+    } finally {
+      macbookLoading = false;
+    }
+  }
+
   async function loadThree() {
     if (destroyed) return;
-    // At stacked widths the MacBook is only a faint backdrop under the hero
-    // text. Building its WebGL scene there costs GPU and battery for nothing
-    // the visitor can read, so skip it below the wide breakpoint.
-    const showMacBook = window.matchMedia("(min-width: 1041px)").matches;
-    const sphereModule = await import("../../three/displacement-sphere.js");
-    if (destroyed) return;
-    sphereHandle = sphereModule.createDisplacementSphere();
-    sectionEl.insertBefore(sphereHandle.el, heroRowEl);
-    if (!showMacBook) return;
-    const macbookModule = await import("../../three/macbook.js");
-    if (destroyed) return;
-    macbookHandle = macbookModule.createMacBook({
-      textureSrc: siteUrl("assets/macbook-terminal.webp"),
-      alt: "MacBook showing a Kali Linux terminal with home networking lab commands: nmap scan, python port scanner, tcpdump, and ip route",
-      decorative: false,
+    void loadSphere();
+    void syncMacBook();
+    offMacMedia = on(macMedia, "change", () => {
+      void syncMacBook();
     });
-    macbookWrapEl.append(macbookHandle.el);
   }
 
   // Defer the decorative sphere chunk until idle so hero text paints first
   const loadThreeSafe = () => {
-    loadThree().catch(() => {});
+    void loadThree();
   };
   if ("requestIdleCallback" in window) {
     idleId = window.requestIdleCallback(loadThreeSafe, { timeout: 1500 });
@@ -164,6 +217,7 @@ export function createIntro({ id, scrollIndicatorHidden = undefined }) {
       projectsButton.destroy();
       contactButton.destroy();
       scrollHidden.destroy();
+      offMacMedia?.();
       sphereHandle?.destroy();
       macbookHandle?.destroy();
       section.destroy();
