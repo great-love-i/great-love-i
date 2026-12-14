@@ -1,3 +1,4 @@
+/* ===== css/layouts/error.css ===== */
 /* Layer order must be declared in the first stylesheet the bundler emits
    (this file, via layouts/error) or the order falls back to import order and
    base/reset beats components. Keep this statement first. */

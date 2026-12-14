@@ -8,9 +8,9 @@
     <script>
       // This page renders at the requested (nonexistent) URL, so relative
       // paths would resolve inside the missing path. Point <base> at the
-      // site root: the project subpath on GitHub Pages, "/" everywhere else.
+      // site root: the project subpath when served under it, "/" elsewhere.
       var base = document.createElement("base");
-      base.href = location.hostname.endsWith(".github.io") ? "/great-love-i/" : "/";
+      base.href = location.pathname.startsWith("/great-love-i/") ? "/great-love-i/" : "/";
       document.head.appendChild(base);
     </script>
     <meta name="robots" content="noindex" />
@@ -62,25 +62,8 @@
     />
     <link rel="manifest" href="assets/manifest.json" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="css/tokens.css" />
-    <link rel="stylesheet" href="css/fonts.css" />
-    <link rel="stylesheet" href="css/reset.css" />
-    <link rel="stylesheet" href="css/base.css" />
-    <link rel="stylesheet" href="css/root.css" />
-    <link rel="stylesheet" href="css/components/back-to-top.css" />
-    <link rel="stylesheet" href="css/components/button.css" />
-    <link rel="stylesheet" href="css/components/decoder-text.css" />
-    <link rel="stylesheet" href="css/components/external-link-guard.css" />
-    <link rel="stylesheet" href="css/components/heading.css" />
-    <link rel="stylesheet" href="css/components/icon.css" />
-    <link rel="stylesheet" href="css/components/monogram.css" />
-    <link rel="stylesheet" href="css/components/progress.css" />
-    <link rel="stylesheet" href="css/components/text.css" />
-    <link rel="stylesheet" href="css/components/visually-hidden.css" />
-    <link rel="stylesheet" href="css/layouts/navbar.css" />
-    <link rel="stylesheet" href="css/layouts/nav-toggle.css" />
-    <link rel="stylesheet" href="css/layouts/theme-toggle.css" />
-    <link rel="stylesheet" href="css/layouts/error.css" />
+    <link rel="stylesheet" href="css/core.css" />
+    <link rel="stylesheet" href="css/error-page.css" />
   </head>
   <body>
     <div id="root" data-page="notFound">
