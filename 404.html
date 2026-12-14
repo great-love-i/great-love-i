@@ -5,7 +5,7 @@
     <base href="/great-love-i/" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'sha256-GlS0ejBVSpY+cImgeos2+AmXMlDOjHND8L6L9uxf7RM=' 'sha256-GfWFhQB48SkdYME+NvUdfemo7m2GGRqFqNaYvt5ly34='; style-src 'self' 'sha256-anVkruGyzhsh1JGZeZiAQMB9qrjmbozCX8BqxXmkPDA='; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+      content="default-src 'self'; script-src 'self' 'sha256-jt75yrf+aoE6LpHYO82YOI/Jgi4HE9n4jiDSQGa2u24=' 'sha256-GfWFhQB48SkdYME+NvUdfemo7m2GGRqFqNaYvt5ly34='; style-src 'self' 'sha256-anVkruGyzhsh1JGZeZiAQMB9qrjmbozCX8BqxXmkPDA='; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
     />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#2d2d2d" />
@@ -14,9 +14,8 @@
       // This page renders at the requested (nonexistent) URL, so relative
       // paths would resolve inside the missing path. Point <base> at the
       // site root: the project subpath when served under it, "/" elsewhere.
-      var base = document.createElement("base");
-      base.href = location.pathname.startsWith("/great-love-i/") ? "/great-love-i/" : "/";
-      document.head.appendChild(base);
+      var base = document.querySelector("base");
+      if (base) base.href = location.pathname.startsWith("/great-love-i/") ? "/great-love-i/" : "/";
     </script>
     <meta name="robots" content="noindex" />
     <style>
