@@ -1,0 +1,13 @@
+{
+  "name": "great-love-i",
+  "version": "1.0.0",
+  "description": "Sumit Sharma portfolio — plain HTML, CSS and JavaScript (ES modules) + Three.js, bundled to dist/ with esbuild.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

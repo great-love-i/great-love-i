@@ -1,13 +1,17 @@
 # Sumit Sharma — portfolio
 
-Plain HTML, CSS and JavaScript (ES modules) + Three.js. No build step, no
-framework. The site lives at the repository root.
+Plain HTML, CSS and JavaScript (ES modules) + Three.js. No framework.
+Sources live in `js/` and `css/`; `npm run build` (esbuild) bundles them
+into `dist/` (one entry + shared chunks per page, one minified stylesheet
+per page, Three.js kept external on jsDelivr). Commit `dist/` together
+with source changes — CI fails when `dist/` is stale. GitHub Pages serves
+the repository root, including `dist/`.
 
 ## Run
 
-Serve this directory with any static file server, for example:
-
 ```bash
+npm install
+npm run build
 python3 -m http.server 7778
 ```
 
