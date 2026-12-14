@@ -13,16 +13,38 @@ const styles = {
 
 const groups = [
   { label: "Programming Languages", items: ["Python", "C++", "C"] },
-  { label: "Version Control", items: ["Git", "GitHub"] },
-  { label: "Virtualization", items: ["UTM", "VMware", "Oracle VirtualBox"] },
   {
     label: "Operating Systems",
-    items: ["Windows 11", "macOS", "Kali Linux", "Parrot Security OS", "Windows Server 2019 Administration"],
+    items: ["Windows 11", "macOS", "Windows Server 2019 Administration", "Kali Linux", "Parrot Security OS"],
   },
   {
-    label: "Security Tools",
-    items: ["Wireshark", "Nmap", "Metasploitable", "Cisco Packet Tracer"],
+    label: "Virtualization & labs",
+    items: ["UTM", "VMware", "Oracle VirtualBox", "Metasploitable"],
   },
+  {
+    label: "Security & networking tools",
+    items: ["Wireshark", "Nmap", "Cisco Packet Tracer"],
+  },
+  {
+    label: "Identity & access",
+    items: [
+      "RBAC",
+      "ABAC",
+      "SSO",
+      "MFA",
+      "OAuth 2.0",
+      "OpenID Connect",
+      "Active Directory",
+      "LDAP",
+      "Access Control",
+      "Least Privilege",
+    ],
+  },
+  {
+    label: "IAM platforms",
+    items: ["Microsoft Entra ID", "Microsoft Azure", "Okta", "CyberArk", "Auth0", "JumpCloud"],
+  },
+  { label: "Version Control", items: ["Git", "GitHub"] },
   { label: "Code Editors", items: ["Dev-C++", "Sublime Text", "VS Code"] },
 ];
 
