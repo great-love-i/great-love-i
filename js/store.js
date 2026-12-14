@@ -58,6 +58,10 @@ reducedMotionQuery.addEventListener("change", (event) => {
   reducedMotionStore.set(event.matches);
 });
 
+// User motion pause (hero toggle): independent of the OS preference, so
+// periodic animation can be stopped without changing system settings.
+export const motionEnabledStore = createStore(true);
+
 // useWindowSize equivalent (rAF-throttled resize bursts into one update per frame)
 export const windowSizeStore = createStore({
   width: typeof window === "undefined" ? 1280 : window.innerWidth,

@@ -160,7 +160,25 @@
 
   @media (max-width: 1040px) {
     flex: none;
+    /* Scrim: hero text sits over the animated sphere at stacked widths;
+       a soft halo keeps contrast stable as bright areas drift behind it. */
+    text-shadow: 0 1px 18px color-mix(in lab, var(--background) 75%, transparent);
+
+    [data-theme="light"] & {
+      text-shadow: 0 1px 18px color-mix(in lab, var(--background) 85%, transparent);
+    }
   }
+}
+
+.intro-motionToggle {
+  position: absolute;
+  left: env(safe-area-inset-left, 0px);
+  bottom: max(var(--spaceL), env(safe-area-inset-bottom));
+  z-index: var(--zIndex3);
+}
+
+html[data-motion-paused="true"] .intro-scrollIndicator::before {
+  animation: none;
 }
 
 .intro-word {
@@ -356,7 +374,7 @@
 .intro-ctaSecondary {
   --buttonTextColor: var(--accent);
   background: var(--accent);
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0.5rem), calc(100% - 0.5rem) 100%, 0 100%);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--clip-corner)), calc(100% - var(--clip-corner)) 100%, 0 100%);
 
   /* Inset inner shape over the accent layer leaves a uniform 2px outline
      that follows the clipped corner, diagonal included */
@@ -410,7 +428,7 @@
   inset: 0;
   opacity: 0;
   transition-property: opacity;
-  transition-duration: 3s;
+  transition-duration: 1.2s;
   transition-timing-function: var(--bezierFastoutSlowin);
 
   &[data-visible="true"] {
@@ -549,8 +567,8 @@
 
   @media (prefers-reduced-motion: no-preference) {
     transition:
-      opacity var(--durationXL) ease,
-      transform var(--durationXL) ease;
+      opacity var(--durationL) ease,
+      transform var(--durationL) ease;
     transform: translate3d(0, var(--spaceL), 0);
   }
 
@@ -634,8 +652,8 @@
 
   @media (prefers-reduced-motion: no-preference) {
     transition:
-      opacity var(--durationXL) ease,
-      transform var(--durationXL) ease;
+      opacity var(--durationL) ease,
+      transform var(--durationL) ease;
     transform: translate3d(0, var(--spaceL), 0);
   }
 
@@ -691,8 +709,8 @@
 
   @media (prefers-reduced-motion: no-preference) {
     transition:
-      opacity var(--durationXL) ease,
-      transform var(--durationXL) ease;
+      opacity var(--durationL) ease,
+      transform var(--durationL) ease;
     transform: translate3d(0, var(--spaceL), 0);
   }
 
@@ -757,8 +775,8 @@
 
   @media (prefers-reduced-motion: no-preference) {
     transition:
-      opacity var(--durationXL) ease,
-      transform var(--durationXL) ease;
+      opacity var(--durationL) ease,
+      transform var(--durationL) ease;
     transform: translate3d(0, var(--spaceL), 0);
   }
 

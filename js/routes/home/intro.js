@@ -7,6 +7,7 @@ import { createSection } from "../../components/section.js";
 import { createTransition } from "../../components/transition.js";
 import { createVisuallyHidden } from "../../components/visually-hidden.js";
 import { scrollToHash } from "../../router.js";
+import { motionEnabledStore } from "../../store.js";
 
 const styles = {
   intro: "intro-intro",
@@ -20,6 +21,7 @@ const styles = {
   cta: "intro-cta",
   ctaSecondary: "intro-ctaSecondary",
   scrollLabel: "intro-scrollLabel",
+  motionToggle: "intro-motionToggle",
 };
 
 export function createIntro({ id, scrollIndicatorHidden = undefined }) {
@@ -59,7 +61,7 @@ export function createIntro({ id, scrollIndicatorHidden = undefined }) {
     href: siteUrl("#experience"),
     className: styles.cta,
     onClick: handleScrollClick,
-    children: "Projects",
+    children: "Experience",
   });
   const contactButton = createButton({
     href: siteUrl("#home-contact"),
@@ -109,6 +111,18 @@ export function createIntro({ id, scrollIndicatorHidden = undefined }) {
   });
   const sectionEl = section.el;
 
+  const motionButton = createButton({
+    secondary: true,
+    className: styles.motionToggle,
+    children: "Pause motion",
+    onClick: () => {
+      const next = !motionEnabledStore.get();
+      motionEnabledStore.set(next);
+      motionButton.textEl.textContent = next ? "Pause motion" : "Play motion";
+      document.documentElement.dataset.motionPaused = `${!next}`;
+    },
+  });
+
   const transition = createTransition({
     in: true,
     timeout: 3000,
@@ -125,6 +139,7 @@ export function createIntro({ id, scrollIndicatorHidden = undefined }) {
       decoder.setStart(visible);
     },
   });
+  sectionEl.append(motionButton.el);
 
   async function loadSphere() {
     try {
@@ -216,6 +231,8 @@ export function createIntro({ id, scrollIndicatorHidden = undefined }) {
       heading.destroy();
       projectsButton.destroy();
       contactButton.destroy();
+      motionButton.destroy();
+      delete document.documentElement.dataset.motionPaused;
       scrollHidden.destroy();
       offMacMedia?.();
       sphereHandle?.destroy();
