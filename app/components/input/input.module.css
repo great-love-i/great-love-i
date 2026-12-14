@@ -110,9 +110,9 @@
       transition: none;
     }
 
-  @media (--mediaReduceMotion) {
-    transition: none;
-  }
+    @media (--mediaReduceMotion) {
+      transition: none;
+    }
 
     &[data-visible="true"] {
       opacity: 1;

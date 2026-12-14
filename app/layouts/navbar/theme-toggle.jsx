@@ -17,7 +17,14 @@ export const ThemeToggle = ({ ...rest }) => {
       onClick={() => toggleTheme()}
       {...rest}
     >
-      <svg aria-hidden="true" focusable="false" className={styles.svg} width="38" height="38" viewBox="0 0 38 38">
+      <svg
+        aria-hidden="true"
+        focusable="false"
+        className={styles.svg}
+        width="38"
+        height="38"
+        viewBox="0 0 38 38"
+      >
         <defs>
           <mask id={maskId}>
             <circle className={styles.circle} data-mask={true} cx="19" cy="19" r="13" />

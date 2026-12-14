@@ -12,8 +12,20 @@ export const NavToggle = ({ menuOpen, ...rest }) => {
       {...rest}
     >
       <div className={styles.inner}>
-        <Icon className={styles.icon} data-menu={true} data-open={menuOpen} icon="menu" aria-hidden="true" />
-        <Icon className={styles.icon} data-close={true} data-open={menuOpen} icon="close" aria-hidden="true" />
+        <Icon
+          className={styles.icon}
+          data-menu={true}
+          data-open={menuOpen}
+          icon="menu"
+          aria-hidden="true"
+        />
+        <Icon
+          className={styles.icon}
+          data-close={true}
+          data-open={menuOpen}
+          icon="close"
+          aria-hidden="true"
+        />
       </div>
     </Button>
   );

@@ -13,7 +13,14 @@ import styles from "./section-shell.module.css";
  * optional description paragraph. Children receive the transition
  * visibility flag.
  */
-export const RevealSection = ({ id, visible, sectionRef, className, contentClassName, children }) => {
+export const RevealSection = ({
+  id,
+  visible,
+  sectionRef,
+  className,
+  contentClassName,
+  children,
+}) => {
   const [focused, setFocused] = useState(false);
   const titleId = `${id}-title`;
 

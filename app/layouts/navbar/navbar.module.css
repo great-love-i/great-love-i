@@ -27,7 +27,8 @@
     gap: var(--spaceL);
     min-height: var(--headerHeight);
     padding-top: env(safe-area-inset-top);
-    padding-inline: max(var(--spaceOuter), env(safe-area-inset-left)) max(var(--spaceOuter), env(safe-area-inset-right));
+    padding-inline: max(var(--spaceOuter), env(safe-area-inset-left))
+      max(var(--spaceOuter), env(safe-area-inset-right));
     background: color-mix(in lab, var(--background) 82%, transparent);
     -webkit-backdrop-filter: blur(16px);
     backdrop-filter: blur(16px);

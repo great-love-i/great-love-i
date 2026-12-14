@@ -47,9 +47,9 @@ export const Profile = ({ id, visible, sectionRef }) => (
           .
         </Text>
         <Text className={styles.description} data-visible={transitionVisible} size="l" as="p">
-          Alongside coursework, I am learning step by step — programming in Python and C++, Linux and
-          networking labs at home, and how systems work underneath. If you are working on something
-          open-source and want to collaborate, get in touch.
+          Alongside coursework, I am learning step by step — programming in Python and C++, Linux
+          and networking labs at home, and how systems work underneath. If you are working on
+          something open-source and want to collaborate, get in touch.
         </Text>
         <Button
           secondary

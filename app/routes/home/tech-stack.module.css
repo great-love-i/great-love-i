@@ -8,7 +8,6 @@
   }
 }
 
-
 /* Categories in two aligned columns; chips wrap in rows under each title */
 .rows {
   display: grid;
