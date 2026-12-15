@@ -22,7 +22,7 @@ const entries = [
     value: "Bachelor of Computer Science Cyber Security & Network Technology (Hons)",
   },
   { label: "Started", value: "November 2025" },
-  { label: "Career goal", value: "Cybersecurity professional" },
+  { label: "Career goal", value: "IAM (Identity and Access Management) professional" },
 ];
 
 function createEducationContent(api) {
