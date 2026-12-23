@@ -11,17 +11,17 @@
   </tr>
 </table>
 
-## About
+## About me
 
-I’m Sumit Sharma, interested in the systems and infrastructure that keep technology connected, reliable, and secure.
+I’m Sumit Sharma. My interests are **networking**, **system administration**, and **Identity and Access Management (IAM)**. I’m drawn to the infrastructure and identity systems that help technology stay connected, reliable, and secure.
 
 ## Areas I’m exploring
 
 <table>
   <tr>
     <td width="33%" valign="top"><strong>Networking</strong><br />How devices and systems connect</td>
-    <td width="33%" valign="top"><strong>Administration</strong><br />Managing systems and infrastructure</td>
-    <td width="33%" valign="top"><strong>IAM</strong><br />Identity, authentication, and access</td>
+    <td width="33%" valign="top"><strong>System Administration</strong><br />Managing systems and infrastructure</td>
+    <td width="33%" valign="top"><strong>Identity &amp; Access</strong><br />IAM, authentication, and permissions</td>
   </tr>
 </table>
 
